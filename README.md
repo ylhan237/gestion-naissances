@@ -1,0 +1,25 @@
+# Gestion des naissances
+
+Plateforme de déclaration et de gestion des naissances pour une mairie au Cameroun. Le parent prépare sa déclaration en ligne, la mairie la contrôle et la valide, puis l'acte est généré en PDF avec un QR code de vérification.
+
+> Projet de démonstration : données fictives uniquement, les actes générés n'ont aucune valeur légale.
+
+## État
+
+En cours : cadrage et modèle de données terminés, développement à venir. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+
+## Stack prévue
+
+| Couche | Technologies |
+|--------|--------------|
+| Back-end | Java 21, Spring Boot, PostgreSQL, Flyway |
+| Front-end | React |
+| CI/CD | GitHub Actions, Trivy |
+| Déploiement | Docker, Kubernetes, puis AWS EKS avec Terraform |
+
+## Documentation
+
+- [Cadrage](docs/01-cadrage.md)
+- [Modèle de données](docs/02-modele-donnees.md)
+- [Plan de travail](docs/03-plan.md)
+- [Journal post-mortem](docs/POSTMORTEM.md)
