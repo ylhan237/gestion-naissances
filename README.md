@@ -23,5 +23,6 @@ En cours : cadrage et modèle de données terminés, développement à venir. Av
 - [Modèle de données](docs/02-modele-donnees.md)
 - [Plan de travail](docs/03-plan.md)
 - [Direction artistique](docs/04-design.md)
+- [Maquette cliquable](docs/maquette/index.html), à ouvrir dans un navigateur après téléchargement
 - [Stratégie de déploiement](docs/05-deploiement.md)
 - [Journal post-mortem](docs/POSTMORTEM.md)

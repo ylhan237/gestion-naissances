@@ -15,8 +15,8 @@ Le parent prépare sa déclaration en ligne, la mairie contrôle et valide. L'ac
 | Rôle | Actions |
 |------|---------|
 | Parent | Déclare une naissance, joint les pièces, corrige, suit l'avancement |
-| Agent | Vérifie les dossiers, demande une correction, transmet, saisit au guichet |
-| Officier d'état civil | Valide ou rejette, ce qui déclenche la création de l'acte |
+| Agent (secrétaire d’état civil) | Vérifie les dossiers, demande une correction, contresigne et transmet, saisit au guichet |
+| Officier d'état civil | Valide et signe, ou rejette. Sa validation déclenche la création de l'acte |
 | Admin | Gère les comptes et les rôles |
 
 ## Parcours

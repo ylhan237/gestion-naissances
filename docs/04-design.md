@@ -1,55 +1,63 @@
 # Direction artistique
 
-Direction choisie le 2026-12-27 : institutionnel moderne, avec une identité camerounaise. À confirmer sur maquette avant tout code.
+Version 2, du 2026-12-27, à confirmer sur la maquette. La première version (illustration et motif calculé à partir du prénom) a été abandonnée : le motif qui changeait à chaque lettre ressemblait à un bug.
 
 ## Idée directrice
 
-La clarté d'un service public moderne, et une signature visuelle inspirée du **ndop**, l'étoffe indigo et blanche à motifs géométriques des Grassfields, dans l'ouest du Cameroun. Son bleu profond convient aussi à une institution.
+**L'acte se remplit sous les yeux du parent.** Chaque réponse s'écrit en direct sur l'acte de naissance, et la vue se rapproche de la partie concernée. Le parent comprend ce qu'il fait et voit ses erreurs avant l'envoi.
 
-Les motifs sont des créations géométriques originales. Aucun blason, sceau ou logo officiel n'est utilisé : le site ne doit pas passer pour un service de l'État.
+L'identité camerounaise passe par des motifs géométriques originaux inspirés du **ndop**, l'étoffe indigo et blanche des Grassfields, utilisés en fond discret et fixe. Aucun emblème officiel n'est utilisé.
 
 ## Couleurs
 
-| Rôle | Couleur | Contraste sur le fond |
-|------|---------|-----------------------|
-| Fond | `#F6F8FC` | |
-| Texte (encre) | `#151A33` | 16,1 |
-| Principale (indigo ndop) | `#24307A` | 11,1 |
-| Validation (vert forêt) | `#0B6B4F` | 6,1 |
-| Rejet et alerte (latérite) | `#A63D25` | 6,0 |
-| Accent (jaune soleil) | `#F2B632` | 1,7 : jamais en texte sur fond clair |
+| Rôle | Couleur |
+|------|---------|
+| Fond | `#FFFFFF` et `#EEF0FB` |
+| Texte | `#0B1030` |
+| Principale (indigo vif) | `#2A35C9` |
+| Fonds sombres | `#0D1240` |
+| Accent et action | `#FFC83D`, jamais en texte sur fond clair |
+| Validation | `#0A7A55` |
+| Rejet et erreur | `#B93620` |
 
-Seuil visé : 4,5 pour le texte courant (WCAG AA). Un statut est toujours indiqué par un texte, jamais par la couleur seule.
+Contraste visé : 4,5 pour le texte courant (WCAG AA). Un statut est toujours écrit, jamais indiqué par la couleur seule.
 
-## Trois niveaux d'intensité
+Typographie : Host Grotesk pour tout le site.
 
-| Espace | Ambiance | Animation |
-|--------|----------|-----------|
-| Accueil public | Spectaculaire : grand motif ndop animé, typographie forte | Riche |
-| Espace parent | Simple et rassurant : une question à la fois | Transitions courtes |
-| Espace mairie | Dense et efficace : tableaux, filtres, clavier | Presque aucune |
+## Mouvement
+
+| Moment | Animation |
+|--------|-----------|
+| Accueil | L'acte se redresse et s'écrit au chargement. Les deux signatures se tracent une seule fois, à leur arrivée à l'écran |
+| Étapes | Fondu entre quatre panneaux déjà chargés |
+| Déclaration | Questions qui glissent, vue qui suit la saisie sur l'acte |
+| Mairie | Presque rien, sauf la signature de l'officier |
+
+Règles :
+
+- Pendant une saisie, seule la ligne concernée de l'acte change.
+- Le défilement reste celui du navigateur : aucun élément n'est déplacé, déformé ou recréé en fonction de la position de la page.
 
 ## Contraintes
 
-- Conception mobile d'abord, à partir de 360 px de large
+- Utilisable dès 360 px de large
 - Objectif : contenu principal de l'accueil affiché en moins de 2,5 s sur un mobile en 4G lente simulée
-- Pas de vidéo automatique ni de 3D lourde : motifs en SVG
-- Polices hébergées avec le site
+- Pas de vidéo automatique ni de moteur 3D
+- Polices hébergées avec le site (la maquette utilise Google Fonts)
 - Respect de `prefers-reduced-motion`, navigation au clavier
+- Brouillon limité à l'onglet : un téléphone est souvent partagé, et la déclaration contient des numéros de pièces d'identité
 
 ## Bilingue
 
-- Français et anglais, français par défaut, choix mémorisé
+- Français et anglais, français par défaut
 - Aucun texte écrit en dur dans les composants
 - L'API renvoie des codes d'erreur, le front-end les traduit
-- L'acte PDF affiche ses rubriques dans les deux langues
+- L'acte affiche ses rubriques dans les deux langues
 
 ## Stack front-end
 
 React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Motion, TanStack Query, react-i18next.
 
-## Maquette à valider
+## Maquette
 
-1. Accueil
-2. Formulaire de déclaration, sur mobile
-3. Tableau de bord de l'agent
+Fichier : `maquette/index.html`. Accueil, déclaration, espace mairie avec les rôles secrétaire et officier.
