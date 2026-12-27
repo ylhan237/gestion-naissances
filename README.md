@@ -6,20 +6,21 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : cadrage, maquette, squelette du back-end, connexion, déclarations et actes PDF terminés. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : le back-end et l'espace parent sont terminés. Prochaine étape : les écrans de la mairie. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 
 | Couche | Technologies |
 |--------|--------------|
 | Back-end | Java 21, Spring Boot, PostgreSQL, Flyway |
-| Front-end | React, TypeScript, Tailwind CSS |
+| Front-end | React, TypeScript, Vite, TanStack Query, Playwright |
 | CI/CD | GitHub Actions, Trivy |
 | Déploiement | Docker, Kubernetes, puis AWS EKS avec Terraform |
 
 ## Documentation
 
 - [Lancer le back-end](backend/README.md)
+- [Lancer le site](frontend/README.md)
 - [Cadrage](docs/01-cadrage.md)
 - [Modèle de données](docs/02-modele-donnees.md)
 - [Plan de travail](docs/03-plan.md)

@@ -60,6 +60,12 @@ class ActePdf {
 
 	private static final Color TRAIT = new Color(0xD5D8EA);
 
+	private static final Color VERT_DRAPEAU = new Color(0x007A5E);
+
+	private static final Color ROUGE_DRAPEAU = new Color(0xCE1126);
+
+	private static final Color JAUNE_DRAPEAU = new Color(0xFCD116);
+
 	private static final DateTimeFormatter MOMENT = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm")
 		.withZone(Horloge.CAMEROUN);
 
@@ -175,9 +181,7 @@ class ActePdf {
 				"Département : " + m.departement(), "Arrondissement : " + m.arrondissement());
 		colonneEntete(p, droite, "REPUBLIC OF CAMEROON", "Peace, Work, Fatherland", "Region: " + m.region(),
 				"Division: " + m.departement(), "Subdivision: " + m.arrondissement());
-		losange(p, LARGEUR / 2, 773, 20, BLEU);
-		losange(p, LARGEUR / 2, 773, 12, Color.WHITE);
-		losange(p, LARGEUR / 2, 773, 6, BLEU);
+		drapeau(p, LARGEUR / 2 - 30, 753, 60, 40);
 
 		p.centrer(LARGEUR / 2, 728, "CENTRE D’ÉTAT CIVIL / CIVIL STATUS REGISTRATION CENTRE", p.normale, 8, GRIS);
 		p.centrer(LARGEUR / 2, 716, m.commune(), p.grasse, 9, NUIT);
@@ -288,12 +292,27 @@ class ActePdf {
 		p.centrer(LARGEUR / 2, 65, String.join("-", code.split("(?<=\\G.{4})")), p.grasse, 8, NUIT);
 	}
 
-	private static void losange(Plume p, float x, float y, float rayon, Color couleur) throws IOException {
-		p.flux.setNonStrokingColor(couleur);
-		p.flux.moveTo(x, y + rayon);
-		p.flux.lineTo(x + rayon, y);
-		p.flux.lineTo(x, y - rayon);
-		p.flux.lineTo(x - rayon, y);
+	/** Drapeau du Cameroun : vert, rouge, jaune, avec une étoile jaune au centre. */
+	private static void drapeau(Plume p, float x, float y, float largeur, float hauteur) throws IOException {
+		var bandes = new Color[] { VERT_DRAPEAU, ROUGE_DRAPEAU, JAUNE_DRAPEAU };
+		for (int i = 0; i < 3; i++) {
+			p.flux.setNonStrokingColor(bandes[i]);
+			p.flux.addRect(x + i * largeur / 3, y, largeur / 3, hauteur);
+			p.flux.fill();
+		}
+		p.flux.setNonStrokingColor(JAUNE_DRAPEAU);
+		for (int i = 0; i < 10; i++) {
+			double angle = Math.PI / 2 + i * Math.PI / 5;
+			double rayon = hauteur * 0.16 * (i % 2 == 0 ? 1 : 0.382);
+			float px = (float) (x + largeur / 2 + rayon * Math.cos(angle));
+			float py = (float) (y + hauteur / 2 + rayon * Math.sin(angle));
+			if (i == 0) {
+				p.flux.moveTo(px, py);
+			}
+			else {
+				p.flux.lineTo(px, py);
+			}
+		}
 		p.flux.closePath();
 		p.flux.fill();
 	}

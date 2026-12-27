@@ -10,7 +10,7 @@
 - [x] 4. Back-end : connexion et rôles (`06-connexion.md`)
 - [x] 5. Back-end : déclarations, pièces jointes, changements de statut, historique (`07-declarations.md`)
 - [x] 6. Back-end : validation par l’officier, acte PDF, numérotation, QR code (`08-actes.md`)
-- [ ] 7. Front-end React : espace parent
+- [x] 7. Front-end React : accueil, vérification et espace parent (`../frontend/README.md`)
 - [ ] 8. Front-end React : espaces agent, officier et admin
 - [ ] 9. Dockerfiles et Docker Compose
 - [ ] 10. CI/CD avec GitHub Actions : tests, build, scan Trivy

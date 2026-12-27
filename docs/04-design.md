@@ -6,7 +6,7 @@ Version 2, du 2026-12-27, à confirmer sur la maquette. La première version (il
 
 **L'acte se remplit sous les yeux du parent.** Chaque réponse s'écrit en direct sur l'acte de naissance, et la vue se rapproche de la partie concernée. Le parent comprend ce qu'il fait et voit ses erreurs avant l'envoi.
 
-L'identité camerounaise passe par des motifs géométriques originaux inspirés du **ndop**, l'étoffe indigo et blanche des Grassfields, utilisés en fond discret et fixe. Aucun emblème officiel n'est utilisé.
+L'identité camerounaise passe par des motifs géométriques originaux inspirés du **ndop**, l'étoffe indigo et blanche des Grassfields, utilisés en fond discret et fixe. Le **drapeau du Cameroun** figure sur l'accueil, dans l'en-tête du site et en haut de l'acte. Un bandeau sur chaque page et le filigrane SPÉCIMEN rappellent que la commune est fictive. Ni armoiries ni sceau officiel.
 
 ## Couleurs
 
@@ -45,7 +45,7 @@ Règles :
 - Pas de vidéo automatique ni de moteur 3D
 - Polices hébergées avec le site (la maquette utilise Google Fonts)
 - Respect de `prefers-reduced-motion`, navigation au clavier
-- Brouillon limité à l'onglet : un téléphone est souvent partagé, et la déclaration contient des numéros de pièces d'identité
+- Brouillon enregistré par l'API, rien de personnel dans le navigateur : un téléphone est souvent partagé, et la déclaration contient des numéros de pièces d'identité
 
 ## Bilingue
 
@@ -56,8 +56,8 @@ Règles :
 
 ## Stack front-end
 
-React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Motion, TanStack Query, react-i18next.
+React, TypeScript, Vite, TanStack Query, react-i18next. Tailwind CSS, shadcn/ui et Motion étaient prévus, mais la maquette validée fonctionnait déjà en CSS simple : ils auraient ajouté du travail et des dépendances sans rien changer à l'écran.
 
 ## Maquette
 
-Fichier : `maquette/index.html`. Accueil, déclaration, espace mairie avec les rôles secrétaire et officier.
+Fichier : `maquette/index.html`, conservé comme trace de la validation. Le site réel est dans `frontend/`. Accueil, déclaration, espace mairie avec les rôles secrétaire et officier.
