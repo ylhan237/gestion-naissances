@@ -17,7 +17,7 @@ erDiagram
 
 ### utilisateur
 
-`id`, `nom`, `prenoms`, `email` (unique), `telephone`, `mot_de_passe_hash`, `role` (PARENT, AGENT, OFFICIER, ADMIN), `actif`, `cree_le`
+`id`, `nom`, `prenoms`, `email` (unique), `telephone`, `mot_de_passe_hash`, `role` (PARENT, AGENT, OFFICIER, ADMIN), `langue` (FR, EN), `actif`, `cree_le`
 
 ### declaration
 

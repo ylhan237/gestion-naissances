@@ -5,6 +5,7 @@
 - [x] 0. Cadrage et modèle de données
 - [x] 1. Installer les outils : Git, GitHub CLI, JDK 21, Node.js LTS, Docker Desktop
 - [x] 2. Créer le dépôt Git et faire le premier push sur GitHub (documentation seule)
+- [ ] 2 bis. Direction artistique et maquette de 3 écrans, à valider avant tout code (`04-design.md`)
 - [ ] 3. Back-end : squelette Spring Boot, PostgreSQL dans Docker, migrations Flyway
 - [ ] 4. Back-end : connexion et rôles
 - [ ] 5. Back-end : déclarations, pièces jointes, changements de statut, historique
@@ -14,7 +15,10 @@
 - [ ] 9. Dockerfiles et Docker Compose
 - [ ] 10. CI/CD avec GitHub Actions : tests, build, scan Trivy
 - [ ] 11. Déploiement sur le cluster Kubernetes (2 machines virtuelles)
-- [ ] 12. Migration vers AWS EKS avec Terraform
+- [ ] 12. Exploitation : GitOps, supervision, sauvegarde et restauration, pannes provoquées
+- [ ] 13. Migration vers AWS EKS avec Terraform
+
+Les étapes 9 à 13 sont détaillées dans `05-deploiement.md`.
 
 Les tests s'écrivent à chaque étape, pas à la fin. Chaque problème notable va dans `POSTMORTEM.md`.
 

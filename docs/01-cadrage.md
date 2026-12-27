@@ -40,6 +40,7 @@ Une déclaration `A_CORRIGER` repasse à `SOUMISE` après correction.
 - Saisie au guichet par un agent
 - Vérification, validation, historique des actions
 - Acte PDF avec QR code
+- Interface en français et en anglais
 - Recherche d'un acte
 
 ## Hors version 1
@@ -51,7 +52,7 @@ Notifications SMS ou e-mail, paiement, compte hôpital, plusieurs mairies, signa
 - Front-end : React
 - Back-end : une seule API Spring Boot (pas de microservices, inutiles à cette échelle)
 - Base de données : PostgreSQL
-- Déploiement : Docker, puis Kubernetes sur 2 machines virtuelles, puis AWS EKS
+- Déploiement : Docker, puis Kubernetes sur 2 machines virtuelles, puis AWS EKS (axe majeur, voir `05-deploiement.md`)
 
 ## Contraintes
 
