@@ -11,10 +11,10 @@ stateDiagram-v2
     A_CORRIGER --> SOUMISE : parent ou guichet renvoie
     EN_VERIFICATION --> TRANSMISE : agent transmet
     TRANSMISE --> REJETEE : officier rejette
-    TRANSMISE --> VALIDEE : officier valide (étape 6)
+    TRANSMISE --> VALIDEE : officier valide
 ```
 
-La validation arrive avec l'étape 6 : elle doit créer l'acte dans la même opération. Sinon, une déclaration pourrait être validée sans acte.
+La validation crée l'acte dans la même opération, voir `08-actes.md`.
 
 ## Qui voit quoi
 
@@ -35,7 +35,7 @@ Demander le dossier d'un autre répond 404, comme s'il n'existait pas.
 | `GET /api/declarations?statut=SOUMISE&page=0` | Liste selon le rôle |
 | `GET /api/declarations/{id}` | Dossier, pièces, historique et actions possibles |
 | `PUT /api/declarations/{id}` | Modifie le contenu |
-| `POST /api/declarations/{id}/actions` | `SOUMETTRE`, `PRENDRE_EN_CHARGE`, `DEMANDER_CORRECTION`, `TRANSMETTRE`, `REJETER` |
+| `POST /api/declarations/{id}/actions` | `SOUMETTRE`, `PRENDRE_EN_CHARGE`, `DEMANDER_CORRECTION`, `TRANSMETTRE`, `VALIDER`, `REJETER` |
 | `POST /api/declarations/{id}/pieces?type=...` | Ajoute un fichier |
 | `GET` ou `DELETE /api/declarations/{id}/pieces/{pieceId}` | Télécharge ou supprime un fichier |
 

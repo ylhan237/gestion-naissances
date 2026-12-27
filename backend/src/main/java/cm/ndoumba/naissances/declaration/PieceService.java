@@ -1,21 +1,16 @@
 package cm.ndoumba.naissances.declaration;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
-import java.util.HexFormat;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionSynchronization;
-import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import cm.ndoumba.naissances.commun.RegleException;
 import cm.ndoumba.naissances.compte.CompteConnecte;
 import cm.ndoumba.naissances.declaration.DeclarationVue.PieceVue;
-import cm.ndoumba.naissances.stockage.Stockage;
+import cm.ndoumba.naissances.stockage.Fichiers;
 
 @Service
 @Transactional
@@ -29,14 +24,14 @@ class PieceService {
 
 	private final PieceJointeRepository pieces;
 
-	private final Stockage stockage;
+	private final Fichiers fichiers;
 
 	PieceService(DeclarationService declarations, DeclarationRepository depot, PieceJointeRepository pieces,
-			Stockage stockage) {
+			Fichiers fichiers) {
 		this.declarations = declarations;
 		this.depot = depot;
 		this.pieces = pieces;
-		this.stockage = stockage;
+		this.fichiers = fichiers;
 	}
 
 	record Fichier(String nom, String typeMime, byte[] contenu) {
@@ -49,21 +44,16 @@ class PieceService {
 		}
 		String mime = reconnaitre(contenu);
 		String cle = "declarations/" + declarationId + "/" + UUID.randomUUID();
-		// Si la base refuse ensuite la ligne, le fichier est retiré
-		apresTransaction(TransactionSynchronization.STATUS_ROLLED_BACK, () -> stockage.supprimer(cle));
-		stockage.enregistrer(cle, contenu);
+		String sha256 = fichiers.enregistrer(cle, contenu);
 		return PieceVue.de(pieces.saveAndFlush(new PieceJointe(declarationId, type, nettoyerNom(nom), mime,
-				contenu.length, sha256(contenu), cle)));
+				contenu.length, sha256, cle)));
 	}
 
 	@Transactional(readOnly = true)
 	Fichier telecharger(long declarationId, long pieceId, CompteConnecte compte) {
 		declarations.visible(depot.findById(declarationId).orElse(null), compte);
 		var piece = trouver(declarationId, pieceId);
-		byte[] contenu = stockage.lire(piece.getCleStockage());
-		if (!sha256(contenu).equals(piece.getSha256())) {
-			throw new IllegalStateException("Pièce " + pieceId + " altérée dans le stockage");
-		}
+		byte[] contenu = fichiers.lire(piece.getCleStockage(), piece.getSha256());
 		return new Fichier(piece.getNomFichier(), piece.getTypeMime(), contenu);
 	}
 
@@ -71,8 +61,7 @@ class PieceService {
 		declarations.reserverPourModifier(declarationId, compte);
 		var piece = trouver(declarationId, pieceId);
 		pieces.delete(piece);
-		// Le fichier part seulement quand la base a confirmé
-		apresTransaction(TransactionSynchronization.STATUS_COMMITTED, () -> stockage.supprimer(piece.getCleStockage()));
+		fichiers.supprimer(piece.getCleStockage());
 	}
 
 	private PieceJointe trouver(long declarationId, long pieceId) {
@@ -104,26 +93,6 @@ class PieceService {
 			return "document";
 		}
 		return propre.length() > 255 ? propre.substring(propre.length() - 255) : propre;
-	}
-
-	private static String sha256(byte[] contenu) {
-		try {
-			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(contenu));
-		}
-		catch (NoSuchAlgorithmException e) {
-			throw new IllegalStateException(e);
-		}
-	}
-
-	private static void apresTransaction(int resultat, Runnable tache) {
-		TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-			@Override
-			public void afterCompletion(int statut) {
-				if (statut == resultat) {
-					tache.run();
-				}
-			}
-		});
 	}
 
 }

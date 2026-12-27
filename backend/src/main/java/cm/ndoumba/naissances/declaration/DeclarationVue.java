@@ -3,10 +3,12 @@ package cm.ndoumba.naissances.declaration;
 import java.time.Instant;
 import java.util.List;
 
+import cm.ndoumba.naissances.acte.ActeVue;
+
 /** Dossier complet. « actions » dit au site quels boutons afficher. */
 record DeclarationVue(Long id, String reference, Statut statut, Canal canal, long version, Instant creeLe,
 		Instant modifieeLe, Instant soumiseLe, Contenu contenu, List<PieceVue> pieces, List<EtapeVue> historique,
-		boolean modifiable, List<Action> actions) {
+		boolean modifiable, List<Action> actions, ActeVue acte) {
 
 	record PieceVue(Long id, PieceJointe.Type type, String nomFichier, String typeMime, long taille) {
 

@@ -9,7 +9,7 @@
 - [x] 3. Back-end : squelette Spring Boot, PostgreSQL dans Docker, migrations Flyway
 - [x] 4. Back-end : connexion et rôles (`06-connexion.md`)
 - [x] 5. Back-end : déclarations, pièces jointes, changements de statut, historique (`07-declarations.md`)
-- [ ] 6. Back-end : validation par l’officier, acte PDF, numérotation, QR code
+- [x] 6. Back-end : validation par l’officier, acte PDF, numérotation, QR code (`08-actes.md`)
 - [ ] 7. Front-end React : espace parent
 - [ ] 8. Front-end React : espaces agent, officier et admin
 - [ ] 9. Dockerfiles et Docker Compose

@@ -2,7 +2,6 @@ package cm.ndoumba.naissances.declaration;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -11,6 +10,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
+import cm.ndoumba.naissances.acte.Polices;
+import cm.ndoumba.naissances.commun.Horloge;
 import cm.ndoumba.naissances.commun.RegleException;
 import cm.ndoumba.naissances.declaration.PieceJointe.Type;
 
@@ -18,14 +19,15 @@ import cm.ndoumba.naissances.declaration.PieceJointe.Type;
 @Component
 class ControleDossier {
 
-	private static final ZoneId CAMEROUN = ZoneId.of("Africa/Douala");
-
 	private static final String OBLIGATOIRE = "Obligatoire";
 
 	private final int delaiJours;
 
-	ControleDossier(@Value("${app.declaration.delai-jours}") int delaiJours) {
+	private final Polices polices;
+
+	ControleDossier(@Value("${app.declaration.delai-jours}") int delaiJours, Polices polices) {
 		this.delaiJours = delaiJours;
+		this.polices = polices;
 	}
 
 	void verifierPere(Contenu c) {
@@ -52,7 +54,7 @@ class ControleDossier {
 		}
 		refuserSi(erreurs);
 
-		var envoi = (premierEnvoi != null ? premierEnvoi : Instant.now()).atZone(CAMEROUN).toLocalDate();
+		var envoi = (premierEnvoi != null ? premierEnvoi : Instant.now()).atZone(Horloge.CAMEROUN).toLocalDate();
 		if (c.enfant().dateNaissance().plusDays(delaiJours).isBefore(envoi)) {
 			throw new RegleException(HttpStatus.CONFLICT, "DELAI_DEPASSE",
 					"Le délai de " + delaiJours + " jours est dépassé, il faut se présenter à la mairie");
@@ -63,6 +65,7 @@ class ControleDossier {
 		var erreurs = new TreeMap<String, String>();
 		var d = c.declarant() != null ? c.declarant() : new Declarant(null, null, null, null);
 		exiger(erreurs, "declarant.nom", d.nom());
+		imprimable(erreurs, "declarant.prenoms", d.prenoms());
 		exiger(erreurs, "declarant.qualite", d.qualite());
 		exiger(erreurs, "declarant.telephone", d.telephone());
 
@@ -73,7 +76,8 @@ class ControleDossier {
 		exiger(erreurs, "enfant.dateNaissance", e.dateNaissance());
 		exiger(erreurs, "enfant.heureNaissance", e.heureNaissance());
 		exiger(erreurs, "enfant.lieuNaissance", e.lieuNaissance());
-		if (e.dateNaissance() != null && e.dateNaissance().isAfter(LocalDate.now(CAMEROUN))) {
+		imprimable(erreurs, "enfant.etablissementSante", e.etablissementSante());
+		if (e.dateNaissance() != null && e.dateNaissance().isAfter(Horloge.aujourdhui())) {
 			erreurs.put("enfant.dateNaissance", "Dans le futur");
 		}
 
@@ -89,6 +93,7 @@ class ControleDossier {
 	private void exigerIdentite(Map<String, String> erreurs, String qui, Identite identite, LocalDate naissance) {
 		var i = identite != null ? identite : new Identite(null, null, null, null, null, null, null, null);
 		exiger(erreurs, qui + ".nom", i.nom());
+		imprimable(erreurs, qui + ".prenoms", i.prenoms());
 		exiger(erreurs, qui + ".dateNaissance", i.dateNaissance());
 		exiger(erreurs, qui + ".lieuNaissance", i.lieuNaissance());
 		exiger(erreurs, qui + ".nationalite", i.nationalite());
@@ -100,9 +105,18 @@ class ControleDossier {
 		}
 	}
 
-	private static void exiger(Map<String, String> erreurs, String champ, Object valeur) {
+	private void exiger(Map<String, String> erreurs, String champ, Object valeur) {
 		if (valeur == null || valeur instanceof String texte && texte.isBlank()) {
 			erreurs.put(champ, OBLIGATOIRE);
+		}
+		else if (valeur instanceof String texte) {
+			imprimable(erreurs, champ, texte);
+		}
+	}
+
+	private void imprimable(Map<String, String> erreurs, String champ, String texte) {
+		if (!polices.peutEcrire(texte)) {
+			erreurs.put(champ, "Contient un caractère impossible à imprimer sur l'acte");
 		}
 	}
 

@@ -2,61 +2,22 @@ package cm.ndoumba.naissances;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
 import com.jayway.jsonpath.JsonPath;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 /** Parcours d'une déclaration, du brouillon du parent à la décision de l'officier. */
 @IntegrationTest
-class DeclarationTests {
-
-	static final byte[] PDF = "%PDF-1.7 fictif".getBytes(StandardCharsets.UTF_8);
-
-	static final String MERE = identite("Mbarga", "1998-04-12");
-
-	static final String PERE = identite("Essomba", "1995-01-30");
-
-	static final AtomicInteger numero = new AtomicInteger();
-
-	@Autowired
-	JdbcTemplate jdbc;
-
-	@Autowired
-	PasswordEncoder encodeur;
-
-	@Value("${local.server.port}")
-	int port;
-
-	Navigateur parent;
-
-	Navigateur agent;
-
-	Navigateur officier;
-
-	@BeforeEach
-	void connecter() {
-		parent = connecte("PARENT");
-		agent = connecte("AGENT");
-		officier = connecte("OFFICIER");
-	}
+class DeclarationTests extends ParcoursTest {
 
 	@Test
 	void parcoursCompletAvecUneCorrection() {
@@ -272,86 +233,6 @@ class DeclarationTests {
 				parent.post("/api/declarations/" + id + "/actions", "{}").statusCode(),
 				parent.get("/api/declarations/0").statusCode()))
 			.containsExactly(400, 400, 400, 400, 404);
-	}
-
-	private long soumise() {
-		long id = creer(parent, complet(aujourdhui()));
-		joindrePieces(parent, id);
-		assertThat(agir(parent, id, "SOUMETTRE", null).statusCode()).isEqualTo(200);
-		return id;
-	}
-
-	private static LocalDate aujourdhui() {
-		return LocalDate.now(ZoneId.of("Africa/Douala"));
-	}
-
-	private static String identite(String nom, String naissance) {
-		return """
-				{"nom":"%s","prenoms":"Test","dateNaissance":"%s","lieuNaissance":"Ndoumba","nationalite":"Camerounaise",
-				"profession":"Commerçante","domicile":"Ndoumba","numeroPieceIdentite":"FICTIF-1"}""".formatted(nom, naissance);
-	}
-
-	private static String complet(LocalDate naissance) {
-		return """
-				{"declarant":{"nom":"Mbarga","qualite":"MERE","telephone":"600000000"},
-				"enfant":{"nom":"Mbarga","prenoms":"Awa","sexe":"F","dateNaissance":"%s","heureNaissance":"06:30",
-				"lieuNaissance":"Ndoumba"},"pereDeclare":false,"mere":%s}""".formatted(naissance, MERE);
-	}
-
-	private static long creer(Navigateur n, String contenu) {
-		var reponse = n.post("/api/declarations", contenu);
-		assertThat(reponse.statusCode()).as(reponse.body()).isEqualTo(201);
-		return id(reponse);
-	}
-
-	private static long id(HttpResponse<String> reponse) {
-		return JsonPath.<Number>read(reponse.body(), "$.id").longValue();
-	}
-
-	private static long version(Navigateur n, long id) {
-		return JsonPath.<Number>read(n.get("/api/declarations/" + id).body(), "$.version").longValue();
-	}
-
-	private static List<Integer> idsListes(Navigateur n) {
-		return JsonPath.read(n.get("/api/declarations").body(), "$.declarations[*].id");
-	}
-
-	private static HttpResponse<String> modifier(Navigateur n, long id, String contenu) {
-		return modifier(n, id, contenu, version(n, id));
-	}
-
-	private static HttpResponse<String> modifier(Navigateur n, long id, String contenu, long version) {
-		return n.put("/api/declarations/" + id, "{\"version\":%d,\"contenu\":%s}".formatted(version, contenu));
-	}
-
-	private static HttpResponse<String> agir(Navigateur n, long id, String action, String motif) {
-		return agir(n, id, action, motif, version(n, id));
-	}
-
-	private static HttpResponse<String> agir(Navigateur n, long id, String action, String motif, long version) {
-		return n.post("/api/declarations/" + id + "/actions", "{\"action\":\"%s\",\"version\":%d,\"commentaire\":%s}"
-			.formatted(action, version, motif == null ? "null" : "\"" + motif + "\""));
-	}
-
-	private static long joindre(Navigateur n, long id, String type, String nom, byte[] contenu) {
-		var reponse = n.envoyerFichier("/api/declarations/" + id + "/pieces?type=" + type, nom, contenu);
-		assertThat(reponse.statusCode()).as(reponse.body()).isEqualTo(201);
-		return id(reponse);
-	}
-
-	private static void joindrePieces(Navigateur n, long id) {
-		joindre(n, id, "CERTIFICAT_NAISSANCE", "certificat.pdf", PDF);
-		joindre(n, id, "PIECE_IDENTITE_MERE", "mere.pdf", PDF);
-	}
-
-	private Navigateur connecte(String role) {
-		String email = "declaration" + numero.incrementAndGet() + "@exemple.test";
-		jdbc.update("""
-				INSERT INTO utilisateur (nom, prenoms, email, mot_de_passe_hash, role)
-				VALUES ('Test', 'Test', ?, ?, ?)""", email, encodeur.encode("un-mot-de-passe-long"), role);
-		var n = new Navigateur(port);
-		assertThat(n.connecter(email, "un-mot-de-passe-long")).isEqualTo(204);
-		return n;
 	}
 
 }
