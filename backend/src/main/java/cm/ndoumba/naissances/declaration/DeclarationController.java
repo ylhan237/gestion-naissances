@@ -58,8 +58,8 @@ class DeclarationController {
 
 	@GetMapping
 	PageDeclarations lister(@RequestParam(required = false) Statut statut,
-			@RequestParam(defaultValue = "0") @Min(0) int page, @AuthenticationPrincipal CompteConnecte compte) {
-		return declarations.lister(statut, page, compte);
+			@RequestParam(defaultValue = "") @Size(max = 100) String recherche, @RequestParam(defaultValue = "0") @Min(0) int page, @AuthenticationPrincipal CompteConnecte compte) {
+		return declarations.lister(statut, recherche, page, compte);
 	}
 
 	@GetMapping("/{id}")

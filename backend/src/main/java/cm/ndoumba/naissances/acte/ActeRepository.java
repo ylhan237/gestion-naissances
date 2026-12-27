@@ -9,6 +9,8 @@ import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import cm.ndoumba.naissances.commun.Recherche;
+
 /** En SQL direct : un acte s'ajoute et se lit, il ne se modifie jamais. */
 @Repository
 class ActeRepository {
@@ -78,7 +80,7 @@ class ActeRepository {
 				(contenu #>> '{declaration,enfant,dateNaissance}')::date AS enfant_date_naissance
 				FROM acte_naissance\s""" + FILTRE + " ORDER BY annee DESC, numero_ordre DESC LIMIT :limite OFFSET :debut")
 			.param("exact", texte)
-			.param("motif", motif(texte))
+			.param("motif", Recherche.motif(texte))
 			.param("limite", limite)
 			.param("debut", debut)
 			.query(Ligne.class)
@@ -88,14 +90,9 @@ class ActeRepository {
 	long compter(String texte) {
 		return jdbc.sql("SELECT count(*) FROM acte_naissance " + FILTRE)
 			.param("exact", texte)
-			.param("motif", motif(texte))
+			.param("motif", Recherche.motif(texte))
 			.query(Long.class)
 			.single();
-	}
-
-	// « % » et « _ » tapés par l'agent sont cherchés tels quels
-	private static String motif(String texte) {
-		return "%" + texte.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
 	}
 
 	private static Object utc(Instant instant) {

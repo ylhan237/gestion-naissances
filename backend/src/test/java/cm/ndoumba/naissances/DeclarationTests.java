@@ -2,6 +2,7 @@ package cm.ndoumba.naissances;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -118,6 +119,28 @@ class DeclarationTests extends ParcoursTest {
 		assertThat(agent.get("/api/declarations/" + id).statusCode()).isEqualTo(200);
 		assertThat(officier.get("/api/declarations/" + id).statusCode()).isEqualTo(404);
 		assertThat(connecte("ADMIN").get("/api/declarations").statusCode()).isEqualTo(403);
+	}
+
+	@Test
+	void laMairieRetrouveUnDossierParReferenceOuParNom() {
+		String nom = "Zé_" + System.nanoTime();
+		long id = creer(parent, complet(aujourdhui()).replace("\"nom\":\"Mbarga\",\"prenoms\":\"Test\"",
+				"\"nom\":\"" + nom + "\",\"prenoms\":\"Clarisse\""));
+		assertThat(idsTrouves(agent, nom)).as("brouillon d'un parent").isEmpty();
+		joindrePieces(parent, id);
+		agir(parent, id, "SOUMETTRE", null);
+
+		String reference = JsonPath.read(agent.get("/api/declarations/" + id).body(), "$.reference");
+		for (String texte : List.of(reference, reference.toLowerCase(), nom, "clarisse " + nom, nom + " Clarisse")) {
+			assertThat(idsTrouves(agent, texte)).as(texte).containsExactly((int) id);
+		}
+		assertThat(idsTrouves(agent, nom.replace('_', '%'))).as("caractère joker").isEmpty();
+		assertThat(idsTrouves(officier, nom)).as("dossier pas encore transmis").isEmpty();
+	}
+
+	private static List<Integer> idsTrouves(Navigateur n, String texte) {
+		return JsonPath.read(n.get("/api/declarations?recherche=" + URLEncoder.encode(texte, StandardCharsets.UTF_8)).body(),
+				"$.declarations[*].id");
 	}
 
 	@Test

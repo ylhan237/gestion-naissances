@@ -32,7 +32,7 @@ Demander le dossier d'un autre répond 404, comme s'il n'existait pas.
 | Route | Effet |
 |-------|-------|
 | `POST /api/declarations` | Crée un brouillon, même vide |
-| `GET /api/declarations?statut=SOUMISE&page=0` | Liste selon le rôle |
+| `GET /api/declarations?statut=SOUMISE&recherche=...&page=0` | Liste selon le rôle. La mairie cherche par référence, nom de l'enfant ou de la mère |
 | `GET /api/declarations/{id}` | Dossier, pièces, historique et actions possibles |
 | `PUT /api/declarations/{id}` | Modifie le contenu |
 | `POST /api/declarations/{id}/actions` | `SOUMETTRE`, `PRENDRE_EN_CHARGE`, `DEMANDER_CORRECTION`, `TRANSMETTRE`, `VALIDER`, `REJETER` |
