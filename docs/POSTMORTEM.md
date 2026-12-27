@@ -19,6 +19,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-27] E-mail en clair dans les logs
+
+- **Étape :** développement (connexion)
+- **Symptôme :** une inscription avec un e-mail déjà utilisé écrit `Key (lower(email::text))=(...) already exists` dans les logs
+- **Impact :** aucun en réel, repéré en relisant les logs de test avant publication
+- **Diagnostic :** tous les tests passaient. Le message venait du pilote PostgreSQL, repris par Hibernate
+- **Cause racine :** PostgreSQL joint à ses erreurs la valeur refusée, et le pilote la transmet par défaut
+- **Solution :** `logServerErrorDetail: false` dans la configuration de la connexion à la base
+- **Prévention :** relire les logs des cas d'erreur, pas seulement le résultat des tests
+- **Leçon :** des tests verts ne disent rien de ce que l'application écrit dans ses logs
+
 ## [2026-12-27] Métriques Prometheus introuvables pendant les tests
 
 - **Étape :** développement (back-end)

@@ -7,7 +7,7 @@
 - [x] 2. Créer le dépôt Git et faire le premier push sur GitHub (documentation seule)
 - [x] 2 bis. Direction artistique et maquette de 3 écrans, à valider avant tout code (`04-design.md`)
 - [x] 3. Back-end : squelette Spring Boot, PostgreSQL dans Docker, migrations Flyway
-- [ ] 4. Back-end : connexion et rôles
+- [x] 4. Back-end : connexion et rôles (`06-connexion.md`)
 - [ ] 5. Back-end : déclarations, pièces jointes, changements de statut, historique
 - [ ] 6. Back-end : acte PDF, numérotation, QR code
 - [ ] 7. Front-end React : espace parent
