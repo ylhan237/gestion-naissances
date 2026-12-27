@@ -5,490 +5,522 @@
 <title>Maquette gestion des naissances</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Caveat:wght@500&family=Familjen+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f6f8fc;--ink:#151a33;--indigo:#24307a;--deep:#182058;--green:#0b6b4f;--red:#a63d25;--sun:#f2b632;--line:#cfd5e6;--soft:#4a5273;
---display:"Familjen Grotesk","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible Next",Verdana,sans-serif}
+:root{color-scheme:light;--ink:#0b1030;--blue:#2a35c9;--night:#0d1240;--sun:#ffc83d;--mist:#eef0fb;--line:#d9ddf0;--soft:#535a7c;--green:#0a7a55;--red:#b93620;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:inherit}
-svg{display:block}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}a{color:inherit}svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
 
-/* barre de maquette */
-.demo{background:var(--ink);color:#fff;font-size:15px}
-.demo .wrap{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;padding-block:4px}
-.demo p{margin-inline-end:auto;color:#cdd3ea}
-.demo a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;border-bottom:3px solid transparent}
-.demo a[aria-current]{border-color:var(--sun);font-weight:600}
+.demo{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;padding:6px 20px;font-size:15px}
+.demo p{margin-inline-end:auto;color:var(--soft)}
+.demo a{padding:8px 14px;border-radius:99px;text-decoration:none;min-height:40px}
+.demo a[aria-current]{background:var(--ink);color:#fff}
 
-/* boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid transparent;border-radius:6px;font-weight:700;text-decoration:none;transition:background .15s,transform .15s}
-.btn:active{transform:translateY(2px)}
-.sun{background:var(--sun);color:var(--ink)}.sun:hover{background:#ffcb56}
-.main{background:var(--indigo);color:#fff}.main:hover{background:var(--deep)}
-.ghost{background:none;border-color:currentColor}.ghost:hover{background:rgb(120 135 200/.18)}
-.btn[disabled]{background:#dde1ee;color:#5b6280;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 26px;border:0;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.sun{background:var(--sun);color:var(--ink)}.sun:hover{background:#ffd666}
+.main{background:var(--blue);color:#fff}.main:hover{background:#1d27a6}
+.ghost{background:rgb(255 255 255/.14);color:#fff}.ghost:hover{background:rgb(255 255 255/.24)}
+.quiet{background:var(--mist)}.quiet:hover{background:#dfe3f7}
+.btn[disabled]{background:#e4e6f0;color:#666c88;cursor:not-allowed;transform:none}
+.lang{display:flex;padding:4px;border-radius:99px;background:rgb(130 140 220/.22)}
+.lang button{border:0;background:none;min-width:44px;min-height:36px;border-radius:99px;font-weight:700}
+.lang [aria-pressed=true]{background:#fff;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;line-height:1.15;margin-inline-end:auto}
+.brand svg{width:42px;height:42px;border-radius:12px;flex:none}
+.brand small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.head{display:flex;align-items:center;gap:14px}
 
-/* en-tête */
-.head{display:flex;align-items:center;gap:14px;padding-block:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 20px/1.1 var(--display);margin-inline-end:auto}
-.brand svg{width:44px;height:44px;border-radius:4px}
-.brand small{display:block;font:400 14px/1.3 var(--body)}
-.lang{display:flex;border:2px solid currentColor;border-radius:6px;overflow:hidden}
-.lang button{border:0;background:none;min-width:46px;min-height:40px;font-weight:700}
-.lang button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+/* ---------- l'acte : tout est proportionnel à sa largeur ---------- */
+.acte{container-type:inline-size;width:100%;background:#fff;color:#14182e;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 1px 0 #cdd2ea,0 30px 60px -20px rgb(8 12 60/.45)}
+.a{font-size:1.72cqw;line-height:1.3;padding:3.2em 3.6em 2.8em;position:relative}
+.a::after{content:"SPÉCIMEN";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:9.4em;letter-spacing:.04em;color:var(--blue);opacity:.075;transform:rotate(-52deg);pointer-events:none}
+.a header{display:grid;grid-template-columns:1fr 6.4em 1fr;gap:1em;text-align:center;align-items:center}
+.a header p{font-weight:700}.a header span{display:block;font-weight:400;font-size:.9em}
+.a header svg{width:6.4em;height:6.4em;border-radius:50%}
+.a .ctr{text-align:center;margin-top:1em}
+.a h4{font-size:2.35em;letter-spacing:-.02em;line-height:1.1;margin:.35em 0 .2em;text-align:center}.a h4 span{font-weight:400}
+.a .num{text-align:center;font-size:1.25em;font-weight:600;margin-bottom:.7em}
+.g{padding:.45em .8em;margin-inline:-.8em;border-radius:.8em;transition:background .5s}
+.g.on{background:#fff3cf}
+.r{display:flex;gap:.6em;align-items:baseline;padding-block:.27em}
+.r span{flex:none}.r span i{font-style:normal;color:#5a607e}
+.r b{flex:1;border-bottom:.13em dotted #9aa0bd;min-height:1.45em;font-weight:600;color:#1a279f;overflow-wrap:anywhere}
+.r b:empty::before{content:"\200b"}
+.r b:not(:empty){border-bottom-color:#c8cce2}
+.a .txt{margin-top:.5em}
+.sig{display:grid;grid-template-columns:1fr 7em 1fr;gap:1.5em;text-align:center;margin-top:1.1em;align-items:end}
+.sig>div>svg{height:6.2em;width:100%;color:#1a279f}
+.sig .q{width:7em;height:7em}
+.sig p{border-top:.12em solid #14182e;padding-top:.4em;font-weight:600}.sig p span{display:block;font-weight:400}
+.ink{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.draw .ink{animation:ink 1.3s .2s both ease-in-out}
+@keyframes ink{from{stroke-dashoffset:1}}
+.seal{position:absolute;right:3.2em;bottom:6.4em;width:8.6em;height:8.6em;color:var(--red);opacity:.72;transform:rotate(-13deg);mix-blend-mode:multiply}
+.draw .seal{animation:seal .45s 1.4s both var(--ease)}
+@keyframes seal{from{opacity:0;transform:rotate(-30deg) scale(1.9)}}
+.write .r b{animation:write .55s both ease-out;animation-delay:calc(.35s + var(--n)*85ms)}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.flash{animation:flash .7s ease-out}@keyframes flash{from{background:#ffe08a}}
 
-/* accueil */
-.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--indigo);color:#fff;min-height:min(820px,calc(100vh - 48px))}
-.hero .left{display:flex;flex-direction:column;padding:0 clamp(20px,4vw,64px) 40px max(20px,calc((100vw - 1240px)/2))}
-.hero .say{margin-block:auto;padding-block:32px;max-width:640px}
-.hero h1{font-size:clamp(38px,5.1vw,72px);line-height:1}
-.hero .say>p{font-size:20px;margin-top:22px;max-width:33em;color:#e3e7f8}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.pic{position:relative;background:var(--sun);display:flex;flex-direction:column;overflow:hidden}
-.pic .edge{position:absolute;inset:0 auto 0 0;width:44px;height:100%;z-index:1}
-.pic .scene{flex:1;width:100%;min-height:0;align-self:end}
-.sew{position:relative;z-index:2;background:#fff;color:var(--ink);padding:16px 24px 18px 68px;display:grid;gap:6px}
-.sew label{font-weight:700}
-.sew p{font-size:15px;color:var(--soft)}
-input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid #7780a5;border-radius:6px;background:#fff;font-size:18px}
-input:focus,textarea:focus{border-color:var(--indigo)}
-.rock{transform-origin:300px 640px;animation:rock 6s ease-in-out infinite alternate}
-.sleep{transform-box:fill-box;transform-origin:50% 60%;animation:breath 3s ease-in-out infinite alternate}
-@keyframes rock{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
-@keyframes breath{to{transform:scale(1.02)}}
-.weave .t{animation:weave .5s both cubic-bezier(.2,.8,.3,1);animation-delay:calc(var(--i)*22ms);transform-box:fill-box;transform-origin:50% 50%}
-@keyframes weave{from{opacity:0;transform:scale(.2) rotate(-45deg)}}
+/* ---------- accueil ---------- */
+.hero{margin:0 10px;border-radius:34px;background:var(--blue);color:#fff;position:relative;overflow:clip}
+.hero>.bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);opacity:.16;translate:calc(var(--mx,0)*-26px) calc(var(--my,0)*-26px);transition:translate .5s ease-out;mask:linear-gradient(#0000 6%,#000 60%)}
+.hero .head{position:relative;padding:20px 26px}
+.hero .say{position:relative;text-align:center;max-width:1000px;margin:clamp(28px,5.5vh,64px) auto 0;padding-inline:20px}
+.hero h1{font-size:clamp(42px,7.1vw,100px);line-height:.96;letter-spacing:-.045em}
+.hero .say p{font-size:clamp(18px,1.6vw,22px);max-width:36em;margin:22px auto 0;color:#e4e7ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.stage{position:relative;perspective:1500px;width:min(720px,100% - 40px);margin:46px auto 0;padding-bottom:70px}
+.sheet{transform-origin:50% 0;transform:rotateX(calc((1 - var(--p,0))*34deg)) rotateY(calc(var(--mx,0)*3deg)) scale(calc(.94 + var(--p,0)*.06));will-change:transform}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;width:250px;display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center;font-size:15px;line-height:1.35;box-shadow:0 24px 50px -18px rgb(5 8 50/.6);animation:pop .7s both var(--ease);translate:calc(var(--mx,0)*var(--d)) calc(var(--my,0)*var(--d));transition:translate .4s ease-out}
+.float b{font-size:16px}.float svg{width:44px;height:44px;grid-row:span 2}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85)}}
+.f1{left:-215px;top:90px;animation-delay:1.1s;--d:22px}.f2{right:-225px;top:200px;animation-delay:1.6s;--d:-28px}.f3{left:-218px;top:430px;animation-delay:2.1s;--d:-18px}
 
-.sect{padding-block:clamp(56px,8vw,104px)}
-.sect h2{font-size:clamp(30px,3.7vw,48px);max-width:18em}
-.path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px}
-.path li{padding-inline-end:28px}
-.path svg{width:calc(100% + 28px);height:72px;margin-bottom:20px}
-.path h3{font-size:23px;margin-bottom:8px}
-.path b{color:var(--indigo)}
-.ready{background:var(--green);color:#fff}
-.ready .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,90px);align-items:start}
-.ready .wrap>div>p{margin-top:18px;font-size:19px;color:#e0f2ea}
-.papers{list-style:none}
-.papers li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding-block:20px;border-top:2px dashed rgb(255 255 255/.45)}
-.papers li:first-child{border:0;padding-top:0}
-.papers h3{font-size:23px;margin-bottom:4px}
-.check .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
-.check form{display:grid;gap:12px;margin-top:26px}
-.check label{font-weight:700}
-.check .hint{color:var(--soft);font-size:16px}
-.act{background:#fff;border:2px solid var(--indigo);padding:0 0 22px;transform:rotate(1.2deg);max-width:500px;justify-self:end;width:100%}
-.act>svg{width:100%;height:auto}
-.act dl{padding:20px 24px 0;display:grid;gap:10px}
-.act dt{font-size:15px;color:var(--soft)}
-.act dd{font:700 21px/1.2 var(--display)}
-.act .ok{color:var(--green)}.act .no{color:var(--red)}
-.faq{background:#e6eaf7}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,6vw,90px)}
-summary{font:700 21px/1.3 var(--display);padding-block:18px;cursor:pointer}
-details{border-bottom:2px solid #b9c2e0}
-details p{padding-bottom:20px;max-width:62ch}
-.foot{background:var(--deep);color:#fff}
-.foot>svg{width:100%;height:64px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;padding-block:40px;color:#dfe4f8}
-.foot p{max-width:46ch}
+.sect{padding-block:clamp(72px,10vw,140px)}
+.big{font-size:clamp(34px,5vw,68px);max-width:15em}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,6vw,100px)}
+.story li{list-style:none;min-height:74vh;display:grid;align-content:center;gap:14px;opacity:.28;transition:opacity .4s}
+.story li.on{opacity:1}
+.story h3{font-size:clamp(28px,3vw,42px)}.story li p{font-size:19px;max-width:27em;color:var(--soft)}
+.view{position:sticky;top:9vh;isolation:isolate;height:82vh;border-radius:34px;overflow:hidden;background:var(--c,var(--blue));transition:background .6s;display:grid;place-items:center;padding:30px}
+.view>.bg{position:absolute;inset:0;width:100%;height:100%;color:#fff;opacity:.16}
+.pane{position:relative;width:min(460px,100%);background:#fff;border-radius:26px;padding:26px;display:grid;gap:14px;animation:pop .6s both var(--ease);box-shadow:0 40px 70px -30px rgb(5 8 50/.55);color:var(--ink)}
+.pane h4{margin:0;font-size:25px;line-height:1.1;letter-spacing:-.02em}
+.fake{border-radius:14px;background:var(--mist);padding:14px 16px;font-weight:600}.fake small{display:block;font-weight:400;color:var(--soft)}
+.tick{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;font-weight:600}
+.tick svg{width:28px;height:28px;color:var(--green);animation:pop .45s both var(--ease);animation-delay:calc(.3s + var(--n)*.22s)}
+.story .in{display:none}
 
-/* déclaration */
-.decl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38vw);min-height:calc(100vh - 48px)}
-.decl .side{background:var(--deep);position:sticky;top:0;height:100vh;overflow:hidden}
-.decl .side svg{width:100%;height:100%}
-.decl .col{width:min(560px,100% - 40px);margin-inline:auto;display:flex;flex-direction:column;padding-bottom:28px}
-.prog{display:flex;gap:4px}
-.prog span{flex:1;aspect-ratio:2;background:#dde2f0;border-radius:3px;overflow:hidden}
-.prog svg{width:100%;height:100%}
-.prog+p{margin-top:8px;font-size:15px;color:var(--soft)}
-.q{margin-block:clamp(28px,6vh,64px) auto;display:grid;gap:22px}
-.q h1{font-size:clamp(31px,3.6vw,44px)}
-.q h1:focus{outline:0;box-shadow:none}
-.q .lead{color:var(--soft);margin-top:-10px}
-.f{display:grid;gap:6px}.f label,.f legend{font-weight:700}.f small{font-size:15px;color:var(--soft)}
-.f .err{color:var(--red);font-weight:600;font-size:16px}
-.f [aria-invalid=true]{border-color:var(--red);background:#fdf3f0}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:48px}
+.bento>div{border-radius:30px;padding:30px;background:var(--mist);display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.bento h3{font-size:clamp(25px,2.3vw,32px)}.bento p{max-width:34em}
+.b1{grid-column:span 4;background:var(--sun)!important;min-height:430px}
+.b2{grid-column:span 2;background:var(--night)!important;color:#fff}
+.b3,.b4,.b5{grid-column:span 2}
+.b5{background:var(--green)!important;color:#fff}
+.fan{margin-top:auto;height:230px;position:relative}
+.fan div{position:absolute;bottom:-60px;left:calc(50% - 105px);width:210px;height:250px;background:#fff;border-radius:16px;padding:18px;font-weight:700;line-height:1.2;transform-origin:50% 130%;transition:transform .7s var(--ease);box-shadow:0 14px 30px -14px rgb(70 45 0/.55)}
+.fan svg{width:44px;height:44px;margin-bottom:12px}
+.fan div:nth-child(1){transform:rotate(-15deg)}.fan div:nth-child(3){transform:rotate(15deg)}
+.fan:hover div:nth-child(1),.fan.go div:nth-child(1){transform:translateX(-96%) rotate(-7deg)}.fan:hover div:nth-child(3),.fan.go div:nth-child(3){transform:translateX(96%) rotate(7deg)}
+.left{font-size:84px;font-weight:800;line-height:.9;letter-spacing:-.05em;margin-top:auto;font-variant-numeric:tabular-nums}
+.meter{height:12px;border-radius:9px;background:rgb(255 255 255/.18);overflow:hidden}.meter i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .6s var(--ease)}
+.b2 label{font-weight:600}.b2 input{background:#fff;color:var(--ink)}
+
+.verif{background:var(--night);color:#fff;margin-inline:10px;border-radius:34px}
+.verif .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,7vw,110px);align-items:center}
+.verif form{display:grid;gap:12px;margin-top:30px;max-width:460px}.verif label{font-weight:600}
+.verif .hint{color:#c3c9ee}
+.scan{position:relative;max-width:470px;justify-self:end;width:100%}
+.scan.go::after{content:"";position:absolute;inset:0 -14px auto;height:4px;border-radius:4px;background:var(--sun);animation:scan 1.1s ease-in-out both}
+@keyframes scan{from{top:0}80%{opacity:1}to{top:100%;opacity:0}}
+.res{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:20px;background:#fff;color:var(--green);font-weight:700;font-size:20px;line-height:1.2;margin-bottom:14px}
+.res.no{color:var(--red)}.res svg{width:34px;height:34px;flex:none}
+.crop{border-radius:12px;max-height:430px;overflow:hidden}
+
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,6vw,90px)}
+details{border-radius:20px;background:var(--mist);margin-bottom:10px;padding-inline:24px}
+summary{font-weight:700;font-size:20px;line-height:1.3;padding-block:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border:solid;border-width:0 3px 3px 0;rotate:45deg;flex:none;margin-top:5px;transition:rotate .3s}
+details[open] summary::after{rotate:225deg}
+details p{padding-bottom:22px;max-width:60ch}
+.foot{margin:0 10px 10px;border-radius:34px;background:var(--blue);color:#fff;overflow:hidden}
+.foot>svg{width:100%;height:120px;opacity:.55}
+.foot>div{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;padding:44px 30px 24px}.foot p{max-width:48ch}
+
+/* ---------- déclaration ---------- */
+.decl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:0 10px 10px;height:calc(100vh - 54px);min-height:640px}
+.form{display:flex;flex-direction:column;padding:10px clamp(16px,4vw,70px) 16px;overflow-y:auto}
+.prog{height:8px;border-radius:9px;background:var(--mist);overflow:hidden;margin-top:18px}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .6s var(--ease)}
+.form>small{margin-top:8px;color:var(--soft);font-size:15px}
+.q{margin-block:auto;padding-block:26px;display:grid;gap:18px;view-transition-name:question}
+.q h1{font-size:clamp(32px,3.7vw,52px)}.q h1:focus{outline:0;box-shadow:none}
+.q .lead{color:var(--soft);font-size:18px;margin-top:-6px}
+.f{display:grid;gap:6px}.f label{font-weight:600}.f small{color:var(--soft);font-size:15px}
+.err{color:var(--red);font-weight:600;font-size:15px}.err:empty{display:none}
+input,textarea,select{width:100%;min-height:56px;padding:10px 18px;border:2px solid #868db0;border-radius:16px;background:#fff;color:var(--ink);font-size:18px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgb(42 53 201/.2)}
+[aria-invalid=true]{border-color:var(--red)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pick{display:grid;gap:10px;border:0;padding:0;margin:0}
-.pick label{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;background:#fff;border:2px solid #7780a5;border-radius:6px;font-weight:700;font-size:19px;cursor:pointer}
-.pick label:has(:checked){background:var(--indigo);border-color:var(--indigo);color:#fff}
-.pick label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
-.pick input{width:22px;min-height:22px;height:22px;accent-color:var(--sun);flex:none}
-.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 18px;background:#fff;border:2px dashed #7780a5;border-radius:6px}
-.file.on{border:2px solid var(--green)}
-.file small{color:var(--soft)}.file.on small{color:var(--green);font-weight:600}
-.file .btn{min-height:44px;padding:6px 16px}
-.nav{display:flex;gap:12px;margin-top:34px}.nav .btn:last-child{flex:1}
-.warn{background:#fff4d6;border:2px solid var(--sun);border-radius:6px;padding:18px;display:grid;gap:6px}
-.sum{display:grid}
-.sum>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;padding-block:12px;border-bottom:1px solid var(--line);align-items:baseline}
-.sum dt{color:var(--soft)}.sum dd{font-weight:600}
-.sum button{border:0;background:none;text-decoration:underline;color:var(--indigo);min-height:32px}
-.refnum{font:700 30px/1.1 var(--display);background:var(--sun);padding:16px 18px;border-radius:6px}
+.pick{border:0;margin:0;padding:0;display:grid;gap:10px}
+.pick label{display:flex;gap:16px;align-items:center;min-height:74px;padding:12px 22px;border-radius:20px;background:var(--mist);font-weight:600;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.pick label:has(:checked){background:var(--blue);color:#fff}
+.pick label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.pick input{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--sun);box-shadow:none}
+.pick small{display:block;font-weight:400;font-size:15px;color:inherit;opacity:.85}
+.warn{background:#fff3cf;border-radius:20px;padding:20px;display:grid;gap:6px}
+.doc{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:16px 16px 16px 22px;border-radius:20px;background:var(--mist);transition:background .3s}
+.doc small{color:var(--soft)}.doc .btn{grid-row:1/3;grid-column:2;min-height:46px;background:#fff}
+.doc.on{background:#dcf3e9}.doc.on small{color:#07583d;font-weight:600}
+.nav{display:flex;gap:10px}.nav .main{flex:1}
+.see{display:none}
+.live{background:var(--blue);border-radius:34px;overflow:hidden;position:relative;display:grid;place-items:start center;padding:34px}
+.cam{width:min(640px,100%);transition:transform .9s var(--ease);transform-origin:50% 0}
+.live>p{position:absolute;inset:auto 20px 20px;margin-inline:auto;width:fit-content;background:var(--night);color:#fff;border-radius:99px;padding:10px 20px;font-size:15px}
+.ref{font-size:clamp(34px,4vw,54px);font-weight:800;letter-spacing:-.03em;background:var(--sun);border-radius:24px;padding:22px 26px;line-height:1}
 
-/* mairie */
-.town{font-size:16px}
-.bar{background:var(--indigo);color:#fff}
-.bar .wrap,.town .wrap{width:min(1480px,100% - 40px)}
-.who{display:flex;align-items:center;gap:10px;font-weight:600}
-.today{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;padding-block:26px 18px}
-.today h1{font-size:32px;margin-inline-end:auto}
-.search{width:min(360px,100%)}.search input{min-height:46px;font-size:16px}
-.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line)}
-.tabs button{flex:none;border:0;background:none;padding:10px 14px;min-height:46px;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-2px}
-.tabs button[aria-pressed=true]{border-color:var(--indigo);color:var(--indigo)}
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;padding-block:18px 60px;align-items:start}
-.list{list-style:none;padding:0;margin:0}
-.list button{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 14px;text-align:start;align-items:center;padding:11px 10px;border:0;border-bottom:1px solid var(--line);background:none}
-.list button:hover{background:#eaeefa}
-.list button[aria-current=true]{background:#dfe5f8}
-.list svg{width:48px;height:48px;border-radius:4px;grid-row:span 2}
-.list b{font:700 18px/1.25 var(--display)}
-.list small{font-size:14px;color:var(--soft);grid-column:2}
-.list time{font-size:14px;color:var(--soft);text-align:end}
-.st{font-size:14px;font-weight:700;border-radius:4px;padding:3px 9px;white-space:nowrap;justify-self:end}
-.SOUMISE{background:#ffe5a6;color:#4d3500}.EN_VERIFICATION{background:#dbe1fa;color:#24307a}.A_CORRIGER{background:#f9dcd3;color:#85301b}.TRANSMISE{background:#d3eee3;color:#095740}
-.file2{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.file2>header{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 170px}
-.file2 header div{padding:22px 24px}
-.file2 header h2{font-size:30px}.file2 header p{color:#d5dcf6;margin:6px 0 12px}
-.file2 header .st{display:inline-block}
-.file2 header>svg{width:100%;height:100%}
-.body{padding:22px 24px;display:grid;gap:24px}
-.body h3{font-size:21px;margin-bottom:10px}
-.cmp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
-.pts{display:grid}
-.pts label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding-block:11px;border-bottom:1px solid var(--line);cursor:pointer}
-.pts input{width:22px;height:22px;min-height:22px;accent-color:var(--green);margin:2px 0 0;grid-row:span 3}
-.pts span{font-size:14px;color:var(--soft)}
-.pts em{font-style:normal;font-weight:600;color:var(--red);font-size:15px}
-.cert{background:#fffdf4;border:1px solid #d9d2b5;padding:18px 20px;transform:rotate(-1deg);box-shadow:0 2px 0 #d9d2b5;font-size:14px}
-.cert h4{margin:0 0 10px;font:700 16px/1.2 var(--display);text-align:center;color:#234a8a}
-.cert p{border-bottom:1px dotted #8d8d9d;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;line-height:1.7}
-.cert i{font:500 23px/1.15 Caveat,cursive;color:#1b2f8c}
-.cert .bad{background:#ffd9cc}
-.stamp{margin:14px 0 0 auto;width:88px;height:88px;color:#4a55a8;transform:rotate(-14deg)}
-.do{display:grid;gap:12px}
-.do div{display:flex;flex-wrap:wrap;gap:12px}
-.do .hint{color:var(--soft)}
-.hist{list-style:none;padding:0;margin:0}
-.hist li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding-block:7px}
-.hist time{color:var(--soft)}
-.toast{position:fixed;inset:auto 20px 24px;margin-inline:auto;width:fit-content;max-width:calc(100% - 40px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:6px;font-weight:600;z-index:9;transition:opacity .2s,transform .2s}
-.toast:empty{opacity:0;transform:translateY(20px);pointer-events:none}
-.none{padding:40px 10px;color:var(--soft)}
+/* ---------- mairie ---------- */
+.town{display:grid;grid-template-columns:230px 330px minmax(0,1fr);gap:10px;padding:0 10px 10px;font-size:16px;min-height:calc(100vh - 54px);align-items:start}
+.rail{background:var(--night);color:#fff;border-radius:28px;padding:22px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:10px;height:calc(100vh - 20px);min-height:520px}
+.rail .brand{margin:0}.rail .lang{margin-top:auto;align-self:start}
+.role{display:grid;gap:6px}.role p{font-size:15px;color:#c3c9ee}
+.role button{border:0;border-radius:16px;padding:12px 14px;text-align:start;background:none;color:#fff;font-weight:600;line-height:1.25}
+.role button small{display:block;font-weight:400;font-size:14px;color:#c3c9ee}
+.role button:hover{background:rgb(255 255 255/.08)}
+.role [aria-pressed=true]{background:var(--sun)!important;color:var(--ink)}.role [aria-pressed=true] small{color:#463a10}
+.inbox{padding:12px 6px;display:grid;gap:12px}
+.inbox h1{font-size:30px;padding-inline:8px}
+.inbox input{min-height:48px;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:0;border-radius:99px;background:var(--mist);padding:7px 13px;font-weight:600;font-size:15px;min-height:38px}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.list{list-style:none;display:grid;gap:4px;margin-top:14px}
+.list button{width:100%;border:0;background:none;border-radius:18px;padding:13px 14px;text-align:start;display:grid;grid-template-columns:1fr auto;gap:2px 10px;transition:background .2s}
+.list button:hover{background:#f5f6fd}.list [aria-current=true]{background:var(--mist)}
+.list b{font-size:17px;line-height:1.25}.list small,.list time{font-size:14px;color:var(--soft)}
+.st{font-size:14px;font-weight:600;border-radius:99px;padding:4px 12px;white-space:nowrap;background:#dfe3fb;color:#1d27a6;width:fit-content}
+.A_CORRIGER,.REJETEE{background:#fbdfd8;color:#8d2613}.TRANSMISE{background:#ffeab0;color:#584000}.VALIDEE{background:#d3f0e4;color:#07583d}
+.file{background:var(--mist);border-radius:28px;padding:26px;display:grid;gap:22px;min-height:calc(100vh - 64px);align-content:start}
+.file>header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}.file h2{font-size:clamp(28px,2.8vw,40px)}
+.file>header>div:first-child{margin-inline-end:auto}.file>header p{color:var(--soft);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{min-height:48px;padding:8px 20px}.acts .quiet{background:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:#fff;border-radius:22px;padding:22px}.card h3{font-size:21px;margin-bottom:10px}
+.pt{display:grid;grid-template-columns:26px 1fr;gap:0 14px;padding-block:11px;cursor:pointer;border-top:1px solid var(--line)}
+.pt input{width:24px;height:24px;min-height:24px;grid-row:span 3;accent-color:var(--green)}
+.pt span{font-size:14px;color:var(--soft)}.pt em{font-style:normal;color:var(--red);font-weight:600;font-size:15px}
+.hosp dl{display:grid;gap:10px}.hosp dt{font-size:14px;color:var(--soft)}.hosp dd{font-weight:600}
+.hosp .bad{background:#fbdfd8;border-radius:12px;margin:-6px -10px;padding:6px 10px}
+.why{background:#fff;border-radius:22px;padding:20px;display:grid;gap:12px}
+.hist{list-style:none;display:grid;gap:8px}.hist time{color:var(--soft);display:inline-block;width:8.6em}
+.off .acte{max-width:760px;margin-inline:auto}
+.none{padding:26px 14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:99px;padding:14px 26px;font-weight:600;z-index:9;transition:opacity .25s,transform .4s var(--ease);max-width:calc(100% - 32px);width:max-content}
+.toast:empty{opacity:0;transform:translateY(40px);pointer-events:none}
 
-@media(max-width:960px){
-.hero,.ready .wrap,.check .wrap,.faq .wrap,.desk,.decl{grid-template-columns:minmax(0,1fr)}
-.hero .left{padding:0 20px}
-.hero .say{padding-block:20px 36px}
-.pic .edge{display:none}.sew{padding:16px 20px 20px}.pic .scene{flex:none;height:auto;aspect-ratio:600/640;max-height:560px}
-.path{grid-template-columns:minmax(0,1fr);gap:26px}
-.path li{padding:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 18px}.path svg{width:72px;grid-row:span 2;margin:0}
-.path p{grid-column:2}
-.act{justify-self:start}
-.decl .side{display:none}
-.decl .col{min-height:calc(100svh - 48px)}
+::view-transition-group(*){animation-duration:.38s}
+::view-transition-old(question){animation:vo .2s both ease-in}::view-transition-new(question){animation:vn .38s both var(--ease)}
+@keyframes vo{to{opacity:0;transform:translateX(-50px)}}@keyframes vn{from{opacity:0;transform:translateX(70px)}}
+
+@media(max-width:1180px){.float{display:none}.town{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.rail{grid-column:1/-1;position:static;height:auto;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px}.role{grid-auto-flow:column}.role p{display:none}.rail .lang{margin:0 0 0 auto;align-self:center}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.story,.verif .wrap,.faq,.town,.decl{grid-template-columns:minmax(0,1fr)}
+.story .view.fix{display:none}.story li{min-height:0;opacity:1;margin-bottom:44px}.story .in{display:grid;position:static;height:auto;min-height:380px;margin-top:10px;padding:26px 18px}
+.bento>div{grid-column:1/-1!important;padding:26px 22px}.scan{justify-self:start}
+.decl{height:auto;min-height:calc(100svh - 90px)}.form{overflow:visible}
+.live{display:none}.live.open{display:block;place-items:start;position:fixed;inset:0;z-index:8;border-radius:0;padding:70px 12px 90px;overflow:auto}
+.live.open .cam{transform:none!important;width:640px}.live .btn{position:fixed;top:12px;right:12px}.live.open>p{display:none}
+.see{display:inline-flex;align-self:start;min-height:44px;padding:6px 18px;margin-top:12px}
+.file{min-height:0;padding:20px 14px}.hist time{display:block}
 }
-@media(max-width:560px){
-.demo p{width:100%;font-size:14px;padding-top:6px}
-.cta .btn{width:100%}
-.head .who span{display:none}
-.file2>header{grid-template-columns:minmax(0,1fr) 84px}
-.cmp{grid-template-columns:minmax(0,1fr)}
-.sum>div{grid-template-columns:minmax(0,1fr) auto}.sum dt{grid-column:1/-1;margin-bottom:-10px}
-.hist li{grid-template-columns:minmax(0,1fr);gap:0}
-}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(min-width:861px){.live .btn{display:none}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}.two input{padding-inline:12px;font-size:17px}.demo{padding:6px 12px}.demo p{width:100%;font-size:14px}.demo a{padding:8px 12px}.hero .head{padding:16px}.cta .btn{width:100%}.stage{width:calc(100% - 24px)}.brand small{display:none}.b1{min-height:0}.fan{height:auto;display:grid;gap:8px;margin-top:14px}.fan div{position:static;width:auto;height:auto;transform:none!important;display:flex;align-items:center;gap:14px;padding:12px}.fan svg{margin:0;flex:none}.rail{border-radius:22px}.role{grid-auto-flow:row;width:100%}.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.sheet{transform:none}}
 </style>
 </head>
 <body>
-<nav class="demo" aria-label="Écrans de la maquette"><div class="wrap" id="demo"></div></nav>
+<nav class="demo" id="demo"></nav>
 <main id="app"></main>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 {
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-
-/* ---------- langue ---------- */
-let lang = 'fr';
-try { lang = localStorage.getItem('gn-lang') || 'fr'; } catch {}
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+let lang = store('gn-lang') || 'fr';
 const L = (fr, en) => lang === 'fr' ? fr : en;
 
-/* ---------- motifs : chaque lettre du prénom choisit un dessin ---------- */
-const S = 'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
-const D = S + ' stroke-dasharray="6 6.5"';
-const M = [
-  `<circle cx="50" cy="50" r="38" ${D}/><circle cx="50" cy="50" r="24" ${S}/><circle cx="50" cy="50" r="9" fill="currentColor"/>`,
-  `<path d="M50 8 92 50 50 92 8 50Z" ${D}/><path d="M50 27 73 50 50 73 27 50Z" ${S}/><path d="M50 41 59 50 50 59 41 50Z" fill="currentColor"/>`,
-  `<path d="M50 14V86M14 50H86" ${S}/><path d="M50 32 68 50 50 68 32 50Z" fill="currentColor"/><g fill="currentColor"><circle cx="22" cy="22" r="7"/><circle cx="78" cy="22" r="7"/><circle cx="22" cy="78" r="7"/><circle cx="78" cy="78" r="7"/></g>`,
-  `<path d="M6 32 28 12 50 32 72 12 94 32M6 88 28 68 50 88 72 68 94 88" ${S}/><path d="M6 60 28 40 50 60 72 40 94 60" ${D}/>`,
-  `<path d="M50 10V90M10 50H90M22 22 78 78M78 22 22 78" ${D}/><circle cx="50" cy="50" r="15" fill="currentColor"/>`,
-  `<path d="M10 10H90L50 48ZM10 90H90L50 52Z" fill="currentColor"/><path d="M10 24V76L36 50ZM90 24V76L64 50Z" ${S}/>`,
-  `<path d="M10 90A80 80 0 0 1 90 10M34 90A56 56 0 0 1 90 34" ${S}/><path d="M58 90A32 32 0 0 1 90 58" ${D}/><circle cx="26" cy="26" r="10" fill="currentColor"/>`,
-  `<path d="M22 12V38Q50 62 78 38V12M22 88V62Q50 38 78 62V88" ${S}/><circle cx="50" cy="20" r="7" fill="currentColor"/><circle cx="50" cy="80" r="7" fill="currentColor"/>`,
-  `<path d="M12 12H88V88H12Z" ${D}/><path d="M30 30H70V70H30Z" ${S}/><path d="M43 43H57V57H43Z" fill="currentColor"/>`
-];
-const letters = n => {
-  const a = String(n || '').normalize('NFD').toLowerCase().replace(/[^a-z]/g, '');
-  return [...(a || 'naissance')].map(c => c.charCodeAt(0) - 97);
-};
-/* étoffe en miroir, comme un pagne plié ; un seul motif jaune par prénom */
-function tiles(name, cols, rows) {
-  const s = letters(name), out = [], sum = s.reduce((a, b) => a + b, 0);
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const m = Math.min(c, cols - 1 - c), k = s[(m + r * 2) % s.length];
-    const sun = (m * 3 + r * 5 + sum) % 11 === 0;
-    out.push(`<g transform="translate(${c * 100} ${r * 100})"><path d="M0 0H100V100H0Z" fill="${sun ? '#f2b632' : (m + r) % 2 ? '#24307a' : '#182058'}"/><g class="t" style="--i:${(c + r) % 24}" color="${sun ? '#182058' : '#fff'}">${M[(k + r) % M.length]}</g></g>`);
-  }
-  return out.join('');
+/* ---------- dates, reprises en toutes lettres sur l'acte ---------- */
+const NOW = new Date(), DAY = 864e5;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const at = s => new Date(s + 'T12:00');
+const ago = (n, h = 10, m = 0) => { const d = new Date(NOW); d.setDate(d.getDate() - n); d.setHours(h, m, 0, 0); return d; };
+const fmt = (d, o = { day: 'numeric', month: 'long', year: 'numeric' }) => (typeof d === 'string' ? at(d) : d).toLocaleDateString(L('fr-FR', 'en-GB'), o);
+const U = 'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' ');
+const T = { 2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante' };
+function words(n) {
+  if (n >= 2000) return 'deux mille' + (n % 1000 ? ' ' + words(n % 1000) : '');
+  if (n >= 1000) return 'mille' + (n % 1000 ? ' ' + words(n % 1000) : '');
+  if (n >= 100) { const c = Math.floor(n / 100), r = n % 100; return (c > 1 ? U[c] + ' ' : '') + 'cent' + (c > 1 && !r ? 's' : '') + (r ? ' ' + words(r) : ''); }
+  if (n < 20) return U[n];
+  if (n >= 80) return n === 80 ? 'quatre-vingts' : 'quatre-vingt-' + U[n - 80];
+  const t = n >= 70 ? 6 : Math.floor(n / 10), r = n - t * 10;
+  return T[t] + (r ? (r === 1 || r === 11 ? ' et ' : '-') + U[r] : '');
 }
-const cloth = (name, cols, rows, cls = '', x = 'xMid') =>
-  `<svg class="${cls}" viewBox="0 0 ${cols * 100} ${rows * 100}" preserveAspectRatio="${x}YMid slice" aria-hidden="true">${tiles(name, cols, rows)}</svg>`;
+const legal = s => { if (!s) return ''; const d = at(s); if (isNaN(d) || d.getFullYear() < 1900) return ''; return `${d.toLocaleDateString('fr-FR')}, ${d.getDate() === 1 ? 'premier' : words(d.getDate())} ${d.toLocaleDateString('fr-FR', { month: 'long' })} ${words(d.getFullYear())}`; };
 
-/* ---------- illustration ---------- */
-const scene = name => `<svg class="scene" viewBox="0 0 600 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${L('Une mère porte son nouveau-né, enveloppée dans une étoffe indigo', 'A mother holding her newborn, wrapped in indigo cloth')}">
-<defs><clipPath id="robe"><path d="M20 660C20 500 90 412 214 380 262 366 292 352 296 326L388 326C392 356 420 368 462 384 556 420 590 520 590 660Z"/></clipPath></defs>
-<circle cx="322" cy="262" r="226" fill="#ffd36e"/>
-<g class="rock">
-<path d="M296 262 392 250 404 372Q350 420 284 374Z" fill="#6b3a22"/>
-<g clip-path="url(#robe)"><g id="robe-in" class="weave" transform="translate(5 330) scale(.74)">${tiles(name, 8, 5)}</g>
-<path d="M284 330Q342 440 402 326L402 300H284Z" fill="#6b3a22"/><path d="M280 340Q342 452 408 336" fill="none" stroke="#f2b632" stroke-width="12"/></g>
-<path d="M262 196C262 130 306 100 350 106 402 112 424 158 414 214 406 268 372 312 330 312 288 310 262 258 262 196Z" fill="#7d4529"/>
-<path d="M412 206q20-6 16 18-6 22-22 16Z" fill="#6b3a22"/><circle cx="416" cy="254" r="9" fill="#f2b632"/>
-<g fill="none" stroke="#2a140b" stroke-width="5" stroke-linecap="round"><path d="M276 222q14 12 30 3M336 230q18 12 34-1"/><path d="M274 194q14-10 30-3M338 199q18-9 36 2" stroke-width="4"/><path d="M314 226q-12 24-8 30 6 6 14 2" stroke="#5a2e1a" stroke-width="4"/></g>
-<path d="M296 276q20 18 44 3-10-8-20-5-14-4-24 2Z" fill="#a63d25"/>
-<path d="M252 186C236 92 300 34 384 44 470 40 484 128 424 196 410 158 340 138 252 186Z" fill="#a63d25"/>
-<path d="M392 52C430-2 502 12 500 62 498 104 444 112 414 92Z" fill="#c4502f"/>
-<path d="M254 176C300 116 382 112 432 180M262 140C304 84 380 76 444 134M294 88C332 58 382 54 434 78" fill="none" stroke="#f2b632" stroke-width="5" stroke-dasharray="8 9" stroke-linecap="round"/>
-<g class="sleep">
-<path d="M146 420C190 384 300 408 392 452 452 482 448 560 380 566 280 574 160 548 128 494 116 466 124 436 146 420Z" fill="#fff"/>
-<path d="M214 404C190 440 194 500 226 552M290 414C268 450 270 520 300 566M362 440C344 476 346 530 366 566" fill="none" stroke="#a63d25" stroke-width="6" stroke-dasharray="9 9" stroke-linecap="round"/>
-<ellipse cx="164" cy="446" rx="52" ry="50" fill="#8a5030"/>
-<path d="M114 440C112 396 160 378 196 402 214 416 218 438 212 456 196 420 154 412 114 440Z" fill="#0b6b4f"/>
-<g fill="none" stroke="#2a140b" stroke-width="4" stroke-linecap="round"><path d="M134 452q8 8 18 2M172 456q9 7 18 0M152 476q9 7 18 1"/></g><circle cx="132" cy="468" r="7" fill="#a63d25" opacity=".45"/><circle cx="194" cy="471" r="7" fill="#a63d25" opacity=".45"/>
-</g>
-<path d="M548 540C500 604 330 612 214 566" fill="none" stroke="#7d4529" stroke-width="52" stroke-linecap="round"/>
-<path d="M222 548q-34-26-50-14-6 10 22 20-34-6-38 6-2 12 34 14-24 4-22 14 6 12 52 2Z" fill="#7d4529"/>
-<path d="M470 594q-6-28-2-48" fill="none" stroke="#f2b632" stroke-width="10" stroke-linecap="round"/>
-</g></svg>`;
+/* ---------- dessins ---------- */
+const S = 'fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+const M = [`<circle cx="50" cy="50" r="34" ${S}/><circle cx="50" cy="50" r="12" fill="currentColor"/>`, `<path d="M50 10 90 50 50 90 10 50Z" ${S}/><path d="M50 34 66 50 50 66 34 50Z" fill="currentColor"/>`, `<path d="M8 36 29 16 50 36 71 16 92 36M8 60 29 40 50 60 71 40 92 60M8 84 29 64 50 84 71 64 92 84" ${S}/>`, `<path d="M50 12V88M12 50H88M24 24 76 76M76 24 24 76" ${S}/>`, `<path d="M14 14H86L50 48ZM14 86H86L50 52Z" fill="currentColor"/>`, `<path d="M12 88A76 76 0 0 1 88 12M40 88A48 48 0 0 1 88 40" ${S}/><circle cx="28" cy="28" r="9" fill="currentColor"/>`];
+/* bande décorative fixe inspirée du ndop : elle ne dépend d'aucune saisie */
+const ndop = (cols, rows, cls = '') => `<svg class="${cls}" viewBox="0 0 ${cols * 100} ${rows * 100}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: cols * rows }, (_, i) => { const c = i % cols, r = Math.floor(i / cols); return `<g transform="translate(${c * 100} ${r * 100})">${M[(Math.min(c, cols - 1 - c) * 2 + r * 5) % M.length]}</g>`; }).join('')}</svg>`;
+const logo = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z" fill="#ffc83d"/><g color="#0d1240">${M[1]}</g></svg>`;
+const okIcon = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M8 14.5 12.5 19 20.5 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const noIcon = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M9 9 19 19M19 9 9 19" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+const sign = i => `<svg viewBox="0 0 220 80" aria-hidden="true"><path class="ink" pathLength="1" d="${['M18 56C34 8 52 6 46 40S30 74 40 58 74 24 78 40 68 62 82 52 100 32 104 46 116 56 126 40 142 26 144 44 160 58 202 28M30 68Q110 54 196 62', 'M22 30C60 2 78 20 52 46S14 70 40 62 96 14 100 30 82 66 98 58 124 26 130 36 126 60 144 48 168 20 166 42 184 56 204 40M70 14 176 8'][i]}"/></svg>`;
+const seal = `<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="arc" d="M11.500 50a38.500 38.500 0 1 1 77 0a38.500 38.500 0 1 1 -77 0" fill="none"/><text font-size="9.500" font-weight="700" fill="currentColor" letter-spacing="1"><textPath href="#arc">COMMUNE FICTIVE DE NDOUMBA, SPÉCIMEN</textPath></text><g transform="translate(32 32) scale(.36)">${M[1]}</g></svg>`;
+const qr = (() => { let o = '', s = 7; const eye = (x, y) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`; for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) { s = (s * 137 + 71) % 4099; if (!((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) && s % 9 < 4) o += `M${x} ${y}h1v1h-1z`; } return `<svg class="q" viewBox="0 0 25 25" aria-hidden="true"><path fill-rule="evenodd" d="${o}${eye(0, 0)}${eye(18, 0)}${eye(0, 18)}"/></svg>`; })();
+
+/* ---------- acte de naissance : mentions du formulaire bilingue camerounais ---------- */
+const names = (a, b) => [a, b].map(s => (s || '').trim()).filter(Boolean).join(' ');
+const born = x => x.date ? legal(x.date) + (x.heure ? `, à ${x.heure.replace(':', ' h ')}` : '') : '';
+const vals = x => {
+  const p = x.pere === 'oui';
+  return { nom: x.nom.toUpperCase(), prenoms: x.prenoms, ne: born(x), a: [x.etab, x.lieu].filter(Boolean).join(', '), sexe: { F: 'Féminin', M: 'Masculin' }[x.sexe] || '',
+    p: p ? names(x.pnom.toUpperCase(), x.ppre) : '', plieu: p ? x.plieu : '', pdate: p ? legal(x.pdate) : '', pdom: p ? x.pdom : '', pprof: p ? x.pprof : '', pnat: p ? x.pnat : '', pdoc: p ? x.pdoc : '',
+    m: names(x.mnom.toUpperCase(), x.mpre), mlieu: x.mlieu, mdate: legal(x.mdate), mdom: x.mdom, mprof: x.mprof, mnat: x.mnat, mdoc: x.mdoc,
+    dresse: x.dresse ? legal(x.dresse) : '', decl: { PERE: p ? names(x.pnom.toUpperCase(), x.ppre) + ', père' : '', MERE: names(x.mnom.toUpperCase(), x.mpre) + ', mère', AUTRE: x.dnom ? x.dnom + ', déclarant' : '' }[x.qual] || '',
+    off: x.num ? 'Paul ESSOMBA (nom fictif)' : '', sec: x.sec ? 'Carine ATEBA (nom fictif)' : '' };
+};
+function acte(x, cls = '') {
+  const v = vals(x); let n = 0;
+  const r = (k, fr, en) => `<div class="r"><span>${fr} <i>/ ${en}</i></span><b data-k="${k}" style="--n:${n++}">${esc(v[k])}</b></div>`;
+  const parent = (k, a, b, ne) => r(k, a, b) + r(k + 'lieu', ne, 'Born at') + r(k + 'date', 'Le', 'On the') + r(k + 'dom', 'Domicilié' + (k === 'm' ? 'e' : '') + ' à', 'Resident at') + r(k + 'prof', 'Profession', 'Occupation') + r(k + 'nat', 'Nationalité', 'Nationality') + r(k + 'doc', 'Document de référence', 'Reference document');
+  return `<div class="acte ${cls}" lang="fr"><div class="a"><header><p>RÉPUBLIQUE DU CAMEROUN<span>Paix, Travail, Patrie</span><span>Région : exemple</span><span>Département : exemple</span><span>Arrondissement : Ndoumba</span></p><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z" fill="#2a35c9"/><g color="#fff" transform="translate(17 17) scale(.66)">${M[1]}</g></svg><p lang="en">REPUBLIC OF CAMEROON<span>Peace, Work, Fatherland</span><span>Region: example</span><span>Division: example</span><span>Subdivision: Ndoumba</span></p></header>
+<p class="ctr"><b>CENTRE D’ÉTAT CIVIL</b> / CIVIL STATUS REGISTRATION CENTRE<br>de / of <b>Ndoumba (commune fictive)</b></p><h4>ACTE DE NAISSANCE <span>/ BIRTH CERTIFICATE</span></h4><p class="num">N° ${x.num ? 'DEMO / Ndoumba / ' + esc(x.num) : '……… / ……………… / …… / ………'}</p>
+<div class="g" data-g="enfant">${r('nom', 'Nom de l’enfant', 'Surname of the child')}${r('prenoms', 'Prénoms de l’enfant', 'Given names of the child')}${r('ne', x.sexe === 'F' ? 'Née le' : 'Né le', 'Born on the')}${r('a', 'À', 'At')}${r('sexe', 'De sexe', 'Sex')}</div>
+<div class="g" data-g="pere">${parent('p', 'De', 'Of', 'Né à')}</div><div class="g" data-g="mere">${parent('m', 'Et de', 'And of', 'Née à')}</div>
+<div class="g" data-g="fin">${r('dresse', 'Dressé le', 'Drawn up on the')}${r('decl', 'Sur la déclaration de', 'In accordance with the declaration of')}<p class="txt">Lesquels ont certifié la sincérité de la présente déclaration, <i style="font-style:normal;color:#5a607e">/ Who attested to the truth of this declaration,</i></p>${r('off', 'Par nous, officier d’état civil', 'By us, civil status registrar')}${r('sec', 'Assisté de, secrétaire d’état civil', 'In the presence of, secretary')}</div>
+<div class="sig"><div>${x.sec ? sign(0) : '<svg viewBox="0 0 220 80"></svg>'}<p>Le secrétaire d’état civil<span>Secretary</span></p></div>${x.num ? qr : '<span></span>'}<div>${x.num ? sign(1) : '<svg viewBox="0 0 220 80"></svg>'}<p>L’officier d’état civil<span>Civil status registrar</span></p></div></div>${x.num ? seal : ''}</div></div>`;
+}
 
 /* ---------- données fictives ---------- */
-const NOW = new Date();
-const ago = (d, h = 9, m = 12) => { const x = new Date(NOW); x.setDate(x.getDate() - d); x.setHours(h, m, 0, 0); return x; };
-const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const day = s => { if (!s) return ''; const d = typeof s === 'string' ? new Date(s + 'T12:00') : s; return d.toLocaleDateString(L('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' }); };
-const short = d => d.toLocaleDateString(L('fr-FR', 'en-GB'), { day: 'numeric', month: 'short' });
-const mk = (n, prenoms, nom, sexe, born, mere, pere, etab, statut, sent, bad) => ({ ref: `D-${sent.getFullYear()}-${String(n).padStart(4, '0')}`, prenoms, nom, sexe, date: iso(ago(born)), mere, pere, etab, statut, sent, bad, ok: {}, log: [[sent, 'SOUMISE']] });
+const blank = () => ({ prenoms: '', nom: '', sexe: '', date: '', heure: '', etab: '', lieu: '', mpre: '', mnom: '', mdate: '', mlieu: '', mprof: '', mdom: '', mnat: 'Camerounaise', mdoc: '', pere: '', ppre: '', pnom: '', pdate: '', plieu: '', pprof: '', pdom: '', pnat: 'Camerounaise', pdoc: '', qual: '', dnom: '', tel: '', d1: 0, d2: 0, d3: 0 });
+const mk = (n, statut, sent, b, kid, m, p, o = {}) => ({ ...blank(), ref: 'D-2026-0' + n, statut, sent, prenoms: kid[0], nom: kid[1], sexe: kid[2], heure: kid[3], etab: kid[4], lieu: 'Ndoumba', date: iso(ago(b)),
+  mpre: m[0], mnom: m[1], mdate: m[2], mlieu: m[3], mprof: m[4], mdom: 'Ndoumba', mdoc: 'CNI n° (exemple) 000 ' + n, pere: p ? 'oui' : 'non', ...(p ? { ppre: p[0], pnom: p[1], pdate: p[2], plieu: p[3], pprof: p[4], pdom: 'Ndoumba', pdoc: 'CNI n° (exemple) 111 ' + n } : {}), qual: p ? 'PERE' : 'MERE', ok: {}, log: [[sent, 'SOUMISE']], ...o });
+const HD = 'Hôpital de district', CS = 'Centre de santé du Marché', MA = 'Maternité Sainte-Anne';
 const files = [
-  mk(418, 'Aïssatou', 'Bouba', 'F', 6, 'Hadidja Bouba', 'Ibrahim Bouba', 'Centre de santé du Marché', 'SOUMISE', ago(1, 16, 40)),
-  mk(417, 'Emmanuel Tabi', 'Enow', 'M', 9, 'Grace Enow', 'Peter Enow', 'Hôpital de district', 'SOUMISE', ago(1, 16, 5), true),
-  mk(416, 'Merveille', 'Fotso', 'F', 12, 'Clarisse Fotso', '', 'Maternité Sainte-Anne', 'EN_VERIFICATION', ago(1, 11, 20)),
-  mk(415, 'Nathan Junior', 'Mballa', 'M', 15, 'Solange Mballa', 'Rodrigue Mballa', 'Hôpital de district', 'SOUMISE', ago(2, 11, 2)),
-  mk(413, 'Blessing', 'Nkeng', 'F', 21, 'Mercy Nkeng', 'Divine Nkeng', 'Centre de santé du Marché', 'A_CORRIGER', ago(3, 10, 30)),
-  mk(411, 'Oumarou', 'Sali', 'M', 18, 'Fadimatou Sali', 'Moussa Sali', 'Hôpital de district', 'TRANSMISE', ago(4, 14, 48)),
-  mk(409, 'Yvana', 'Kamdem', 'F', 27, 'Estelle Kamdem', 'Boris Kamdem', 'Maternité Sainte-Anne', 'TRANSMISE', ago(5, 9, 15))
+  mk(418, 'SOUMISE', ago(1, 16, 40), 6, ['Aïssatou', 'Bouba', 'F', '04:15', CS], ['Hadidja', 'Bouba', '1998-03-14', 'Garoua', 'Couturière'], ['Ibrahim', 'Bouba', '1993-07-02', 'Garoua', 'Commerçant']),
+  mk(417, 'SOUMISE', ago(1, 16, 5), 9, ['Emmanuel Tabi', 'Enow', 'M', '13:40', HD], ['Grace', 'Enow', '1996-11-21', 'Buea', 'Infirmière'], ['Peter', 'Enow', '1991-01-30', 'Limbé', 'Mécanicien'], { bad: true }),
+  mk(416, 'SOUMISE', ago(1, 11, 20), 12, ['Merveille', 'Fotso', 'F', '22:05', MA], ['Clarisse', 'Fotso', '2000-08-01', 'Bafoussam', 'Étudiante'], null),
+  mk(413, 'A_CORRIGER', ago(3, 10, 30), 21, ['Blessing', 'Nkeng', 'F', '09:10', CS], ['Mercy', 'Nkeng', '1995-05-09', 'Bamenda', 'Enseignante'], ['Divine', 'Nkeng', '1990-12-12', 'Bamenda', 'Agriculteur']),
+  mk(411, 'TRANSMISE', ago(4, 14, 48), 18, ['Oumarou', 'Sali', 'M', '01:25', HD], ['Fadimatou', 'Sali', '1997-02-17', 'Maroua', 'Commerçante'], ['Moussa', 'Sali', '1989-09-05', 'Maroua', 'Chauffeur'], { sec: 1, dresse: iso(NOW) }),
+  mk(409, 'TRANSMISE', ago(5, 9, 15), 27, ['Yvana', 'Kamdem', 'F', '17:50', MA], ['Estelle', 'Kamdem', '1994-06-23', 'Dschang', 'Comptable'], ['Boris', 'Kamdem', '1992-04-11', 'Douala', 'Électricien'], { sec: 1, dresse: iso(NOW) })
 ];
-const ST = s => ({ SOUMISE: L('À vérifier', 'To check'), EN_VERIFICATION: L('En vérification', 'In review'), A_CORRIGER: L('À corriger', 'Needs correction'), TRANSMISE: L('Transmise', 'Sent to registrar') })[s];
+const sample = mk(312, 'VALIDEE', ago(40), 46, ['Amina Rose', 'Atangana', 'F', '06:30', HD], ['Jeanne', 'Atangana', '1997-04-18', 'Ebolowa', 'Institutrice'], ['Samuel', 'Atangana', '1992-10-03', 'Yaoundé', 'Menuisier'], { sec: 1, num: '2026 / 0312', dresse: iso(ago(38)) });
+let nextNum = 313;
+const ST = s => ({ SOUMISE: L('À vérifier', 'To check'), A_CORRIGER: L('À corriger', 'To correct'), TRANSMISE: L('À signer', 'To sign'), VALIDEE: L('Acte établi', 'Issued'), REJETEE: L('Rejetée', 'Rejected') })[s];
 
-/* ---------- état ---------- */
-const blank = () => ({ prenoms: '', nom: '', sexe: '', date: '', heure: '', etab: '', lieu: '', mnom: '', mpre: '', tel: '', pere: '', pnom: '', ppre: '', d1: 0, d2: 0, d3: 0 });
-let f = blank(), step = 0, errs = {}, sent = null, hero = 'Amina';
-let tab = 'SOUMISE', sel = files[0].ref, query = '', asking = false;
-try { const d = JSON.parse(localStorage.getItem('gn-draft')); if (d) { f = { ...blank(), ...d.f }; step = Math.min(7, Math.max(0, d.step | 0)); } } catch {}
-const save = () => { try { localStorage.setItem('gn-draft', JSON.stringify({ f, step })); } catch {} };
-const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 4000); };
+let f = blank(), at0 = 'enfant', sent = null, role = 'agent', tab = 'SOUMISE', sel = files[0].ref, query = '', ask = '', fresh = '';
+{ const d = store('gn-draft'); if (d) { f = { ...f, ...d.f }; at0 = d.s; } }
+const save = () => store('gn-draft', { f, s: at0 });
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => { $('#toast').textContent = ''; }, 3500); };
+const langs = () => `<div class="lang" role="group" aria-label="${L('Langue', 'Language')}">${['fr', 'en'].map(l => `<button data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
+const brand = () => `<a class="brand" href="#accueil">${logo}<span>${L('Mairie de Ndoumba', 'Ndoumba Council')}<small>${L('Service des naissances', 'Birth registration')}</small></span></a>`;
 
-/* ---------- morceaux communs ---------- */
-const head = (extra = '') => `<header class="head"><a class="brand" href="#accueil">${cloth('nd', 2, 2)}<span>${L('Mairie de Ndoumba', 'Ndoumba Council')}<small>${L('Service des naissances', 'Birth registration')}</small></span></a>${extra}
-<div class="lang" role="group" aria-label="${L('Langue', 'Language')}"><button data-lang="fr" aria-pressed="${lang === 'fr'}" aria-label="Français">FR</button><button data-lang="en" aria-pressed="${lang === 'en'}" aria-label="English">EN</button></div></header>`;
-
-/* ---------- écran 1 : accueil ---------- */
-const paper = p => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 4H42L54 16V60H10Z" fill="#fff"/><path d="M42 4V16H54Z" fill="#f2b632"/>${p}</svg>`;
+/* ---------- accueil ---------- */
+const papers = () => [[L('Certificat de naissance de l’hôpital', 'Hospital birth notification'), '#b93620', '<path d="M22 12V32M12 22H32" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'], [L('Pièce d’identité de la mère', 'Mother’s ID'), '#2a35c9', '<circle cx="22" cy="17" r="6" fill="#fff"/><path d="M10 35q12-18 24 0Z" fill="#fff"/>'], [L('Pièce d’identité du père, s’il est déclaré', 'Father’s ID, if named'), '#0a7a55', '<circle cx="22" cy="17" r="6" fill="#fff"/><path d="M10 35q12-18 24 0Z" fill="#fff"/>']];
+const COL = ['#2a35c9', '#ffc83d', '#0a7a55', '#0d1240'];
+const story = () => [
+  [L('Vous répondez à quelques questions', 'You answer a few questions'), L('Une question à la fois, sur votre téléphone. L’acte se remplit sous vos yeux, vous voyez tout de suite une erreur.', 'One question at a time, on your phone. The certificate fills in as you go, so you spot a mistake straight away.'), `<h4>${L('Comment s’appelle votre enfant ?', 'What is your child’s name?')}</h4><div class="fake"><small>${L('Prénoms', 'Given names')}</small>Amina Rose</div><div class="fake"><small>${L('Nom', 'Surname')}</small>Atangana</div>`],
+  [L('La mairie compare avec l’hôpital', 'The council checks with the hospital record'), L('Un agent rapproche votre déclaration du certificat de naissance. Si un détail ne va pas, il vous dit quoi corriger.', 'An officer compares your declaration with the birth notification. If something is off, they tell you what to fix.'), `<h4>${L('Dossier d’Amina Rose', 'Amina Rose’s file')}</h4>${[L('Nom et prénoms', 'Full name'), L('Date et heure', 'Date and time'), L('Lieu de naissance', 'Place of birth'), L('Parents', 'Parents')].map((t, i) => `<div class="tick" style="--n:${i}">${okIcon}${t}</div>`).join('')}`],
+  [L('Deux personnes signent l’acte', 'Two people sign the certificate'), L('Le secrétaire d’état civil, puis l’officier d’état civil. L’acte reçoit son numéro dans le registre de l’année.', 'The civil status secretary, then the registrar. The certificate gets its number in the year’s register.'), `<h4>${L('Signatures', 'Signatures')}</h4><div class="fake draw" style="color:#1a279f">${sign(0)}<small>${L('Secrétaire d’état civil', 'Secretary')}</small></div><div class="fake draw" style="color:#1a279f">${sign(1)}<small>${L('Officier d’état civil', 'Registrar')}</small></div>`],
+  [L('Vous venez chercher l’acte signé', 'You collect the signed certificate'), L('Un seul déplacement, avec votre pièce d’identité. Le QR code permet ensuite à chacun de vérifier l’acte.', 'One trip, with your ID. Anyone can then check the certificate with its QR code.'), `<h4>${L('L’acte est prêt', 'The certificate is ready')}</h4><div style="width:150px;margin:auto">${qr}</div><div class="fake"><small>${L('Guichet de la mairie', 'Council counter')}</small>${L('Du lundi au vendredi, 8 h à 15 h 30', 'Monday to Friday, 8:00 to 15:30')}</div>`]
+];
+const remain = d => Math.max(0, 90 - Math.round((at(iso(NOW)) - at(d)) / DAY));
 function home() {
-  const steps = [
-    [L('Vous préparez', 'You prepare'), L('Répondez aux questions et ajoutez une photo de vos documents. Comptez une dizaine de minutes.', 'Answer the questions and add photos of your documents. Allow about ten minutes.')],
-    [L('L’agent vérifie', 'An officer checks'), L('Un agent compare votre déclaration au certificat de naissance. S’il manque quelque chose, il vous le dit.', 'An officer compares your declaration with the birth notification. If something is missing, they tell you.')],
-    [L('L’officier valide', 'The registrar approves'), L('L’officier d’état civil valide la déclaration. L’acte reçoit alors son numéro.', 'The civil status registrar approves the declaration. The certificate then gets its number.')],
-    [L('Vous retirez l’acte', 'You collect it'), L('Venez chercher l’acte signé à la mairie, avec votre pièce d’identité.', 'Collect the signed certificate at the council office, with your ID.')]
-  ];
-  const docs = [
-    [L('Le certificat de naissance de l’hôpital', 'The hospital birth notification'), L('Remis par la maternité ou le centre de santé.', 'Given by the maternity ward or health centre.'), '<path d="M32 24V44M22 34H42" stroke="#a63d25" stroke-width="7"/>'],
-    [L('La pièce d’identité de la mère', 'The mother’s ID'), L('Une photo nette du recto et du verso.', 'A clear photo of both sides.'), '<circle cx="32" cy="29" r="8" fill="#24307a"/><path d="M17 50q15-20 30 0Z" fill="#24307a"/>'],
-    [L('La pièce d’identité du père', 'The father’s ID'), L('Seulement s’il figure dans la déclaration.', 'Only if he is named in the declaration.'), '<circle cx="32" cy="29" r="8" fill="#0b6b4f"/><path d="M17 50q15-20 30 0Z" fill="#0b6b4f"/>']
-  ];
-  const qa = [
-    [L('Combien de temps ai-je pour déclarer une naissance ?', 'How long do I have to register a birth?'), L('Cette démonstration applique un délai de 90 jours. Au-delà, la déclaration en ligne est fermée et vous devez vous adresser à la mairie.', 'This demo applies a 90-day limit. After that, online declaration closes and you need to contact the council.')],
-    [L('Et si le père n’est pas déclaré ?', 'What if the father is not named?'), L('Vous pouvez continuer sans renseigner le père. Seules les informations de la mère sont obligatoires.', 'You can continue without naming the father. Only the mother’s details are required.')],
-    [L('J’ai eu des jumeaux, que faire ?', 'I had twins, what should I do?'), L('Faites une déclaration par enfant. Chacun reçoit son propre acte.', 'Make one declaration per child. Each child gets their own certificate.')],
-    [L('Je n’ai pas Internet, puis-je venir à la mairie ?', 'I have no internet, can I come to the office?'), L('Oui. Un agent saisit la déclaration avec vous au guichet.', 'Yes. An officer fills in the declaration with you at the counter.')]
-  ];
-  return `<section class="hero"><div class="left">${head()}<div class="say"><h1>${L('Déclarez la naissance de votre enfant depuis chez vous', 'Register your child’s birth from home')}</h1>
-<p>${L('Préparez la déclaration sur votre téléphone. La mairie la vérifie, puis établit l’acte de naissance.', 'Prepare the declaration on your phone. The council checks it, then issues the birth certificate.')}</p>
-<div class="cta"><a class="btn sun" href="#declarer">${L('Déclarer une naissance', 'Register a birth')}</a><a class="btn ghost" href="#verifier">${L('Vérifier un acte', 'Check a certificate')}</a></div></div></div>
-<div class="pic"><svg class="edge" viewBox="0 0 100 1900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${tiles('selvedge', 1, 19)}</svg>${scene(hero)}
-<div class="sew"><label for="hero-name">${L('Écrivez un prénom, l’étoffe change', 'Type a first name, the cloth changes')}</label><input id="hero-name" maxlength="24" autocomplete="off" value="${esc(hero)}"><p>${L('Chaque lettre choisit un motif inspiré du ndop, l’étoffe des Grassfields.', 'Each letter picks a pattern inspired by ndop, the Grassfields cloth.')}</p></div></div></section>
-<section class="sect"><div class="wrap"><h2>${L('De la maternité à l’acte signé, en quatre étapes', 'From the maternity ward to the signed certificate, in four steps')}</h2>
-<ol class="path">${steps.map(([h, p], i) => `<li>${cloth(['mere', 'agent', 'visa', 'acte'][i], 4, 1, '', 'xMin')}<h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
-<section class="ready sect"><div class="wrap"><div><h2>${L('Gardez ces documents près de vous', 'Keep these documents at hand')}</h2><p>${L('Une photo prise avec votre téléphone suffit. Votre brouillon est enregistré, vous pouvez vous arrêter et reprendre.', 'A photo taken with your phone is enough. Your draft is saved, so you can stop and come back.')}</p></div>
-<ul class="papers">${docs.map(([h, p, s]) => `<li>${paper(s)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul></div></section>
-<section class="check sect" id="verifier"><div class="wrap"><div><h2>${L('Vérifiez qu’un acte est authentique', 'Check that a certificate is genuine')}</h2>
-<form id="verif"><label for="num">${L('Numéro de l’acte', 'Certificate number')}</label><input id="num" autocomplete="off" value="2026/0312"><p class="hint">${L('Le numéro est imprimé à côté du QR code. Essayez aussi un autre numéro.', 'The number is printed next to the QR code. Try another number too.')}</p><button class="btn main">${L('Vérifier cet acte', 'Check this certificate')}</button></form></div>
-<div class="act" id="act" aria-live="polite">${act('2026/0312')}</div></div></section>
-<section class="faq sect"><div class="wrap"><h2>${L('Questions fréquentes', 'Common questions')}</h2><div>${qa.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
-<footer class="foot"><svg viewBox="0 0 2400 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${tiles('ndoumba', 24, 1)}</svg><div class="wrap"><p><b>${L('Mairie de Ndoumba', 'Ndoumba Council')}</b><br>${L('Commune fictive. Ce site est une démonstration, il n’a aucun lien avec l’État camerounais et ses actes n’ont aucune valeur légale.', 'Fictional council. This site is a demo with no link to the State of Cameroon, and its certificates have no legal value.')}</p><p>${L('Guichet ouvert du lundi au vendredi, de 8 h à 15 h 30', 'Counter open Monday to Friday, 8:00 to 15:30')}</p></div></footer>`;
+  const qa = [[L('Combien de temps ai-je pour déclarer ?', 'How long do I have?'), L('Cette démonstration applique un délai de 90 jours. Au-delà, il faut un jugement du tribunal, la mairie vous oriente.', 'This demo applies a 90-day limit. After that a court ruling is needed, and the council will guide you.')],
+    [L('Et si le père n’est pas déclaré ?', 'What if the father is not named?'), L('Sa partie reste vide sur l’acte. Aucune mention du type « père inconnu » n’est écrite.', 'His section stays empty on the certificate. Nothing like “father unknown” is ever written.')],
+    [L('J’ai eu des jumeaux, que faire ?', 'I had twins, what now?'), L('Faites une déclaration par enfant. Chacun reçoit son propre acte.', 'Make one declaration per child. Each gets their own certificate.')],
+    [L('Je n’ai pas Internet, puis-je venir ?', 'I have no internet, can I come in?'), L('Oui. Un agent remplit la déclaration avec vous au guichet.', 'Yes. An officer fills in the declaration with you at the counter.')]];
+  const st = story();
+  return `<section class="hero">${ndop(16, 14, 'bg')}<div class="head">${brand()}${langs()}</div><div class="say"><h1>${L('Déclarez une naissance sans faire la queue', 'Register a birth without the queue')}</h1><p>${L('Préparez l’acte de naissance de votre enfant depuis votre téléphone. La mairie le vérifie et le signe.', 'Prepare your child’s birth certificate on your phone. The council checks it and signs it.')}</p><div class="cta"><a class="btn sun" href="#declarer">${L('Déclarer une naissance', 'Register a birth')}</a><a class="btn ghost" href="#verifier">${L('Vérifier un acte', 'Check a certificate')}</a></div></div>
+<div class="stage"><div class="sheet" id="sheet">${acte(sample, 'write')}</div>
+<div class="float f1"><svg viewBox="0 0 28 28" color="#0a7a55">${okIcon.replace(/<\/?svg[^>]*>/g, '')}</svg><b>${L('Certificat vérifié', 'Notification checked')}</b><span>${L('Les dates concordent', 'The dates match')}</span></div>
+<div class="float f2"><svg viewBox="0 0 220 80" color="#2a35c9">${sign(1).replace(/<\/?svg[^>]*>/g, '')}</svg><b>${L('Acte signé', 'Certificate signed')}</b><span>${L('Par le secrétaire et l’officier', 'By the secretary and registrar')}</span></div>
+<div class="float f3">${logo}<b>${L('Prêt à retirer', 'Ready to collect')}</b><span>${L('Avec votre pièce d’identité', 'Bring your ID')}</span></div></div></section>
+<section class="sect"><div class="wrap"><h2 class="big">${L('Quatre étapes, un seul déplacement', 'Four steps, one trip')}</h2><div class="story"><ol>${st.map(([h, p, v], i) => `<li data-s="${i}"><h3>${h}</h3><p>${p}</p><div class="view in" style="--c:${COL[i]}"><div class="pane">${v}</div></div></li>`).join('')}</ol><div><div class="view fix" id="view" aria-hidden="true"></div></div></div></div></section>
+<section class="wrap"><h2 class="big">${L('Tout préparer avant de commencer', 'Get ready before you start')}</h2><div class="bento">
+<div class="b1"><h3>${L('Trois photos suffisent', 'Three photos are enough')}</h3><p>${L('Prenez vos documents en photo, à plat et bien éclairés.', 'Photograph your documents flat and in good light.')}</p><div class="fan" id="fan">${papers().map(([t, c, s]) => `<div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="${c}"/>${s}</svg>${t}</div>`).join('')}</div></div>
+<div class="b2"><h3>${L('Combien de jours vous reste-t-il ?', 'How many days do you have left?')}</h3><label for="when">${L('Date de naissance', 'Date of birth')}</label><input type="date" id="when" max="${iso(NOW)}" value="${iso(ago(12))}"><p class="left" id="left">${remain(iso(ago(12)))}</p><div class="meter"><i id="bar" style="width:${remain(iso(ago(12))) / .9}%"></i></div><p id="leftt">${L('jours pour déclarer en ligne, sur 90', 'days left to register online, out of 90')}</p></div>
+<div class="b3"><h3>${L('En français et en anglais', 'In French and English')}</h3><p>${L('Le site et l’acte existent dans les deux langues officielles.', 'The site and the certificate use both official languages.')}</p></div>
+<div class="b4"><h3>${L('Pensez aux deux parents', 'Think of both parents')}</h3><p>${L('Dates et lieux de naissance, professions, domiciles et numéros de pièce d’identité.', 'Dates and places of birth, occupations, addresses and ID numbers.')}</p></div>
+<div class="b5"><h3>${L('Au guichet aussi', 'At the counter too')}</h3><p>${L('Pas de smartphone ? Un agent saisit la déclaration avec vous.', 'No smartphone? An officer fills it in with you.')}</p></div></div></section>
+<div class="sect"><section class="verif sect" id="verifier"><div class="wrap"><div><h2 class="big">${L('Un acte se vérifie en quelques secondes', 'Check a certificate in seconds')}</h2><form id="verif"><label for="num">${L('Numéro imprimé près du QR code', 'Number printed near the QR code')}</label><input id="num" autocomplete="off" value="2026/0312"><p class="hint">${L('Essayez un autre numéro pour voir un refus.', 'Try another number to see a refusal.')}</p><button class="btn sun">${L('Vérifier cet acte', 'Check this certificate')}</button></form></div><div class="scan" id="scan" aria-live="polite">${verdict('2026/0312')}</div></div></section></div>
+<section class="wrap faq"><h2 class="big">${L('Questions fréquentes', 'Common questions')}</h2><div>${qa.map(([a, b], i) => `<details name="faq"${i ? '' : ' open'}><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></section><div class="sect" style="padding-bottom:0"></div>
+<footer class="foot"><div><p><b>${L('Mairie de Ndoumba', 'Ndoumba Council')}</b><br>${L('Commune fictive. Ce site est une démonstration sans lien avec l’État camerounais, ses actes n’ont aucune valeur légale.', 'Fictional council. This demo has no link with the State of Cameroon and its certificates have no legal value.')}</p><a class="btn sun" href="#declarer">${L('Déclarer une naissance', 'Register a birth')}</a></div>${ndop(18, 1)}</footer>`;
 }
-function act(n) {
-  const ok = n.replace(/\s/g, '') === '2026/0312';
-  return `${cloth(ok ? 'Amina' : 'x', 8, 1)}<dl><div><dt>${L('Résultat', 'Result')}</dt><dd class="${ok ? 'ok' : 'no'}">${ok ? L('Acte authentique', 'Genuine certificate') : L('Aucun acte ne porte ce numéro', 'No certificate has this number')}</dd></div><div><dt>${L('Numéro', 'Number')}</dt><dd>${esc(n) || '?'}</dd></div><div><dt>${ok ? L('Établi le', 'Issued on') : L('Que faire ?', 'What to do')}</dt><dd>${ok ? day('2026-11-18') : L('Vérifiez le numéro ou contactez la mairie', 'Check the number or contact the council')}</dd></div></dl>`;
+function verdict(n) {
+  const k = n.replace(/\s/g, ''), x = [sample, ...files].find(y => y.num && y.num.replace(/\s/g, '') === k);
+  return x ? `<div class="res">${okIcon}${L('Acte authentique, établi le', 'Genuine, issued on')} ${fmt(x.dresse)}</div><div class="crop">${acte({ ...blank(), num: x.num, dresse: x.dresse, sec: 1, mnat: '', pnat: '' })}</div><p class="hint" style="margin-top:12px">${L('Par respect de la vie privée, les noms ne sont pas affichés.', 'Names are hidden to protect privacy.')}</p>` : `<div class="res no">${noIcon}${L('Aucun acte ne porte ce numéro', 'No certificate has this number')}</div><p>${L('Vérifiez la saisie. Si le numéro est bien celui de l’acte, contactez la mairie.', 'Check what you typed. If it matches the certificate, contact the council.')}</p>`;
+}
+let watch;
+function wireHome() {
+  const sheet = $('#sheet'), hero = $('.hero'), st = story();
+  const show = i => { $('#view').style.setProperty('--c', COL[i]); $('#view').innerHTML = `${ndop(6, 7, 'bg')}<div class="pane">${st[i][2]}</div>`; $$('.story li').forEach((l, j) => l.classList.toggle('on', i === j)); };
+  show(0);
+  watch?.disconnect();
+  watch = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; if (t.dataset.s) show(+t.dataset.s); else if (t.id === 'fan') t.classList.add('go'); else t.closest('.acte').classList.add('draw'); }), { rootMargin: '-42% 0px -42% 0px' });
+  $$('.story li').forEach(l => watch.observe(l)); watch.observe($('#fan')); watch.observe($('#sheet .sig'));
+  if (calm) return;
+  onscroll = () => { const p = Math.min(1, scrollY / (innerHeight * .55)); sheet.style.setProperty('--p', p); };
+  onscroll();
+  hero.onpointermove = e => { if (e.pointerType !== 'mouse') return; hero.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); hero.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); };
 }
 
-/* ---------- écran 2 : déclaration ---------- */
-const field = (id, label, o = {}) => `<div class="f"><label for="${id}">${label}</label>${o.hint ? `<small id="${id}-h">${o.hint}</small>` : ''}<input id="${id}" data-f="${id}" type="${o.type || 'text'}" value="${esc(f[id])}" autocomplete="off" ${o.max ? `max="${o.max}"` : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} aria-describedby="${id}-h ${id}-e" aria-invalid="${!!errs[id]}"><span class="err" id="${id}-e">${errs[id] || ''}</span></div>`;
-const pick = (id, opts, legend) => `<fieldset class="pick f"><legend class="sr">${legend}</legend>${opts.map(([v, l]) => `<label><input type="radio" name="${id}" data-f="${id}" value="${v}" ${f[id] === v ? 'checked' : ''}>${l}</label>`).join('')}<span class="err">${errs[id] || ''}</span></fieldset>`;
+/* ---------- déclaration ---------- */
+const fld = (id, label, o = {}) => `<div class="f"><label for="${id}">${label}</label><input id="${id}" data-f="${id}" type="${o.t || 'text'}" value="${esc(f[id])}" autocomplete="off" aria-describedby="${id}-e" ${o.t === 'date' ? `max="${iso(NOW)}"` : ''}>${o.h ? `<small>${o.h}</small>` : ''}<span class="err" id="${id}-e"></span></div>`;
+const pick = (id, legend, opts) => `<fieldset class="pick"><legend class="sr">${legend}</legend>${opts.map(([v, t, s]) => `<label><input type="radio" name="${id}" data-f="${id}" value="${v}" ${f[id] === v ? 'checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}<span class="err" id="${id}-e"></span></fieldset>`;
 const kid = () => esc(f.prenoms.trim().split(/\s+/)[0]) || L('votre enfant', 'your child');
-const late = () => f.date && (new Date(iso(NOW) + 'T12:00') - new Date(f.date + 'T12:00')) / 864e5 > 90;
-const upload = (id, l) => `<div class="file ${f[id] ? 'on' : ''}"><b>${l}</b><button type="button" class="btn ghost" data-up="${id}">${f[id] ? L('Retirer', 'Remove') : L('Ajouter', 'Add')}<span class="sr"> ${l}</span></button><small>${f[id] ? L('Photo ajoutée (simulation)', 'Photo added (simulated)') : L('Photo ou PDF, 5 Mo maximum', 'Photo or PDF, 5 MB maximum')}</small></div>`;
-const STEPS = [
-  () => [L('Comment s’appelle votre enfant ?', 'What is your child’s name?'), L('Écrivez les noms exactement comme vous voulez les voir sur l’acte.', 'Write the names exactly as you want them on the certificate.'), field('prenoms', L('Prénoms', 'First names')) + field('nom', L('Nom', 'Surname'))],
-  () => [L(`${kid()} est une fille ou un garçon ?`, `Is ${kid()} a girl or a boy?`), '', pick('sexe', [['F', L('Une fille', 'A girl')], ['M', L('Un garçon', 'A boy')]], L('Sexe', 'Sex'))],
-  () => [L(`Quand ${kid()} est-${f.sexe === 'M' ? 'il né' : 'elle née'} ?`, `When was ${kid()} born?`), L('Ces informations figurent sur le certificat de l’hôpital.', 'You will find this on the hospital birth notification.'), `<div class="two">${field('date', L('Date', 'Date'), { type: 'date', max: iso(NOW) })}${field('heure', L('Heure', 'Time'), { type: 'time' })}</div>${late() ? `<div class="warn" role="alert"><b>${L('Cette naissance date de plus de 90 jours', 'This birth was more than 90 days ago')}</b><p>${L('La déclaration en ligne n’est plus possible. Présentez-vous à la mairie avec vos documents, un agent vous indiquera la démarche.', 'Online declaration is no longer possible. Come to the council office with your documents and an officer will explain what to do.')}</p></div>` : ''}`],
-  () => [L(`Où ${kid()} est-${f.sexe === 'M' ? 'il né' : 'elle née'} ?`, `Where was ${kid()} born?`), '', field('etab', L('Hôpital ou centre de santé', 'Hospital or health centre')) + field('lieu', L('Ville ou village', 'Town or village'))],
-  () => [L('Qui est la mère ?', 'Who is the mother?'), L('Recopiez les noms de sa pièce d’identité.', 'Copy the names from her ID.'), field('mpre', L('Prénoms de la mère', 'Mother’s first names')) + field('mnom', L('Nom de la mère', 'Mother’s surname')) + field('tel', L('Téléphone pour vous joindre', 'Phone number to reach you'), { type: 'tel', mode: 'tel', hint: L('9 chiffres, par exemple 6 00 00 00 00', '9 digits, for example 6 00 00 00 00') })],
-  () => [L('Voulez-vous déclarer le père ?', 'Do you want to name the father?'), L('Ce n’est pas obligatoire.', 'This is optional.'), pick('pere', [['oui', L('Oui, renseigner le père', 'Yes, add the father')], ['non', L('Non, continuer sans', 'No, continue without')]], L('Père', 'Father')) + (f.pere === 'oui' ? field('ppre', L('Prénoms du père', 'Father’s first names')) + field('pnom', L('Nom du père', 'Father’s surname')) : '')],
-  () => [L('Ajoutez vos documents', 'Add your documents'), L('Vérifiez que le texte est lisible sur chaque photo.', 'Make sure the text is readable in each photo.'), upload('d1', L('Certificat de naissance', 'Birth notification')) + upload('d2', L('Pièce d’identité de la mère', 'Mother’s ID')) + (f.pere === 'oui' ? upload('d3', L('Pièce d’identité du père', 'Father’s ID')) : '') + `<div class="f"><span class="err" role="alert">${errs.docs || ''}</span></div>`],
-  () => [L('Tout est exact ?', 'Is everything correct?'), L('Relisez bien : après validation, un acte ne se modifie plus en ligne.', 'Read carefully: once approved, a certificate can no longer be changed online.'), `<dl class="sum">${[
-    [L('Enfant', 'Child'), `${esc(f.prenoms)} ${esc(f.nom)}`, 0], [L('Sexe', 'Sex'), f.sexe === 'F' ? L('Fille', 'Girl') : L('Garçon', 'Boy'), 1],
-    [L('Naissance', 'Born'), `${day(f.date)}, ${esc(f.heure)}`, 2], [L('Lieu', 'Place'), `${esc(f.etab)}, ${esc(f.lieu)}`, 3],
-    [L('Mère', 'Mother'), `${esc(f.mpre)} ${esc(f.mnom)}`, 4], [L('Père', 'Father'), f.pere === 'oui' ? `${esc(f.ppre)} ${esc(f.pnom)}` : L('Non déclaré', 'Not named'), 5]
-  ].map(([a, b, i]) => `<div><dt>${a}</dt><dd>${b}</dd><dd><button type="button" data-go="${i}">${L('Modifier', 'Change')}<span class="sr"> ${a}</span></button></dd></div>`).join('')}</dl>`]
-];
-function check(s) {
-  const e = {}, need = (...k) => k.forEach(x => { if (!String(f[x]).trim()) e[x] = L('Remplissez ce champ', 'Fill in this field'); });
-  if (s === 0) need('prenoms', 'nom');
-  if (s === 1 && !f.sexe) e.sexe = L('Choisissez une réponse', 'Choose an answer');
-  if (s === 2) { need('date', 'heure'); if (f.date > iso(NOW)) e.date = L('Cette date est dans le futur', 'This date is in the future'); }
-  if (s === 3) need('etab', 'lieu');
-  if (s === 4) { need('mpre', 'mnom'); if (!/^(\+?237)?\d{9}$/.test(f.tel.replace(/[\s.-]/g, ''))) e.tel = L('Entrez un numéro à 9 chiffres', 'Enter a 9-digit number'); }
-  if (s === 5) { if (!f.pere) e.pere = L('Choisissez une réponse', 'Choose an answer'); if (f.pere === 'oui') need('ppre', 'pnom'); }
-  if (s === 6 && !(f.d1 && f.d2 && (f.pere !== 'oui' || f.d3))) e.docs = L('Ajoutez tous les documents pour continuer', 'Add every document to continue');
+const who = k => fld(k + 'pre', L('Prénoms', 'Given names')) + fld(k + 'nom', L('Nom', 'Surname')) + `<div class="two">${fld(k + 'date', L('Date de naissance', 'Date of birth'), { t: 'date' })}${fld(k + 'lieu', L('Lieu de naissance', 'Place of birth'))}</div>`;
+const life = k => `<div class="two">${fld(k + 'prof', L('Profession', 'Occupation'))}${fld(k + 'nat', L('Nationalité', 'Nationality'))}</div>` + fld(k + 'dom', L('Domicile', 'Address'), { h: L('Quartier et ville', 'Neighbourhood and town') }) + fld(k + 'doc', L('Numéro de la pièce d’identité', 'ID number'), { h: L('Maquette : n’entrez pas de vrai numéro', 'Mock-up: do not enter a real number') });
+const updoc = (id, t) => `<div class="doc ${f[id] ? 'on' : ''}"><b>${t}</b><small>${f[id] ? L('Photo ajoutée (simulation)', 'Photo added (simulated)') : L('Photo ou PDF, 5 Mo maximum', 'Photo or PDF, 5 MB maximum')}</small><button type="button" class="btn" data-up="${id}">${f[id] ? L('Retirer', 'Remove') : L('Ajouter', 'Add')}<span class="sr"> ${t}</span></button></div>`;
+const late = () => !!f.date && at(iso(NOW)) - at(f.date) > 90.5 * DAY;
+const NEED = { enfant: ['prenoms', 'nom'], sexe: ['sexe'], quand: ['date', 'heure'], ou: ['etab', 'lieu'], mere: ['mpre', 'mnom', 'mdate', 'mlieu'], mere2: ['mprof', 'mnat', 'mdom', 'mdoc'], pere: ['pere'], pere1: ['ppre', 'pnom', 'pdate', 'plieu'], pere2: ['pprof', 'pnat', 'pdom', 'pdoc'], decl: ['qual', 'tel'], docs: [], fin: [] };
+const ZONE = { enfant: 'enfant', sexe: 'enfant', quand: 'enfant', ou: 'enfant', mere: 'mere', mere2: 'mere', pere: 'pere', pere1: 'pere', pere2: 'pere', decl: 'fin' };
+const steps = () => Object.keys(NEED).filter(s => f.pere === 'oui' || !/pere[12]/.test(s));
+const Q = {
+  enfant: () => [L('Comment s’appelle votre enfant ?', 'What is your child’s name?'), L('Écrivez les noms comme ils doivent figurer sur l’acte.', 'Write the names as they should appear on the certificate.'), fld('prenoms', L('Prénoms', 'Given names')) + fld('nom', L('Nom', 'Surname'))],
+  sexe: () => [L(`${kid()}, c’est une fille ou un garçon ?`, `Is ${kid()} a girl or a boy?`), '', pick('sexe', L('Sexe', 'Sex'), [['F', L('Une fille', 'A girl')], ['M', L('Un garçon', 'A boy')]])],
+  quand: () => [L(`Quel jour ${kid()} est-${f.sexe === 'M' ? 'il né' : 'elle née'} ?`, `When was ${kid()} born?`), L('La date et l’heure sont sur le certificat de l’hôpital.', 'The date and time are on the hospital notification.'), `<div class="two">${fld('date', L('Date', 'Date'), { t: 'date' })}${fld('heure', L('Heure', 'Time'), { t: 'time' })}</div><div class="warn" id="late" role="alert" ${late() ? '' : 'hidden'}><b>${L('Cette naissance date de plus de 90 jours', 'This birth was more than 90 days ago')}</b><p>${L('La déclaration en ligne n’est plus possible. Présentez-vous à la mairie avec vos documents, un agent vous expliquera la démarche au tribunal.', 'Online registration has closed. Come to the council with your documents and an officer will explain the court procedure.')}</p></div>`],
+  ou: () => [L(`Où ${kid()} est-${f.sexe === 'M' ? 'il né' : 'elle née'} ?`, `Where was ${kid()} born?`), '', fld('etab', L('Hôpital ou centre de santé', 'Hospital or health centre')) + fld('lieu', L('Ville ou village', 'Town or village'))],
+  mere: () => [L('Qui est la mère ?', 'Who is the mother?'), L('Recopiez sa pièce d’identité.', 'Copy the details from her ID.'), who('m')],
+  mere2: () => [L('Encore un mot sur la mère', 'A little more about the mother'), L('Ces mentions figurent sur l’acte.', 'These details appear on the certificate.'), life('m')],
+  pere: () => [L('Le père figure-t-il sur l’acte ?', 'Is the father on the certificate?'), '', pick('pere', L('Père', 'Father'), [['oui', L('Oui, le déclarer', 'Yes, name him'), L('Les parents sont mariés, ou il a reconnu l’enfant', 'The parents are married, or he has recognised the child')], ['non', L('Non, continuer sans', 'No, continue without'), L('Sa partie restera vide sur l’acte', 'His section stays empty on the certificate')]])],
+  pere1: () => [L('Qui est le père ?', 'Who is the father?'), L('Recopiez sa pièce d’identité.', 'Copy the details from his ID.'), who('p')],
+  pere2: () => [L('Encore un mot sur le père', 'A little more about the father'), L('Ces mentions figurent sur l’acte.', 'These details appear on the certificate.'), life('p')],
+  decl: () => [L('Qui fait cette déclaration ?', 'Who is making this declaration?'), '', pick('qual', L('Déclarant', 'Declarant'), [['MERE', L('La mère', 'The mother')], ...(f.pere === 'oui' ? [['PERE', L('Le père', 'The father')]] : []), ['AUTRE', L('Une autre personne', 'Someone else')]]) + `<div id="other" ${f.qual === 'AUTRE' ? '' : 'hidden'}>${fld('dnom', L('Nom et prénoms du déclarant', 'Declarant’s full name'))}</div>` + fld('tel', L('Téléphone', 'Phone number'), { t: 'tel', h: L('9 chiffres, par exemple 6 00 00 00 00', '9 digits, for example 6 00 00 00 00') })],
+  docs: () => [L('Ajoutez vos photos', 'Add your photos'), L('Le texte doit être lisible sur chacune.', 'The text must be readable on each one.'), `<div id="ups" style="display:grid;gap:10px">${ups()}</div><span class="err" id="docs-e" role="alert"></span>`],
+  fin: () => [L('Relisez l’acte, puis envoyez', 'Read the certificate, then send'), L('Une fois signé, il ne se modifie plus en ligne.', 'Once signed, it can no longer be changed online.'), `<div style="display:grid;gap:8px">${[['enfant', L('Enfant', 'Child'), names(f.prenoms, f.nom)], ['quand', L('Naissance', 'Birth'), f.date ? `${fmt(f.date)}, ${f.heure}` : ''], ['mere', L('Mère', 'Mother'), names(f.mpre, f.mnom)], ['pere', L('Père', 'Father'), f.pere === 'oui' ? names(f.ppre, f.pnom) : L('Non déclaré', 'Not named')]].map(([s, a, b]) => `<div class="doc"><small>${a}</small><b>${esc(b)}</b><button type="button" class="btn" data-go="${s}">${L('Modifier', 'Change')}<span class="sr"> ${a}</span></button></div>`).join('')}</div>`]
+};
+const ups = () => updoc('d1', L('Certificat de naissance de l’hôpital', 'Hospital birth notification')) + updoc('d2', L('Pièce d’identité de la mère', 'Mother’s ID')) + (f.pere === 'oui' ? updoc('d3', L('Pièce d’identité du père', 'Father’s ID')) : '');
+function faults(s) {
+  const e = {}, req = L('Remplissez ce champ', 'Fill in this field');
+  for (const k of NEED[s]) if (!String(f[k]).trim()) e[k] = /^(sexe|pere|qual)$/.test(k) ? L('Choisissez une réponse', 'Choose an answer') : req;
+  if (s === 'quand' && f.date > iso(NOW)) e.date = L('Cette date est dans le futur', 'This date is in the future');
+  for (const k of ['mdate', 'pdate']) if (NEED[s].includes(k) && f[k] && f.date && at(f.date) - at(f[k]) < 10 * 365 * DAY) e[k] = L('Vérifiez cette date', 'Check this date');
+  if (s === 'decl') { if (f.qual === 'AUTRE' && !f.dnom.trim()) e.dnom = req; if (f.tel && !/^(\+?237)?\d{9}$/.test(f.tel.replace(/[\s.-]/g, ''))) e.tel = L('Entrez 9 chiffres', 'Enter 9 digits'); }
+  if (s === 'docs' && !(f.d1 && f.d2 && (f.pere !== 'oui' || f.d3))) e.docs = L('Ajoutez toutes les photos pour continuer', 'Add every photo to continue');
   return e;
 }
 function declare() {
-  const side = `<aside class="side" id="side">${cloth(sent ? sent.prenoms : f.prenoms, 6, 10, 'weave')}</aside>`;
-  if (sent) return `<div class="decl"><div class="col">${head()}<div class="q"><h1 tabindex="-1">${L('Votre déclaration est envoyée', 'Your declaration has been sent')}</h1><p class="refnum">${sent.ref}</p><p>${L(`Gardez cette référence. Un agent va vérifier la déclaration de ${esc(sent.prenoms)}, puis la transmettre à l’officier d’état civil.`, `Keep this reference. An officer will check ${esc(sent.prenoms)}’s declaration, then send it to the registrar.`)}</p>
-<a class="btn main" href="#mairie">${L('Voir le dossier côté mairie', 'See the file on the council side')}</a><button class="btn ghost" data-new>${L('Déclarer un autre enfant', 'Register another child')}</button></div></div>${side}</div>`;
-  const [h, p, b] = STEPS[step]();
-  return `<div class="decl"><form class="col" id="decl" novalidate>${head()}<div class="prog" aria-hidden="true">${STEPS.map((_, i) => `<span>${i <= step ? cloth((f.prenoms || 'na').slice(i % Math.max(1, f.prenoms.length)), 2, 1) : ''}</span>`).join('')}</div><p>${L(`Étape ${step + 1} sur ${STEPS.length}, brouillon enregistré sur cet appareil`, `Step ${step + 1} of ${STEPS.length}, draft saved on this device`)}</p>
-<div class="q"><h1 tabindex="-1">${h}</h1>${p ? `<p class="lead">${p}</p>` : ''}${b}</div>
-<div class="nav">${step ? `<button type="button" class="btn ghost" data-back>${L('Retour', 'Back')}</button>` : ''}<button class="btn main" ${step === 2 && late() ? 'disabled' : ''}>${step === 7 ? L('Envoyer la déclaration', 'Send the declaration') : L('Continuer', 'Continue')}</button></div></form>${side}</div>`;
+  if (!sent && !steps().includes(at0)) at0 = 'enfant';
+  const x = sent || f, all = steps(), i = all.indexOf(at0);
+  const live = `<aside class="live" id="live"><button type="button" class="btn sun" data-close>${L('Fermer', 'Close')}</button><div class="cam" id="cam">${acte(x)}</div><p>${sent ? L('Reste à vérifier et à signer', 'Still to be checked and signed') : L('Votre acte, en direct', 'Your certificate, live')}</p></aside>`;
+  if (sent) return `<div class="decl"><div class="form"><div class="head">${brand()}${langs()}</div><div class="q"><h1 tabindex="-1">${L('C’est envoyé', 'It’s sent')}</h1><p class="ref">${sent.ref}</p><p class="lead">${L('Gardez cette référence. La mairie vérifie le dossier, puis deux personnes signent l’acte.', 'Keep this reference. The council checks the file, then two people sign the certificate.')}</p><a class="btn main" href="#mairie">${L('Voir le dossier côté mairie', 'See the file at the council')}</a><button class="btn quiet" data-new>${L('Déclarer un autre enfant', 'Register another child')}</button></div></div>${live}</div>`;
+  const [h, p, b] = Q[at0]();
+  return `<div class="decl"><form class="form" id="decl" novalidate><div class="head">${brand()}${langs()}</div><div class="prog"><i style="width:${(i + 1) / all.length * 100}%"></i></div><small>${L(`Étape ${i + 1} sur ${all.length}, brouillon gardé tant que l’onglet reste ouvert`, `Step ${i + 1} of ${all.length}, draft kept while this tab is open`)}</small><button type="button" class="btn quiet see" data-see>${L('Voir l’acte', 'See the certificate')}</button><div class="q"><h1 tabindex="-1">${h}</h1>${p ? `<p class="lead">${p}</p>` : ''}${b}</div><div class="nav">${i ? `<button type="button" class="btn quiet" data-back>${L('Retour', 'Back')}</button>` : ''}<button class="btn main" id="go" ${at0 === 'quand' && late() ? 'disabled' : ''}>${at0 === 'fin' ? L('Envoyer la déclaration', 'Send the declaration') : L('Continuer', 'Continue')}</button></div></form>${live}</div>`;
 }
+/* la « caméra » se rapproche de la partie de l'acte en cours de saisie */
+function camera(z) {
+  const cam = $('#cam'), box = $('#live'); if (!cam || innerWidth <= 860) return;
+  const g = z && cam.querySelector(`[data-g=${z}]`), H = box.clientHeight - 68, h = cam.offsetHeight;
+  $$('.g').forEach(e => e.classList.toggle('on', e === g));
+  if (!g) { const k = Math.min(1, (H - 40) / h); cam.style.transform = `scale(${k})`; return; }
+  const k = Math.min(1.16, (box.clientWidth - 24) / cam.offsetWidth), mid = (g.offsetTop + g.offsetHeight / 2) * k;
+  cam.style.transform = `translateY(${-Math.max(0, Math.min(h * k - H + 40, mid - H / 2))}px) scale(${k})`;
+}
+/* une saisie ne met à jour que les lignes concernées : rien d'autre ne bouge */
+function sync() { const v = vals(f); for (const b of $$('#cam [data-k]')) if (b.textContent !== v[b.dataset.k]) { b.textContent = v[b.dataset.k]; b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); } }
+function mark(e) { for (const k in e) { $(`#${k}-e`).textContent = e[k]; const i = $('#' + k); if (i?.matches('input')) i.setAttribute('aria-invalid', 'true'); } (Object.keys(e).map(k => $('#' + k)).find(Boolean) || $('.pick input'))?.focus(); }
 function next() {
-  errs = check(step);
-  if (Object.keys(errs).length || (step === 2 && late())) { render(); $('[aria-invalid=true]')?.focus(); return; }
-  if (step < 7) { step++; save(); render(true); return; }
-  const bad = [0, 1, 2, 3, 4, 5, 6].find(s => Object.keys(check(s)).length || (s === 2 && late()));
-  if (bad !== undefined) { step = bad; errs = check(bad); render(true); return; }
-  const n = 1 + Math.max(...files.map(x => +x.ref.slice(-4)));
-  sent = { ...mk(n, f.prenoms.trim(), f.nom.trim(), f.sexe, 0, `${f.mpre} ${f.mnom}`, f.pere === 'oui' ? `${f.ppre} ${f.pnom}` : '', f.etab, 'SOUMISE', new Date()), date: f.date };
-  files.unshift(sent); sel = sent.ref; tab = 'SOUMISE';
-  f = blank(); step = 0; save(); render(true);
+  const e = faults(at0); if (Object.keys(e).length) return mark(e);
+  if (at0 === 'quand' && late()) return;
+  const all = steps(), i = all.indexOf(at0);
+  if (at0 !== 'fin') { at0 = all[i + 1]; save(); return go(); }
+  const bad = all.find(s => Object.keys(faults(s)).length || (s === 'quand' && late()));
+  if (bad) { at0 = bad; go(); setTimeout(() => mark(faults(bad)), 60); return; }
+  const n = 1 + Math.max(...files.map(x => +x.ref.slice(-4))), t = new Date();
+  sent = { ...f, ref: `D-${t.getFullYear()}-${String(n).padStart(4, '0')}`, statut: 'SOUMISE', sent: t, ok: {}, log: [[t, 'SOUMISE']] };
+  files.unshift(sent); sel = sent.ref; tab = 'SOUMISE'; role = 'agent'; f = blank(); at0 = 'enfant'; save(); go();
 }
 
-/* ---------- écran 3 : mairie ---------- */
-const TABS = ['SOUMISE', 'EN_VERIFICATION', 'A_CORRIGER', 'TRANSMISE'];
+/* ---------- mairie ---------- */
+const TABS = { agent: ['SOUMISE', 'A_CORRIGER', 'TRANSMISE'], officier: ['TRANSMISE', 'VALIDEE', 'REJETEE'] };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const shown = () => files.filter(x => query ? norm(`${x.prenoms} ${x.nom} ${x.ref} ${x.mere}`).includes(norm(query)) : x.statut === tab);
-const list = () => shown().map(x => `<li><button data-sel="${x.ref}" aria-current="${x.ref === sel}">${cloth(x.prenoms, 2, 2)}<b>${esc(x.prenoms)} ${esc(x.nom)}</b><time>${short(x.sent)}</time><small>${x.ref}, ${L('mère', 'mother')} ${esc(x.mere)}</small>${query ? `<span class="st ${x.statut}">${ST(x.statut)}</span>` : ''}</button></li>`).join('') || `<li class="none">${query ? L('Aucun dossier ne correspond. Essayez un nom ou une référence.', 'No file matches. Try a name or a reference.') : L('Aucun dossier ici. Passez à un autre onglet.', 'No files here. Try another tab.')}</li>`;
+const shown = () => files.filter(x => query ? norm([x.prenoms, x.nom, x.ref, x.mpre, x.mnom].join(' ')).includes(norm(query)) : x.statut === tab);
+const inbox = () => `<div class="tabs">${TABS[role].map(s => `<button data-tab="${s}" aria-pressed="${!query && s === tab}">${ST(s)} (${files.filter(x => x.statut === s).length})</button>`).join('')}</div><ul class="list">${shown().map(x => `<li><button data-sel="${x.ref}" aria-current="${x.ref === sel}"><b>${esc(names(x.prenoms, x.nom))}</b><time>${fmt(x.sent, { day: 'numeric', month: 'short' })}</time><small>${x.ref}</small>${query ? `<small>${ST(x.statut)}</small>` : ''}</button></li>`).join('') || `<li class="none">${query ? L('Aucun dossier trouvé. Essayez un nom ou une référence.', 'No file found. Try a name or reference.') : L('Rien à traiter ici.', 'Nothing to do here.')}</li>`}</ul>`;
+const LOG = (s, c) => ({ SOUMISE: L('Déclaration envoyée', 'Declaration sent'), TRANSMISE: L('Vérifiée et signée par le secrétariat', 'Checked and signed by the secretary'), VALIDEE: L('Signée par l’officier, acte établi', 'Signed by the registrar, certificate issued'), A_CORRIGER: L('Correction demandée : ', 'Correction requested: ') + esc(c), REJETEE: L('Rejetée : ', 'Rejected: ') + esc(c) })[s];
 function detail() {
-  const x = files.find(y => y.ref === sel && shown().includes(y));
+  const x = shown().find(y => y.ref === sel);
   if (!x) return `<p class="none">${L('Choisissez un dossier dans la liste.', 'Choose a file from the list.')}</p>`;
-  const wrong = x.bad ? iso(new Date(new Date(x.date + 'T12:00') - 864e5)) : x.date;
-  const pts = [
-    ['nom', L('Nom et prénoms de l’enfant', 'Child’s full name'), `${esc(x.prenoms)} ${esc(x.nom)}`],
-    ['date', L('Date de naissance', 'Date of birth'), day(x.date), x.bad && L('Le certificat indique une autre date', 'The notification shows another date')],
-    ['mere', L('Mère', 'Mother'), esc(x.mere)],
-    ['etab', L('Établissement', 'Facility'), esc(x.etab)]
-  ];
-  const open = x.statut === 'SOUMISE' || x.statut === 'EN_VERIFICATION', all = pts.every(p => x.ok[p[0]]);
-  return `<article class="file2"><header><div><h2>${esc(x.prenoms)} ${esc(x.nom)}</h2><p>${x.ref}, ${x.sexe === 'F' ? L('née le', 'born') : L('né le', 'born')} ${day(x.date)}</p><span class="st ${x.statut}">${ST(x.statut)}</span></div>${cloth(x.prenoms, 4, 4)}</header>
-<div class="body"><div class="cmp"><div><h3>${L('Comparer avec le certificat', 'Compare with the notification')}</h3><div class="pts">${pts.map(([k, l, v, w]) => `<label><input type="checkbox" data-pt="${k}" ${x.ok[k] || !open && x.statut === 'TRANSMISE' ? 'checked' : ''} ${open ? '' : 'disabled'}><span>${l}</span><b>${v}</b>${w ? `<em>${w}</em>` : ''}</label>`).join('')}</div><p style="margin-top:12px">${L('Père', 'Father')} : <b>${esc(x.pere) || L('non déclaré', 'not named')}</b></p></div>
-<figure class="cert"><h4>${esc(x.etab)}<br>${L('Certificat de naissance', 'Birth notification')}</h4><p>${L('Enfant', 'Child')} <i>${esc(x.prenoms)} ${esc(x.nom)}</i></p><p class="${x.bad ? 'bad' : ''}">${L('Né(e) le', 'Born on')} <i>${day(wrong)}</i></p><p>${L('Mère', 'Mother')} <i>${esc(x.mere)}</i></p><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" ${S}/><circle cx="50" cy="50" r="36" ${D}/><path d="M50 32V68M32 50H68" stroke="currentColor" stroke-width="10"/></svg><figcaption class="sr">${L('Pièce jointe fictive', 'Fictional attachment')}</figcaption></figure></div>
-${open ? `<div class="do">${asking ? `<div class="f" style="display:grid"><label for="why">${L('Que doit corriger le parent ?', 'What should the parent correct?')}</label><textarea id="why" rows="3">${x.bad ? L('La date de naissance ne correspond pas au certificat de l’hôpital.', 'The date of birth does not match the hospital notification.') : ''}</textarea><span class="err" id="why-e" role="alert"></span></div><div><button class="btn main" data-act="fix">${L('Envoyer la demande', 'Send the request')}</button><button class="btn ghost" data-act="cancel">${L('Annuler', 'Cancel')}</button></div>` : `<div><button class="btn main" data-act="pass" ${all ? '' : 'disabled'}>${L('Transmettre à l’officier', 'Send to the registrar')}</button><button class="btn ghost" data-act="ask">${L('Demander une correction', 'Ask for a correction')}</button></div>${all ? '' : `<p class="hint">${L('Cochez les quatre points pour pouvoir transmettre.', 'Tick all four points to send the file.')}</p>`}`}</div>` : ''}
-<div><h3>${L('Historique', 'History')}</h3><ol class="hist">${x.log.map(([d, s, c]) => `<li><time>${short(d)}, ${d.toLocaleTimeString(L('fr-FR', 'en-GB'), { hour: '2-digit', minute: '2-digit' })}</time><span>${s === 'SOUMISE' ? L('Déclaration envoyée par le parent', 'Declaration sent by the parent') : s === 'TRANSMISE' ? L('Transmise à l’officier par Carine A.', 'Sent to the registrar by Carine A.') : L('Correction demandée : ', 'Correction requested: ') + esc(c)}</span></li>`).join('')}</ol></div></div></article>`;
+  const agent = role === 'agent' && x.statut === 'SOUMISE', off = role === 'officier' && x.statut === 'TRANSMISE';
+  const alt = x.bad ? iso(new Date(at(x.date) - DAY)) : x.date;
+  const pts = [['nom', L('Enfant', 'Child'), names(x.prenoms, x.nom)], ['date', L('Date et heure', 'Date and time'), `${fmt(x.date)}, ${x.heure}`, x.bad && L('Le certificat indique un autre jour', 'The notification shows another day')], ['mere', L('Mère', 'Mother'), names(x.mpre, x.mnom)], ['etab', L('Établissement', 'Facility'), x.etab]];
+  const all = pts.every(p => x.ok[p[0]]);
+  const buttons = agent ? `<button class="btn quiet" data-act="A_CORRIGER">${L('Demander une correction', 'Ask for a correction')}</button><button class="btn main" data-act="TRANSMISE" ${all ? '' : 'disabled'}>${L('Signer et transmettre', 'Sign and forward')}</button>` : off ? `<button class="btn quiet" data-act="REJETEE">${L('Rejeter', 'Reject')}</button><button class="btn main" data-act="VALIDEE">${L('Signer et établir l’acte', 'Sign and issue')}</button>` : '';
+  return `<header><div><h2>${esc(names(x.prenoms, x.nom))}</h2><p>${x.ref}</p></div><span class="st ${x.statut}">${ST(x.statut)}</span><div class="acts">${ask ? '' : buttons}</div></header>
+${ask ? `<div class="why"><label for="why"><b>${ask === 'REJETEE' ? L('Pourquoi rejeter cette déclaration ?', 'Why reject this declaration?') : L('Que doit corriger le parent ?', 'What should the parent correct?')}</b></label><textarea id="why" rows="3">${ask === 'A_CORRIGER' && x.bad ? L('La date de naissance ne correspond pas au certificat de l’hôpital.', 'The date of birth does not match the hospital notification.') : ''}</textarea><span class="err" id="why-e" role="alert"></span><div class="acts"><button class="btn main" data-ok>${ask === 'REJETEE' ? L('Confirmer le rejet', 'Confirm rejection') : L('Envoyer la demande', 'Send the request')}</button><button class="btn quiet" data-no style="background:var(--mist)">${L('Annuler', 'Cancel')}</button></div></div>` : ''}
+${agent ? `<div class="cols"><div class="card"><h3>${L('Cochez ce qui concorde', 'Tick what matches')}</h3>${pts.map(([k, l, v, w]) => `<label class="pt"><input type="checkbox" data-pt="${k}" ${x.ok[k] ? 'checked' : ''}><span>${l}</span><b>${esc(v)}</b>${w ? `<em>${w}</em>` : ''}</label>`).join('')}</div>
+<div class="card hosp"><h3>${L('Certificat de l’hôpital', 'Hospital notification')}</h3><dl><div><dt>${L('Enfant', 'Child')}</dt><dd>${esc(names(x.prenoms, x.nom))}</dd></div><div class="${x.bad ? 'bad' : ''}"><dt>${L('Né(e) le', 'Born on')}</dt><dd>${fmt(alt)}, ${esc(x.heure)}</dd></div><div><dt>${L('Mère', 'Mother')}</dt><dd>${esc(names(x.mpre, x.mnom))}</dd></div><div><dt>${L('Établissement', 'Facility')}</dt><dd>${esc(x.etab)}</dd></div></dl></div></div>` : ''}
+<div class="off">${acte(x, fresh === x.ref ? 'draw' : '')}</div><div class="card"><h3>${L('Historique', 'History')}</h3><ol class="hist">${x.log.map(([d, s, c]) => `<li><time>${fmt(d, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time> ${LOG(s, c)}</li>`).join('')}</ol></div>`;
 }
-const tabs = () => TABS.map(s => `<button data-tab="${s}" aria-pressed="${!query && s === tab}">${ST(s)} (${files.filter(x => x.statut === s).length})</button>`).join('');
-const town = () => `<div class="town"><div class="bar"><div class="wrap">${head(`<p class="who"><span>${L('Carine A., agent', 'Carine A., officer')}</span></p>`)}</div></div><div class="wrap"><div class="today"><h1>${L('Déclarations', 'Declarations')}</h1><div class="search"><label class="sr" for="q">${L('Rechercher un dossier', 'Search files')}</label><input id="q" type="search" autocomplete="off" placeholder="${L('Nom, mère ou référence', 'Name, mother or reference')}" value="${esc(query)}"></div></div>
-<div class="tabs" id="tabs">${tabs()}</div><div class="desk"><ul class="list" id="list">${list()}</ul><div id="detail">${detail()}</div></div></div></div>`;
-const desk = () => { $('#tabs').innerHTML = tabs(); $('#list').innerHTML = list(); $('#detail').innerHTML = detail(); };
+const town = () => `<div class="town"><aside class="rail">${brand()}<div class="role"><p>${L('Voir la maquette en tant que', 'View the mock-up as')}</p>${[['agent', 'Carine A.', L('Secrétaire d’état civil', 'Civil status secretary')], ['officier', 'Paul E.', L('Officier d’état civil', 'Civil status registrar')]].map(([k, n, t]) => `<button data-role="${k}" aria-pressed="${role === k}">${n}<small>${t}</small></button>`).join('')}</div>${langs()}</aside><section class="inbox"><h1>${L('Déclarations', 'Declarations')}</h1><label class="sr" for="find">${L('Rechercher un dossier', 'Search files')}</label><input id="find" type="search" autocomplete="off" placeholder="${L('Nom ou référence', 'Name or reference')}" value="${esc(query)}"><div id="box">${inbox()}</div></section><section class="file" id="file">${detail()}</section></div>`;
+const desk = () => { $('#box').innerHTML = inbox(); $('#file').innerHTML = detail(); fresh = ''; };
+function move(x, s, why) {
+  x.statut = s; x.log.push([new Date(), s, why]); ask = '';
+  if (s === 'TRANSMISE') { x.sec = 1; x.dresse = iso(new Date()); toast(L('Signé et transmis à l’officier', 'Signed and sent to the registrar')); sel = shown()[0]?.ref; }
+  else if (s === 'VALIDEE') { x.num = `${at(x.dresse).getFullYear()} / ${String(nextNum++).padStart(4, '0')}`; tab = s; fresh = x.ref; toast(L(`Acte ${x.num} établi`, `Certificate ${x.num} issued`)); }
+  else { toast(s === 'REJETEE' ? L('Déclaration rejetée', 'Declaration rejected') : L('Demande de correction envoyée', 'Correction request sent')); sel = shown()[0]?.ref; }
+  desk();
+}
 
 /* ---------- navigation ---------- */
 const route = () => ({ '#declarer': 'declarer', '#mairie': 'mairie' })[location.hash] || 'accueil';
 let last = '';
-function render(top) {
-  const r = route();
+function paint(moved) {
+  const r = route(); onscroll = null; watch?.disconnect();
   document.documentElement.lang = lang;
-  $('#demo').innerHTML = `<p>${L('Maquette de démonstration, données fictives', 'Demo mock-up, fictional data')}</p>` + [['accueil', L('Accueil', 'Home')], ['declarer', L('Déclaration', 'Declaration')], ['mairie', L('Espace mairie', 'Council desk')]].map(([k, l]) => `<a href="#${k}" ${r === k ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  $('#demo').setAttribute('aria-label', L('Écrans de la maquette', 'Mock-up screens'));
+  $('#demo').innerHTML = `<p>${L('Maquette, données fictives', 'Mock-up, fictional data')}</p>` + [['accueil', L('Accueil', 'Home')], ['declarer', L('Déclaration', 'Declaration')], ['mairie', L('Mairie', 'Council')]].map(([k, l]) => `<a href="#${k}" ${r === k ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  const from = $('#cam')?.style.transform;
   $('#app').innerHTML = { accueil: home, declarer: declare, mairie: town }[r]();
-  if (top || r !== last) { scrollTo(0, 0); if (last && r === 'declarer') $('.q h1').focus({ preventScroll: true }); }
-  last = r;
+  if (moved) scrollTo(0, 0);
+  if (r === 'accueil') wireHome();
+  if (r === 'declarer') { const c = $('#cam'); if (from) { c.style.transform = from; void c.offsetWidth; } camera(sent ? '' : ZONE[at0]); if (last) $('.q h1').focus({ preventScroll: true }); }
   if (location.hash === '#verifier') $('#verifier').scrollIntoView();
+  last = r;
 }
-addEventListener('hashchange', () => { if (location.hash === '#verifier' && last === 'accueil') $('#verifier').scrollIntoView(); else { if (route() !== 'declarer') sent = null; render(); } });
+const go = () => document.startViewTransition && !calm ? document.startViewTransition(() => paint(true)) : paint(true);
+addEventListener('hashchange', () => { if (location.hash === '#verifier' && last === 'accueil') return $('#verifier').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); if (route() !== 'declarer') sent = null; go(); });
+addEventListener('resize', () => { if (last === 'declarer') camera(sent ? '' : ZONE[at0]); });
 
 document.addEventListener('input', e => {
-  const t = e.target;
-  if (t.id === 'hero-name') { hero = t.value; $('#robe-in').innerHTML = tiles(hero, 8, 5); }
-  if (t.dataset.f) {
-    f[t.dataset.f] = t.value; save();
-    if (errs[t.id]) { delete errs[t.id]; t.setAttribute('aria-invalid', 'false'); $(`#${t.id}-e`).textContent = ''; }
-    if (t.id === 'prenoms') $('#side').innerHTML = cloth(f.prenoms, 6, 10, 'weave');
-    if (t.type === 'radio') { errs = {}; render(); $(`[name=${t.dataset.f}]:checked`).focus(); }
+  const t = e.target, k = t.dataset.f;
+  if (k) {
+    f[k] = t.value; save(); sync();
+    $(`#${k}-e`).textContent = ''; t.removeAttribute('aria-invalid');
+    if (k === 'qual') $('#other').hidden = f.qual !== 'AUTRE';
+    if (k === 'pere' && f.pere === 'non' && f.qual === 'PERE') f.qual = '';
+    if (k === 'date') { $('#late').hidden = !late(); $('#go').disabled = late(); }
   }
-  if (t.id === 'q') { query = t.value.trim(); desk(); }
+  if (t.id === 'find') { query = t.value.trim(); ask = ''; if (!shown().some(x => x.ref === sel)) sel = shown()[0]?.ref; desk(); }
+  if (t.id === 'when' && t.value) { const n = t.value > iso(NOW) ? 90 : remain(t.value); $('#left').textContent = n; $('#bar').style.width = n / .9 + '%'; $('#leftt').textContent = n ? L('jours pour déclarer en ligne, sur 90', 'days left to register online, out of 90') : L('jour restant : adressez-vous à la mairie', 'days left: please contact the council'); }
 });
-document.addEventListener('change', e => {
-  const t = e.target;
-  if (t.id === 'date') { const was = !!$('.warn'); if (late() || was) { errs = {}; render(); $('#date').focus(); } }
-  if (t.dataset.pt) { const x = files.find(y => y.ref === sel); x.ok[t.dataset.pt] = t.checked; const k = t.dataset.pt; desk(); $(`[data-pt=${k}]`).focus(); }
-});
-document.addEventListener('submit', e => {
-  e.preventDefault();
-  if (e.target.id === 'verif') $('#act').innerHTML = act($('#num').value.trim());
-  if (e.target.id === 'decl') next();
-});
+document.addEventListener('change', e => { const k = e.target.dataset.pt; if (k) { files.find(x => x.ref === sel).ok[k] = e.target.checked; $('#file').innerHTML = detail(); $(`[data-pt=${k}]`).focus({ preventScroll: true }); } });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'decl') next(); if (e.target.id === 'verif') { const s = $('#scan'); s.innerHTML = verdict($('#num').value.trim()); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#live')?.classList.remove('open'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, x = files.find(y => y.ref === sel);
-  if (d.lang) { lang = d.lang; errs = {}; try { localStorage.setItem('gn-lang', lang); } catch {} render(); $(`[data-lang=${lang}]`).focus({ preventScroll: true }); }
-  if ('back' in d) { step--; errs = {}; save(); render(true); }
-  if ('new' in d) { sent = null; render(true); }
-  if (d.go) { step = +d.go; save(); render(true); }
-  if (d.up) { f[d.up] = f[d.up] ? 0 : 1; errs = {}; save(); render(); $(`[data-up=${d.up}]`).focus(); }
-  if (d.tab) { tab = d.tab; query = ''; $('#q').value = ''; asking = false; sel = shown()[0]?.ref; desk(); $(`[data-tab=${tab}]`).focus(); }
-  if (d.sel) { sel = d.sel; asking = false; desk(); $(`[data-sel="${sel}"]`).focus({ preventScroll: true }); if (innerWidth <= 960) $('#detail').scrollIntoView(); }
-  if (d.act === 'ask') { asking = true; desk(); $('#why').focus(); }
-  if (d.act === 'cancel') { asking = false; desk(); $('[data-act=ask]').focus(); }
-  if (d.act === 'pass' || d.act === 'fix') {
-    const why = $('#why')?.value.trim();
-    if (d.act === 'fix' && !why) { $('#why-e').textContent = L('Expliquez ce qu’il faut corriger', 'Explain what to correct'); return; }
-    x.statut = d.act === 'pass' ? 'TRANSMISE' : 'A_CORRIGER'; x.log.push([new Date(), x.statut, why]); asking = false;
-    toast(d.act === 'pass' ? L(`Dossier de ${x.prenoms} transmis à l’officier`, `${x.prenoms}’s file sent to the registrar`) : L('Demande de correction envoyée', 'Correction request sent'));
-    sel = shown()[0]?.ref; desk();
-  }
+  if (d.lang) { lang = d.lang; store('gn-lang', lang); paint(); $(`[data-lang=${lang}]`).focus({ preventScroll: true }); }
+  if ('back' in d) { const a = steps(); at0 = a[a.indexOf(at0) - 1]; save(); go(); }
+  if (d.go) { at0 = d.go; save(); go(); }
+  if ('new' in d) { sent = null; go(); }
+  if ('see' in d) { const v = $('#live'); v.classList.add('open'); $('[data-close]').focus({ preventScroll: true }); v.scrollTo(0, 0); }
+  if ('close' in d) { $('#live').classList.remove('open'); $('[data-see]')?.focus(); }
+  if (d.up) { f[d.up] = f[d.up] ? 0 : 1; save(); $('#ups').innerHTML = ups(); $('#docs-e').textContent = ''; $(`[data-up=${d.up}]`).focus(); }
+  if (d.role) { role = d.role; tab = TABS[role][0]; query = ''; ask = ''; sel = shown()[0]?.ref; paint(); $(`[data-role=${role}]`).focus({ preventScroll: true }); }
+  if (d.tab) { tab = d.tab; query = ''; $('#find').value = ''; ask = ''; sel = shown()[0]?.ref; desk(); $(`[data-tab=${tab}]`).focus({ preventScroll: true }); }
+  if (d.sel) { sel = d.sel; ask = ''; desk(); $(`[data-sel="${sel}"]`).focus({ preventScroll: true }); if (innerWidth <= 860) $('#file').scrollIntoView(); }
+  if (d.act) { if (d.act === 'A_CORRIGER' || d.act === 'REJETEE') { ask = d.act; desk(); $('#why').focus(); } else move(x, d.act); }
+  if ('no' in d) { ask = ''; desk(); }
+  if ('ok' in d) { const w = $('#why').value.trim(); if (!w) { $('#why-e').textContent = L('Écrivez un motif', 'Write a reason'); return; } move(x, ask, w); }
 });
-render();
+paint();
 }
 </script>
 </body>

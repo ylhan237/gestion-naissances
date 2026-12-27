@@ -37,7 +37,7 @@ Contrainte : un seul père et une seule mère par déclaration. Mère obligatoir
 
 ### acte_naissance
 
-`id`, `declaration_id` (unique), `annee`, `numero_ordre`, `officier_id`, `etabli_le`, `contenu` (JSONB), `jeton_verification` (unique), `pdf_cle_stockage`, `pdf_sha256`
+`id`, `declaration_id` (unique), `annee`, `numero_ordre`, `secretaire_id`, `secretaire_signe_le`, `officier_id`, `officier_signe_le`, `etabli_le`, `contenu` (JSONB), `jeton_verification` (unique), `pdf_cle_stockage`, `pdf_sha256`
 
 Contrainte : (`annee`, `numero_ordre`) unique.
 
@@ -66,25 +66,47 @@ Contrainte : (`annee`, `numero_ordre`) unique.
 
 - Seul un OFFICIER peut passer une déclaration à `VALIDEE`
 - Un commentaire est obligatoire pour `A_CORRIGER` et `REJETEE`
+- L'acte exige deux signataires différents : l'agent secrétaire, puis l'officier
 - Un parent ne voit que ses propres déclarations
 - La page publique du QR code affiche un minimum : acte authentique ou non, numéro, date d'établissement
 - Le délai de déclaration est un paramètre de configuration (90 jours par défaut). Hors délai, la plateforme bloque la soumission et oriente vers la mairie
 
-## Cadre légal : ce qui est vérifié ou non
+## Cadre légal et format de l'acte
 
-| Point | État |
-|-------|------|
-| Registres d'état civil non communicables au public pendant 100 ans, intégrité des documents électroniques à garantir | Lu dans la loi n° 2024/001 du 24 juillet 2024 sur les archives (articles 19 et 22) |
-| Délai de déclaration de 90 jours, jugement au-delà | Sources secondaires concordantes sur la loi récente, mais d'autres citent 30 ou 60 jours. Texte officiel non lu |
-| Mentions obligatoires de l'acte | Aucun modèle officiel trouvé en ligne. Rubriques générales retenues, voir ci-dessous |
+### Sources lues
+
+| Source | Ce qu'elle apporte |
+|--------|--------------------|
+| [Formulaire d'acte de la commune de Foumban](https://www.communedefoumban.org/wp-content/uploads/2021/01/COPIE-DACTE-DE-NAISSANCE-1.pdf) | Modèle bilingue complet, base de nos rubriques |
+| [Ordonnance n° 81/002 du 29 juin 1981](http://jafbase.fr/docAfrique/Cameroun/ordonnance%20etat-civil%20cameroun.pdf) | Règles ci-dessous (version d'origine) |
+| Loi n° 2024/001 du 24 juillet 2024 sur les archives (articles 19 et 22) | Registres non communicables au public pendant 100 ans, intégrité des documents électroniques |
+
+### Règles tirées de l'ordonnance de 1981
+
+| Article | Règle | Effet dans la plateforme |
+|---------|-------|--------------------------|
+| 14 | L'acte est signé par l'officier **et** par le secrétaire du centre. La qualité du déclarant y figure | Deux signatures, `declarant_qualite` obligatoire |
+| 16 | Numéros dans l'ordre d'inscription, par centre et par année. Dates en chiffres reprises en lettres | `compteur_acte`, dates en toutes lettres |
+| 34 | Date et lieu de naissance, puis noms, âge, profession et domicile des parents. Père nommé seulement si l'enfant est légitime ou reconnu | Champs des parents, question posée avant de saisir le père |
+| 34 | La mention « père inconnu » est interdite | Rubrique laissée vide |
+
+### Limites
+
+- L'ordonnance a été modifiée en 2011, puis une loi n° 2024/016 du 23 décembre 2024 a réorganisé l'état civil. Son texte n'a pas été lu : ces règles sont à revérifier avant tout usage réel.
+- Le délai de 90 jours est confirmé par des sources secondaires, dont le [profil Cameroun du gouvernement britannique](https://www.gov.uk/government/publications/cameroon-knowledge-base-profile/cameroon-knowledge-base-profile). L'ordonnance de 1981 prévoyait 30 jours.
+- Selon ce même profil, le format des actes varie d'une région à l'autre.
 
 ## Rubriques de l'acte PDF
 
-Rubriques générales choisies pour la démonstration. Elles ne reproduisent pas le formulaire officiel camerounais.
+Dans l'ordre du formulaire, en français et en anglais :
 
-- **En-tête :** centre d'état civil, numéro de l'acte, mention « Démonstration, sans valeur légale »
-- **Enfant :** nom, prénoms, sexe, date et heure de naissance, lieu de naissance
-- **Père :** nom, prénoms, date et lieu de naissance, nationalité, profession, domicile
-- **Mère :** nom, prénoms, date et lieu de naissance, nationalité, profession, domicile
-- **Déclarant :** nom, prénoms, qualité
-- **Établissement :** date, nom de l'officier d'état civil, signature, QR code
+1. **En-tête :** République du Cameroun, région, département, arrondissement, centre d'état civil, numéro
+2. **Enfant :** nom, prénoms, date de naissance, lieu, sexe
+3. **Père :** nom, lieu et date de naissance, domicile, profession, nationalité, document de référence
+4. **Mère :** mêmes rubriques
+5. **Établissement :** date, déclarant et sa qualité, officier, secrétaire
+6. **Signatures :** secrétaire d'état civil à gauche, officier d'état civil à droite
+
+Ajouts de la plateforme : heure de naissance, QR code et filigrane « SPÉCIMEN ». Le filigrane est toujours présent et aucun emblème officiel n'est utilisé.
+
+La signature affichée à l'écran représente une validation. Dans la version 1, l'acte imprimé est signé à la main à la mairie : la signature électronique reste hors périmètre.
