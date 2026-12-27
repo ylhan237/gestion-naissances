@@ -6,7 +6,7 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : cadrage et modèle de données terminés, développement à venir. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : cadrage, maquette et squelette du back-end terminés. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 
@@ -19,6 +19,7 @@ En cours : cadrage et modèle de données terminés, développement à venir. Av
 
 ## Documentation
 
+- [Lancer le back-end](backend/README.md)
 - [Cadrage](docs/01-cadrage.md)
 - [Modèle de données](docs/02-modele-donnees.md)
 - [Plan de travail](docs/03-plan.md)

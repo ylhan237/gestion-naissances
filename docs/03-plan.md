@@ -5,8 +5,8 @@
 - [x] 0. Cadrage et modèle de données
 - [x] 1. Installer les outils : Git, GitHub CLI, JDK 21, Node.js LTS, Docker Desktop
 - [x] 2. Créer le dépôt Git et faire le premier push sur GitHub (documentation seule)
-- [ ] 2 bis. Direction artistique et maquette de 3 écrans, à valider avant tout code (`04-design.md`)
-- [ ] 3. Back-end : squelette Spring Boot, PostgreSQL dans Docker, migrations Flyway
+- [x] 2 bis. Direction artistique et maquette de 3 écrans, à valider avant tout code (`04-design.md`)
+- [x] 3. Back-end : squelette Spring Boot, PostgreSQL dans Docker, migrations Flyway
 - [ ] 4. Back-end : connexion et rôles
 - [ ] 5. Back-end : déclarations, pièces jointes, changements de statut, historique
 - [ ] 6. Back-end : acte PDF, numérotation, QR code

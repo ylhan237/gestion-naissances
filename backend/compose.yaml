@@ -1,0 +1,24 @@
+# Base de données locale pour le développement.
+name: gestion-naissances
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: naissances
+      POSTGRES_USER: ${DB_USERNAME:?créer le fichier .env à partir de .env.example}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?créer le fichier .env à partir de .env.example}
+    ports:
+      # Accessible depuis ce PC seulement, pas depuis le réseau
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      # Depuis PostgreSQL 18, le volume se monte sur le dossier parent de data
+      - donnees-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  donnees-postgres:
