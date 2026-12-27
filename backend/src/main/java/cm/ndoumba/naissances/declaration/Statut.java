@@ -9,4 +9,9 @@ public enum Statut {
 		return this == BROUILLON || this == A_CORRIGER;
 	}
 
+	/** L'officier a tranché, le dossier ne bouge plus. */
+	boolean decide() {
+		return this == VALIDEE || this == REJETEE;
+	}
+
 }

@@ -8,7 +8,7 @@ import { Texte } from '../composants/Champs';
 import { seConnecter, seDeconnecter, useMoi } from '../session';
 
 /** Lance un envoi, garde l'erreur et bloque le bouton pendant l'attente. */
-function useEnvoi(action: () => Promise<void>) {
+export function useEnvoi(action: () => Promise<void>) {
   const [erreur, setErreur] = useState<unknown>();
   const [enCours, setEnCours] = useState(false);
   const envoyer = async (e: FormEvent) => {
@@ -31,7 +31,7 @@ function useEnvoi(action: () => Promise<void>) {
 export const cheminSur = (retour: string | null) => (retour && /^\/(?![/\\])/.test(retour) ? retour : '/declarations');
 
 const accueilDe = (moi: Compte, retour: string | null) =>
-  moi.motDePasseProvisoire ? '/mot-de-passe' : moi.role === 'PARENT' ? cheminSur(retour) : '/mairie';
+  moi.motDePasseProvisoire ? '/mot-de-passe' : moi.role === 'PARENT' ? cheminSur(retour) : retour?.startsWith('/mairie/') ? retour : '/mairie';
 
 export function Connexion() {
   const { t } = useTranslation();
@@ -110,18 +110,18 @@ export function Inscription() {
 export function MotDePasse() {
   const { t } = useTranslation();
   const client = useQueryClient();
-  const naviguer = useNavigate();
   const { data: moi } = useMoi();
+  const [change, setChange] = useState(false);
   const [actuel, setActuel] = useState('');
   const [nouveau, setNouveau] = useState('');
   const { erreur, enCours, envoyer } = useEnvoi(async () => {
     await appeler('POST', '/auth/mot-de-passe', { actuel, nouveau });
     // L'API a fermé toutes les sessions du compte
-    await naviguer('/connexion', { replace: true, state: { change: true } });
+    setChange(true);
     await seDeconnecter(client);
   });
   if (moi === undefined) return <Charge />;
-  if (moi === null && !enCours) return <Navigate to="/connexion" replace />;
+  if (moi === null) return <Navigate to="/connexion" replace state={{ change }} />;
   return (
     <Page titre={t('compte.changer')}>
       <form className="etroit" onSubmit={envoyer}>
@@ -134,14 +134,4 @@ export function MotDePasse() {
       </form>
     </Page>
   );
-}
-
-/** Provisoire : les écrans des agents, officiers et administrateurs arrivent à l'étape 8. */
-export function EspaceMairie() {
-  const { t } = useTranslation();
-  const { data: moi } = useMoi();
-  if (moi === undefined) return <Charge />;
-  if (moi === null) return <Navigate to="/connexion" replace />;
-  if (moi.role === 'PARENT') return <Navigate to="/declarations" replace />;
-  return <Page titre={t('compte.mairie')}><div className="etroit"><h1>{t('compte.mairie')}</h1><p className="lead">{t('compte.mairieT')}</p></div></Page>;
 }

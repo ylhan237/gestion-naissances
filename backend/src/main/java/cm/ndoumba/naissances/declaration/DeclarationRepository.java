@@ -23,12 +23,22 @@ interface DeclarationRepository extends JpaRepository<Declaration, Long> {
 			and d.canal = cm.ndoumba.naissances.declaration.Canal.EN_LIGNE and d.statut in :statuts""")
 	Page<Declaration> duParent(long parent, Collection<Statut> statuts, Pageable page);
 
-	/** Le brouillon d'un parent reste privé, celui du guichet appartient à la mairie. */
+	/**
+	 * Le brouillon d'un parent reste privé, celui du guichet appartient à la mairie. La recherche porte sur la
+	 * référence et les noms de l'enfant et de la mère, dans un sens ou dans l'autre.
+	 */
 	@Query("""
 			select d from Declaration d where d.statut in :statuts
 			and (d.statut <> cm.ndoumba.naissances.declaration.Statut.BROUILLON
-			or d.canal = cm.ndoumba.naissances.declaration.Canal.GUICHET)""")
-	Page<Declaration> deLaMairie(Collection<Statut> statuts, Pageable page);
+			or d.canal = cm.ndoumba.naissances.declaration.Canal.GUICHET)
+			and (d.reference ilike :motif escape '\\'
+			or concat(coalesce(d.enfant.prenoms, ''), ' ', coalesce(d.enfant.nom, ''), ' ',
+			coalesce(d.enfant.prenoms, '')) ilike :motif escape '\\'
+			or exists (select 1 from Parent p where p.declaration = d
+			and p.type = cm.ndoumba.naissances.declaration.Parent.Type.MERE
+			and concat(coalesce(p.identite.prenoms, ''), ' ', coalesce(p.identite.nom, ''), ' ',
+			coalesce(p.identite.prenoms, '')) ilike :motif escape '\\'))""")
+	Page<Declaration> deLaMairie(Collection<Statut> statuts, String motif, Pageable page);
 
 	@Query("""
 			select count(d) from Declaration d where d.saisieParId = :compte

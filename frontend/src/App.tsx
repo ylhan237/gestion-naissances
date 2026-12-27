@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Route, Routes, useLocation } from 'react-router';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
 import { Page, Reserve } from './composants/Cadre';
 import { Accueil } from './pages/Accueil';
 import { ModifierDeclaration, NouvelleDeclaration } from './pages/Assistant';
-import { Connexion, EspaceMairie, Inscription, MotDePasse } from './pages/Compte';
+import { Connexion, Inscription, MotDePasse } from './pages/Compte';
+import { Comptes } from './pages/mairie/Comptes';
+import { Dossiers } from './pages/mairie/Dossiers';
+import { Registre } from './pages/mairie/Registre';
 import { Dossier } from './pages/Dossier';
 import { Espace } from './pages/Espace';
 import { Verification } from './pages/Verification';
@@ -33,7 +36,12 @@ export function App() {
         <Route path="/connexion" element={<Connexion />} />
         <Route path="/inscription" element={<Inscription />} />
         <Route path="/mot-de-passe" element={<MotDePasse />} />
-        <Route path="/mairie" element={<EspaceMairie />} />
+        <Route path="/mairie" element={<Reserve roles={['AGENT', 'OFFICIER', 'ADMIN']}>{(moi) => <Navigate to={moi.role === 'ADMIN' ? '/mairie/comptes' : '/mairie/dossiers'} replace />}</Reserve>} />
+        <Route path="/mairie/dossiers/:id?" element={<Reserve roles={['AGENT', 'OFFICIER']}>{(moi) => <Dossiers moi={moi} />}</Reserve>} />
+        <Route path="/mairie/registre" element={<Reserve roles={['AGENT', 'OFFICIER']}>{(moi) => <Registre moi={moi} />}</Reserve>} />
+        <Route path="/mairie/guichet" element={<Reserve roles={['AGENT']}>{() => <NouvelleDeclaration />}</Reserve>} />
+        <Route path="/mairie/guichet/:id/:etape?" element={<Reserve roles={['AGENT']}>{() => <ModifierDeclaration />}</Reserve>} />
+        <Route path="/mairie/comptes" element={<Reserve roles={['ADMIN']}>{(moi) => <Comptes moi={moi} />}</Reserve>} />
         <Route path="/declarations" element={<Reserve>{(moi) => <Espace moi={moi} />}</Reserve>} />
         <Route path="/declarer" element={<Reserve>{() => <NouvelleDeclaration />}</Reserve>} />
         <Route path="/declarations/:id" element={<Reserve>{() => <Dossier />}</Reserve>} />

@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import cm.ndoumba.naissances.acte.ActeService;
 import cm.ndoumba.naissances.acte.Signataire;
+import cm.ndoumba.naissances.commun.Recherche;
 import cm.ndoumba.naissances.commun.RegleException;
 import cm.ndoumba.naissances.compte.CompteConnecte;
 import cm.ndoumba.naissances.compte.Role;
@@ -81,7 +82,7 @@ class DeclarationService {
 	}
 
 	@Transactional(readOnly = true)
-	PageDeclarations lister(Statut statut, int page, CompteConnecte compte) {
+	PageDeclarations lister(Statut statut, String recherche, int page, CompteConnecte compte) {
 		var statuts = Acces.statutsVisibles(compte.getRole());
 		if (statut != null) {
 			statuts.retainAll(List.of(statut));
@@ -92,8 +93,10 @@ class DeclarationService {
 					PageRequest.of(page, PAR_PAGE, Sort.by("id").descending()));
 		}
 		else {
-			// File d'attente : la plus ancienne d'abord
-			resultat = declarations.deLaMairie(statuts, PageRequest.of(page, PAR_PAGE, Sort.by("soumiseLe", "id")));
+			// File d'attente : la plus ancienne d'abord. Dossiers décidés ou recherche : la plus récente d'abord
+			boolean attente = recherche.isBlank() && statuts.stream().noneMatch(Statut::decide);
+			var tri = attente ? Sort.by("soumiseLe", "id") : Sort.by("modifieeLe", "id").descending();
+			resultat = declarations.deLaMairie(statuts, Recherche.motif(recherche), PageRequest.of(page, PAR_PAGE, tri));
 		}
 		return new PageDeclarations(resultat.map(Resume::de).getContent(), page, resultat.getTotalPages(),
 				resultat.getTotalElements());

@@ -24,6 +24,7 @@ test('un parent déclare, corrige, puis voit l’acte établi', async ({ page })
   await expect(page.getByRole('heading', { name: 'Inscrire le père sur l’acte ?' })).toBeVisible();
 
   const id = await terminerSansPere(page);
+  await expect(page.getByRole('heading', { name: 'C’est envoyé' })).toBeVisible();
   const agent = await membre('AGENT');
   await agent.agir(id, { action: 'PRENDRE_EN_CHARGE' }, { action: 'DEMANDER_CORRECTION', commentaire: 'Le second prénom ne correspond pas.' });
 

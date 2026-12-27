@@ -52,8 +52,9 @@ class AdminController {
 	}
 
 	@GetMapping
-	PageComptes lister(@RequestParam(defaultValue = "0") @Min(0) int page) {
-		var resultat = comptes.lister(page);
+	PageComptes lister(@RequestParam(defaultValue = "") @Size(max = 100) String recherche,
+			@RequestParam(defaultValue = "0") @Min(0) int page) {
+		var resultat = comptes.lister(recherche, page);
 		return new PageComptes(resultat.map(CompteVue::de).getContent(), page, resultat.getTotalPages(),
 				resultat.getTotalElements());
 	}

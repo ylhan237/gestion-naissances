@@ -107,7 +107,7 @@ export function Accueil() {
           <h1>{t('accueil.titre')}</h1>
           <p>{t('accueil.texte')}</p>
           <div className="cta">
-            <Link className="btn sun" to="/declarer">{t('commun.declarer')}</Link>
+            {moi && moi.role !== 'PARENT' ? <Link className="btn sun" to="/mairie">{t('mairie.espace')}</Link> : <Link className="btn sun" to="/declarer">{t('commun.declarer')}</Link>}
             {moi?.role === 'PARENT' ? <Link className="btn ghost" to="/declarations">{t('commun.espace')}</Link> : <Link className="btn ghost" to="/verification">{t('accueil.verifier')}</Link>}
           </div>
         </div>

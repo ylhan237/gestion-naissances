@@ -44,7 +44,6 @@ export const fr = {
     creer: 'Créer mon compte', oublie: 'Mot de passe oublié ? Présentez-vous à la mairie avec votre pièce d’identité.',
     provisoire: 'Choisissez votre mot de passe', provisoireT: 'Le vôtre est provisoire. Changez-le pour accéder à votre espace, puis reconnectez-vous.',
     actuel: 'Mot de passe actuel', nouveau: 'Nouveau mot de passe', changer: 'Changer le mot de passe', change: 'Mot de passe changé. Reconnectez-vous.',
-    mairie: 'L’espace mairie arrive bientôt', mairieT: 'Votre compte est bien reconnu. Les écrans des agents et des officiers font partie de la prochaine étape.',
   },
   espace: {
     titre: 'Mes déclarations', bonjour: 'Bonjour {{nom}}', vide: 'Aucune déclaration pour l’instant', videT: 'Préparez le certificat de l’hôpital et les pièces d’identité. Comptez une dizaine de minutes.',
@@ -86,6 +85,7 @@ export const fr = {
     email: 'Vérifiez l’adresse e-mail', motDePasse: '12 caractères au minimum', telephoneCompte: 'Entrez 8 chiffres au minimum',
   },
   api: {
+    PROPRE_COMPTE: 'Vous ne pouvez pas modifier votre propre accès.', COMPTE_INTROUVABLE: 'Ce compte n’existe plus.', MEME_SIGNATAIRE: 'Le secrétaire et l’officier doivent être deux personnes différentes.', NOM_NON_IMPRIMABLE: 'Le nom d’un signataire contient un caractère impossible à imprimer.', MOTIF_OBLIGATOIRE: 'Écrivez un motif.',
     HORS_LIGNE: 'Connexion impossible. Vérifiez votre réseau, puis réessayez.', INCONNUE: 'Le service rencontre un problème. Réessayez dans un instant.', NON_CONNECTE: 'Votre session a expiré. Reconnectez-vous.',
     IDENTIFIANTS: 'E-mail ou mot de passe incorrect. Après 5 erreurs, le compte est bloqué 15 minutes.', COOKIES_REFUSES: 'Votre navigateur refuse les cookies, nécessaires pour rester connecté.',
     ACTION_INTERDITE: 'Votre compte ne permet pas cette action.', EMAIL_DEJA_UTILISE: 'Un compte existe déjà avec cet e-mail.', MOT_DE_PASSE_ACTUEL_FAUX: 'Le mot de passe actuel est incorrect.', MOT_DE_PASSE_IDENTIQUE: 'Choisissez un mot de passe différent de l’actuel.',
@@ -93,6 +93,22 @@ export const fr = {
     VERSION_PERIMEE: 'Ce dossier a été modifié ailleurs. Rechargez la page pour voir la dernière version.', NON_MODIFIABLE: 'Ce dossier est déjà envoyé, il ne se modifie plus.', ACTION_IMPOSSIBLE: 'Ce dossier est déjà envoyé, il ne se modifie plus.',
     DELAI_DEPASSE: 'Le délai de 90 jours est dépassé. Présentez-vous à la mairie.', TROP_DE_BROUILLONS: 'Vous avez déjà 10 brouillons. Terminez-en un avant d’en créer un autre.', TROP_DE_PIECES: '10 documents au maximum. Retirez-en un.',
     FORMAT_REFUSE: 'Ce fichier n’est ni une photo ni un PDF.', FICHIER_TROP_LOURD: 'Ce fichier dépasse 5 Mo.', PHOTO_ILLISIBLE: 'Cette photo ne s’ouvre pas. Essayez-en une autre.',
+  },
+  mairie: {
+    espace: 'Espace mairie', menu: 'Menu de la mairie', dossiers: 'Dossiers', registre: 'Registre', comptes: 'Comptes', guichet: 'Saisir au guichet',
+    AGENT: 'Secrétaire d’état civil', OFFICIER: 'Officier d’état civil', ADMIN: 'Administrateur', PARENT: 'Parent',
+    chercher: 'Nom de l’enfant, de la mère, ou référence', resultats: 'Résultats de la recherche', aucun: 'Aucun dossier trouvé. Essayez un autre nom ou la référence.', rien: 'Rien à traiter ici.',
+    choisir: 'Choisissez un dossier dans la liste.', liste: 'Retour à la liste', auGuichet: 'Guichet', precedent: 'Précédent', suivant: 'Suivant',
+    file: { BROUILLON: 'Guichet, à finir', SOUMISE: 'À vérifier', EN_VERIFICATION: 'En cours', A_CORRIGER: 'Chez le parent', TRANSMISE: 'À signer', VALIDEE: 'Établis', REJETEE: 'Rejetés' },
+    action: { SOUMETTRE: 'Envoyer', PRENDRE_EN_CHARGE: 'Commencer la vérification', DEMANDER_CORRECTION: 'Demander une correction', TRANSMETTRE: 'Valider et transmettre', VALIDER: 'Établir l’acte', REJETER: 'Rejeter' },
+    fait: { SOUMETTRE: 'Dossier envoyé.', PRENDRE_EN_CHARGE: 'Ce dossier est à vous. Comparez-le avec les documents.', DEMANDER_CORRECTION: 'Demande envoyée au parent.', TRANSMETTRE: 'Dossier transmis à l’officier.', VALIDER: 'Acte établi. Imprimez-le pour le faire signer.', REJETER: 'Déclaration rejetée, le parent voit le motif.' },
+    completer: 'Compléter le dossier', comparer: 'Cochez ce qui concorde avec les documents', cochezTout: 'Tout doit être coché pour transmettre.', enfant: 'Enfant', naissance: 'Naissance', lieu: 'Lieu', mere: 'Mère', pere: 'Père', ne: '{{date}}, pièce {{piece}}',
+    documents: 'Documents', telecharger: 'Télécharger', motifCorrection: 'Que doit corriger le parent ?', motifRejet: 'Pourquoi rejeter cette déclaration ?', motifAide: 'Le parent lira ce texte.',
+    envoyerDemande: 'Envoyer la demande', confirmerRejet: 'Confirmer le rejet', annuler: 'Annuler', etablir: 'Établir l’acte de {{nom}} ?', etablirT: 'Il reçoit un numéro du registre et ne pourra plus être modifié.', pdf: 'Télécharger l’acte (PDF)', par: 'par {{nom}}',
+    perime: 'Un collègue a modifié ce dossier entre-temps. Voici sa dernière version, relisez-la.',
+    chercherActe: 'Nom de l’enfant ou numéro d’acte', aucunActe: 'Aucun acte trouvé.', acteDu: 'Établi le {{date}}', neLe: 'Naissance : {{date}}',
+    chercherCompte: 'Nom ou e-mail', aucunCompte: 'Aucun compte trouvé.', creer: 'Créer un compte', role: 'Rôle', desactive: 'Désactivé', provisoire: 'Mot de passe provisoire', vous: 'Votre compte', modifier: 'Modifier', actif: 'Ce compte peut se connecter', enregistrer: 'Enregistrer',
+    enregistre: 'Accès modifié. La personne doit se reconnecter.', reinitialiser: 'Nouveau mot de passe provisoire', remettre: 'Mot de passe provisoire de {{nom}}', remettreT: 'Notez-le maintenant, il ne sera plus affiché. La personne le changera à sa première connexion.', copier: 'Copier', copie: 'Copié',
   },
   introuvable: { titre: 'Cette page n’existe pas', texte: 'L’adresse est peut-être incomplète.' },
 };

@@ -29,7 +29,7 @@ Ici, un agent qui quitte la mairie doit perdre son accès tout de suite. C'est c
 | `POST /api/auth/deconnexion` | Public | Ferme la session |
 | `GET /api/auth/moi` | Connecté | Compte en cours |
 | `POST /api/auth/mot-de-passe` | Connecté | Change le mot de passe et ferme toutes les sessions du compte |
-| `GET /api/admin/utilisateurs?page=0` | ADMIN | Liste des comptes |
+| `GET /api/admin/utilisateurs?recherche=...&page=0` | ADMIN | Liste des comptes, recherche par nom ou e-mail |
 | `POST /api/admin/utilisateurs` | ADMIN | Crée un compte avec un mot de passe provisoire |
 | `PUT /api/admin/utilisateurs/{id}/acces` | ADMIN | Change le rôle, active ou désactive |
 | `POST /api/admin/utilisateurs/{id}/mot-de-passe-provisoire` | ADMIN | Réinitialise un mot de passe oublié |

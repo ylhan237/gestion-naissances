@@ -1,13 +1,18 @@
 import { type APIRequestContext, expect, type Page, request } from '@playwright/test';
+import { VIDE, versContenu } from '../src/formulaire';
 
-const API = process.env.E2E_API ?? 'http://localhost:8080';
+const API = process.env.API_URL ?? 'http://localhost:8080';
 export const MOT_DE_PASSE = 'une phrase de passe fictive';
 export const PDF = { name: 'certificat.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 fictif') };
 
+const IMAGE = { name: 'cni.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') };
+
 export const nouvelEmail = (qui: string) => `${qui}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@exemple.test`;
 
-/** Un compte de la mairie, piloté directement par l'API : ses écrans arrivent à l'étape 8. */
-class Mairie {
+/** Un compte piloté directement par l'API, pour préparer ou compléter un parcours. */
+class Client {
+  email = '';
+
   constructor(private readonly http: APIRequestContext) {}
 
   async appeler(methode: 'get' | 'post', chemin: string, options: object = {}) {
@@ -17,6 +22,7 @@ class Mairie {
   }
 
   async connecter(email: string, motDePasse: string) {
+    this.email = email;
     return (await this.appeler('post', '/auth/connexion', { form: { email, motDePasse } })).status() === 204;
   }
 
@@ -29,15 +35,15 @@ class Mairie {
   }
 }
 
-const ouvrir = async () => new Mairie(await request.newContext({ baseURL: API }));
+const ouvrir = async () => new Client(await request.newContext({ baseURL: API }));
 
 async function admin() {
   const email = process.env.ADMIN_EMAIL!;
   const provisoire = process.env.ADMIN_PASSWORD!;
   const a = await ouvrir();
   if (await a.connecter(email, MOT_DE_PASSE)) return a;
-  expect(await a.connecter(email, provisoire)).toBe(true);
-  await a.appeler('post', '/auth/mot-de-passe', { data: { actuel: provisoire, nouveau: MOT_DE_PASSE } });
+  // Un autre test a pu changer le mot de passe au même instant
+  if (await a.connecter(email, provisoire)) await a.appeler('post', '/auth/mot-de-passe', { data: { actuel: provisoire, nouveau: MOT_DE_PASSE } });
   const b = await ouvrir();
   expect(await b.connecter(email, MOT_DE_PASSE)).toBe(true);
   return b;
@@ -119,6 +125,30 @@ export async function terminerSansPere(page: Page) {
   await expect(page.getByRole('link', { name: 'photo.jpg' })).toBeVisible();
   await continuer(page);
   await page.getByRole('button', { name: 'Envoyer la déclaration' }).click();
-  await expect(page.getByRole('heading', { name: 'C’est envoyé' })).toBeVisible();
-  return /declarations\/(\d+)/.exec(page.url())![1]!;
+  await page.waitForURL(/(declarations|dossiers)\/\d+$/);
+  return /(?:declarations|dossiers)\/(\d+)/.exec(page.url())![1]!;
+}
+
+/** Une déclaration complète, envoyée par un nouveau parent. */
+export async function declarer(prenoms: string) {
+  const parent = await ouvrir();
+  const email = nouvelEmail('parent');
+  await parent.appeler('post', '/auth/inscription', { data: { nom: 'Fictif', prenoms: 'Parent', email, motDePasse: MOT_DE_PASSE, langue: 'FR' } });
+  expect(await parent.connecter(email, MOT_DE_PASSE)).toBe(true);
+  const contenu = versContenu({
+    ...VIDE, prenoms, nom: 'Atangana', sexe: 'F', date: naissance(12), heure: '06:30', etab: 'Hôpital de district', lieu: 'Ndoumba', pere: 'non', qual: 'MERE', tel: '600000000',
+    mpre: 'Jeanne', mnom: 'Atangana', mdate: '1997-04-18', mlieu: 'Ebolowa', mprof: 'Institutrice', mdom: 'Ndoumba', mdoc: 'FICTIF-002',
+  });
+  const { id } = await (await parent.appeler('post', '/declarations', { data: contenu })).json();
+  await parent.appeler('post', `/declarations/${id}/pieces?type=CERTIFICAT_NAISSANCE`, { multipart: { fichier: PDF } });
+  await parent.appeler('post', `/declarations/${id}/pieces?type=PIECE_IDENTITE_MERE`, { multipart: { fichier: IMAGE } });
+  await parent.agir(String(id), { action: 'SOUMETTRE' });
+  return String(id);
+}
+
+export async function seConnecter(page: Page, email: string, motDePasse = MOT_DE_PASSE) {
+  await page.goto('/connexion');
+  await page.getByLabel('Adresse e-mail').fill(email);
+  await page.getByLabel('Mot de passe').fill(motDePasse);
+  await page.getByRole('button', { name: 'Se connecter' }).click();
 }

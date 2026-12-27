@@ -139,6 +139,16 @@ class ConnexionTests {
 	}
 
 	@Test
+	void lAdministrateurRetrouveUnCompteParEmail() {
+		String cherche = compte("PARENT");
+		navigateur.connecter(compte("ADMIN"), MOT_DE_PASSE);
+		assertThat(navigateur.get("/api/admin/utilisateurs?recherche=" + cherche).body()).contains(cherche,
+				"\"total\":1");
+		assertThat(navigateur.get("/api/admin/utilisateurs?recherche=personne-de-ce-nom").body())
+			.contains("\"total\":0");
+	}
+
+	@Test
 	void unCompteCreeParLAdministrateurDoitChangerSonMotDePasse() {
 		navigateur.connecter(compte("ADMIN"), MOT_DE_PASSE);
 		String email = nouvelEmail();

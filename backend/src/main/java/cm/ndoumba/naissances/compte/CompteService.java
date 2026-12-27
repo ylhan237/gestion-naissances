@@ -11,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.session.FindByIndexNameSessionRepository;
 import org.springframework.stereotype.Service;
 
+import cm.ndoumba.naissances.commun.Recherche;
 import cm.ndoumba.naissances.commun.RegleException;
 
 @Service
@@ -55,8 +56,8 @@ class CompteService {
 			.orElseThrow(() -> new RegleException(HttpStatus.NOT_FOUND, "COMPTE_INTROUVABLE", "Compte introuvable"));
 	}
 
-	Page<Utilisateur> lister(int page) {
-		return utilisateurs.findAll(PageRequest.of(page, PAR_PAGE, Sort.by("nom", "prenoms", "id")));
+	Page<Utilisateur> lister(String recherche, int page) {
+		return utilisateurs.chercher(Recherche.motif(recherche), PageRequest.of(page, PAR_PAGE, Sort.by("nom", "prenoms", "id")));
 	}
 
 	Utilisateur modifierAcces(long id, Role role, boolean actif, long auteur) {

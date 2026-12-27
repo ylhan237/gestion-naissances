@@ -2,12 +2,23 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
-import { type Compte, ErreurApi } from '../api';
+import { type Compte, ErreurApi, type Role } from '../api';
 import { seDeconnecter, useMoi } from '../session';
 import { Drapeau } from './Dessins';
 
-export function Entete() {
+export function Langues() {
   const { t, i18n } = useTranslation();
+  return (
+    <div className="lang" role="group" aria-label={t('commun.langue')}>
+      {(['fr', 'en'] as const).map((l) => (
+        <button type="button" key={l} aria-pressed={i18n.language === l} onClick={() => void i18n.changeLanguage(l)}>{l.toUpperCase()}</button>
+      ))}
+    </div>
+  );
+}
+
+export function Entete() {
+  const { t } = useTranslation();
   const { data: moi } = useMoi();
   const client = useQueryClient();
   const naviguer = useNavigate();
@@ -18,16 +29,14 @@ export function Entete() {
         <span>{t('commun.mairie')}<small>{t('commun.service')}</small></span>
       </Link>
       <nav>
-        {moi ? (
+        {moi && moi.role !== 'PARENT' ? (
+          <Link className="lien" to="/mairie">{t('mairie.espace')}</Link>
+        ) : moi ? (
           <button type="button" className="lien" onClick={() => seDeconnecter(client).then(() => naviguer('/'), () => undefined)}>{t('commun.deconnexion')}</button>
         ) : (
           moi === null && <Link className="lien" to="/connexion">{t('commun.connexion')}</Link>
         )}
-        <div className="lang" role="group" aria-label={t('commun.langue')}>
-          {(['fr', 'en'] as const).map((l) => (
-            <button type="button" key={l} aria-pressed={i18n.language === l} onClick={() => void i18n.changeLanguage(l)}>{l.toUpperCase()}</button>
-          ))}
-        </div>
+        <Langues />
       </nav>
     </div>
   );
@@ -53,8 +62,8 @@ export function Alerte({ erreur }: { erreur: unknown }) {
   return <p className="alerte" role="alert">{t(`api.${code}` as 'api.INCONNUE')}</p>;
 }
 
-/** Réservé aux parents connectés. L'API contrôle de toute façon chaque accès, ceci ne fait que guider. */
-export function Reserve({ children }: { children: (compte: Compte) => ReactNode }) {
+/** Réservé à certains rôles. L'API contrôle de toute façon chaque accès, ceci ne fait que guider. */
+export function Reserve({ roles = ['PARENT'], children }: { roles?: Role[]; children: (compte: Compte) => ReactNode }) {
   const { t } = useTranslation();
   const { data: moi, error, refetch } = useMoi();
   const { pathname } = useLocation();
@@ -62,6 +71,6 @@ export function Reserve({ children }: { children: (compte: Compte) => ReactNode 
   if (moi === undefined) return <Charge />;
   if (moi === null) return <Navigate to={`/connexion?retour=${encodeURIComponent(pathname)}`} replace />;
   if (moi.motDePasseProvisoire) return <Navigate to="/mot-de-passe" replace />;
-  if (moi.role !== 'PARENT') return <Navigate to="/mairie" replace />;
+  if (!roles.includes(moi.role)) return <Navigate to={moi.role === 'PARENT' ? '/declarations' : '/mairie'} replace />;
   return children(moi);
 }

@@ -47,7 +47,6 @@ export const en: typeof fr = {
     creer: 'Create my account', oublie: 'Forgot your password? Come to the council with your ID.',
     provisoire: 'Choose your password', provisoireT: 'Yours is temporary. Change it to open your account, then sign in again.',
     actuel: 'Current password', nouveau: 'New password', changer: 'Change password', change: 'Password changed. Please sign in again.',
-    mairie: 'The council area is coming soon', mairieT: 'Your account works. The screens for officers and registrars are part of the next step.',
   },
   espace: {
     titre: 'My declarations', bonjour: 'Hello {{nom}}', vide: 'No declarations yet', videT: 'Have the hospital notification and IDs ready. Allow about ten minutes.',
@@ -89,6 +88,7 @@ export const en: typeof fr = {
     email: 'Check the email address', motDePasse: 'At least 12 characters', telephoneCompte: 'Enter at least 8 digits',
   },
   api: {
+    PROPRE_COMPTE: 'You cannot change your own access.', COMPTE_INTROUVABLE: 'This account no longer exists.', MEME_SIGNATAIRE: 'The secretary and the registrar must be two different people.', NOM_NON_IMPRIMABLE: 'A signatory’s name contains a character that cannot be printed.', MOTIF_OBLIGATOIRE: 'Write a reason.',
     HORS_LIGNE: 'Cannot connect. Check your network, then try again.', INCONNUE: 'Something went wrong on our side. Try again in a moment.', NON_CONNECTE: 'Your session has expired. Please sign in again.',
     IDENTIFIANTS: 'Wrong email or password. After 5 mistakes the account is locked for 15 minutes.', COOKIES_REFUSES: 'Your browser blocks cookies, which are needed to stay signed in.',
     ACTION_INTERDITE: 'Your account does not allow this action.', EMAIL_DEJA_UTILISE: 'An account already uses this email.', MOT_DE_PASSE_ACTUEL_FAUX: 'The current password is wrong.', MOT_DE_PASSE_IDENTIQUE: 'Choose a password that differs from the current one.',
@@ -96,6 +96,22 @@ export const en: typeof fr = {
     VERSION_PERIMEE: 'This file was changed elsewhere. Reload the page to see the latest version.', NON_MODIFIABLE: 'This file has already been sent and can no longer be changed.', ACTION_IMPOSSIBLE: 'This file has already been sent and can no longer be changed.',
     DELAI_DEPASSE: 'The 90-day limit has passed. Please come to the council.', TROP_DE_BROUILLONS: 'You already have 10 drafts. Finish one before starting another.', TROP_DE_PIECES: '10 documents maximum. Remove one first.',
     FORMAT_REFUSE: 'This file is neither a photo nor a PDF.', FICHIER_TROP_LOURD: 'This file is larger than 5 MB.', PHOTO_ILLISIBLE: 'This photo cannot be opened. Try another one.',
+  },
+  mairie: {
+    espace: 'Council area', menu: 'Council menu', dossiers: 'Files', registre: 'Register', comptes: 'Accounts', guichet: 'Enter at the counter',
+    AGENT: 'Civil status secretary', OFFICIER: 'Civil status registrar', ADMIN: 'Administrator', PARENT: 'Parent',
+    chercher: 'Name of the child or mother, or reference', resultats: 'Search results', aucun: 'No file found. Try another name or the reference.', rien: 'Nothing to do here.',
+    choisir: 'Choose a file from the list.', liste: 'Back to the list', auGuichet: 'Counter', precedent: 'Previous', suivant: 'Next',
+    file: { BROUILLON: 'Counter, unfinished', SOUMISE: 'To check', EN_VERIFICATION: 'In progress', A_CORRIGER: 'With the parent', TRANSMISE: 'To sign', VALIDEE: 'Issued', REJETEE: 'Rejected' },
+    action: { SOUMETTRE: 'Send', PRENDRE_EN_CHARGE: 'Start checking', DEMANDER_CORRECTION: 'Ask for a correction', TRANSMETTRE: 'Approve and forward', VALIDER: 'Issue the certificate', REJETER: 'Reject' },
+    fait: { SOUMETTRE: 'File sent.', PRENDRE_EN_CHARGE: 'This file is yours. Compare it with the documents.', DEMANDER_CORRECTION: 'Request sent to the parent.', TRANSMETTRE: 'File sent to the registrar.', VALIDER: 'Certificate issued. Print it to have it signed.', REJETER: 'Declaration rejected, the parent can see why.' },
+    completer: 'Complete the file', comparer: 'Tick what matches the documents', cochezTout: 'Everything must be ticked before forwarding.', enfant: 'Child', naissance: 'Birth', lieu: 'Place', mere: 'Mother', pere: 'Father', ne: '{{date}}, ID {{piece}}',
+    documents: 'Documents', telecharger: 'Download', motifCorrection: 'What should the parent correct?', motifRejet: 'Why reject this declaration?', motifAide: 'The parent will read this text.',
+    envoyerDemande: 'Send the request', confirmerRejet: 'Confirm rejection', annuler: 'Cancel', etablir: 'Issue the certificate of {{nom}}?', etablirT: 'It gets a number in the register and can no longer be changed.', pdf: 'Download the certificate (PDF)', par: 'by {{nom}}',
+    perime: 'A colleague changed this file in the meantime. This is the latest version, please read it again.',
+    chercherActe: 'Name of the child or certificate number', aucunActe: 'No certificate found.', acteDu: 'Issued on {{date}}', neLe: 'Birth: {{date}}',
+    chercherCompte: 'Name or email', aucunCompte: 'No account found.', creer: 'Create an account', role: 'Role', desactive: 'Disabled', provisoire: 'Temporary password', vous: 'Your account', modifier: 'Edit', actif: 'This account can sign in', enregistrer: 'Save',
+    enregistre: 'Access changed. The person must sign in again.', reinitialiser: 'New temporary password', remettre: 'Temporary password for {{nom}}', remettreT: 'Write it down now, it will not be shown again. The person will change it when they first sign in.', copier: 'Copy', copie: 'Copied',
   },
   introuvable: { titre: 'This page does not exist', texte: 'The address may be incomplete.' },
 };
