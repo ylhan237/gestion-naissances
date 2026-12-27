@@ -20,6 +20,7 @@ Le déploiement est un axe majeur du projet, au même titre que le développemen
 - Arrêt propre de l'application
 - API sans état local, pour pouvoir lancer plusieurs réplicas
 - Stockage des fichiers derrière une interface, compatible S3
+- Avant plusieurs copies de l’API : passer du disque au stockage S3, sinon chaque pod garde ses propres fichiers
 - Migrations Flyway compatibles avec une mise à jour progressive
 
 ## Palier 3 : Kubernetes sur les VM

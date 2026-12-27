@@ -25,4 +25,12 @@ public class CompteConnecte extends User {
 		return Long.parseLong(getUsername());
 	}
 
+	/** Un compte au mot de passe provisoire n'a pas de rôle, mais aucune route métier n'est alors accessible. */
+	public Role getRole() {
+		return getAuthorities().stream()
+			.map(droit -> Role.valueOf(droit.getAuthority().substring("ROLE_".length())))
+			.findFirst()
+			.orElseThrow();
+	}
+
 }

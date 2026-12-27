@@ -28,7 +28,7 @@ Tables techniques de Spring Session : les connexions en cours, communes à toute
 
 ### declaration
 
-- Suivi : `id`, `reference` (unique), `statut`, `canal` (EN_LIGNE, GUICHET), `saisie_par_id`, `version`, `cree_le`, `soumise_le`
+- Suivi : `id`, `reference` (unique), `statut`, `canal` (EN_LIGNE, GUICHET), `saisie_par_id`, `version`, `cree_le`, `modifiee_le`, `soumise_le`
 - Déclarant : `declarant_nom`, `declarant_prenoms`, `declarant_qualite` (PERE, MERE, AUTRE), `declarant_telephone`
 - Enfant : `enfant_nom`, `enfant_prenoms`, `enfant_sexe`, `date_naissance`, `heure_naissance`, `lieu_naissance`, `etablissement_sante`
 - Filiation : `pere_declare`, vrai seulement si les parents sont mariés ou si le père a reconnu l'enfant

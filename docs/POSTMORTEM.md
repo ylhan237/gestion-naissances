@@ -19,6 +19,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-27] Heure de naissance décalée d'une heure
+
+- **Étape :** développement (déclarations)
+- **Symptôme :** une naissance à 06:30 est enregistrée à 05:30
+- **Impact :** aucun en réel, trouvé par un test. En production, l'heure aurait été fausse dans la base
+- **Diagnostic :** le test lit la valeur directement en SQL. En repassant par l'API, l'erreur pouvait se compenser et rester invisible
+- **Cause racine :** `hibernate.jdbc.time_zone: UTC` convertit aussi les heures sans fuseau, comme l'heure de naissance
+- **Solution :** réglage retiré. Les dates techniques sont en `TIMESTAMPTZ`, qui gère déjà le fuseau
+- **Prévention :** test conservé, exécuté sur un PC à l'heure de Paris et avec Java réglé sur UTC
+- **Leçon :** une heure de naissance est une donnée d'état civil, pas un instant technique. Vérifier ce que contient la base, pas seulement ce que renvoie l'application
+
 ## [2026-12-27] E-mail en clair dans les logs
 
 - **Étape :** développement (connexion)
