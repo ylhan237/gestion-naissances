@@ -12,3 +12,7 @@ server:
       cookie:
         # Cookie de session envoyé uniquement en HTTPS
         secure: true
+
+app:
+  # Obligatoire en production : un acte ne se modifie plus, une mauvaise adresse y resterait
+  url-publique: ${URL_PUBLIQUE}

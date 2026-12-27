@@ -19,6 +19,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-27] Libellés superposés sur l'acte PDF
+
+- **Étape :** développement (acte PDF)
+- **Symptôme :** sur trois lignes du bas, le libellé anglais passe sous la valeur et devient illisible
+- **Impact :** aucun en réel, vu avant publication. Les 10 tests de l'acte passaient
+- **Diagnostic :** les tests lisent le texte du PDF. Le texte était complet, seule sa position était fausse. Le défaut n'est apparu qu'en regardant la page
+- **Cause racine :** la colonne des libellés a une largeur fixe, et rien ne vérifiait que le libellé y tenait
+- **Solution :** l'anglais passe à la ligne quand il risque de toucher la valeur
+- **Prévention :** ouvrir le PDF après chaque changement de mise en page, y compris avec des textes très longs
+- **Leçon :** un test automatique vérifie ce qu'on lui demande. Pour un document, il faut aussi le regarder
+
 ## [2026-12-27] Heure de naissance décalée d'une heure
 
 - **Étape :** développement (déclarations)

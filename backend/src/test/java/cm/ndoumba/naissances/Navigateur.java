@@ -31,6 +31,15 @@ class Navigateur {
 		return envoyer(HttpRequest.newBuilder(URI.create(racine + chemin)));
 	}
 
+	byte[] telecharger(String chemin) {
+		try {
+			return client.send(HttpRequest.newBuilder(URI.create(racine + chemin)).build(), BodyHandlers.ofByteArray()).body();
+		}
+		catch (Exception e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
 	HttpResponse<String> post(String chemin, String json) {
 		return envoyer(avecJeton(chemin).header("Content-Type", "application/json").POST(BodyPublishers.ofString(json)));
 	}

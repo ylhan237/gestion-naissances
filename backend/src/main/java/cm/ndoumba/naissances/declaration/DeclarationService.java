@@ -1,6 +1,7 @@
 package cm.ndoumba.naissances.declaration;
 
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.time.Year;
 import java.util.List;
 
@@ -11,9 +12,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import cm.ndoumba.naissances.acte.ActeService;
+import cm.ndoumba.naissances.acte.Signataire;
 import cm.ndoumba.naissances.commun.RegleException;
 import cm.ndoumba.naissances.compte.CompteConnecte;
 import cm.ndoumba.naissances.compte.Role;
+import cm.ndoumba.naissances.compte.Utilisateur;
 import cm.ndoumba.naissances.compte.UtilisateurRepository;
 import cm.ndoumba.naissances.declaration.DeclarationVue.EtapeVue;
 import cm.ndoumba.naissances.declaration.DeclarationVue.PageDeclarations;
@@ -40,15 +44,18 @@ class DeclarationService {
 
 	private final ControleDossier controle;
 
+	private final ActeService actes;
+
 	private final SecureRandom hasard = new SecureRandom();
 
 	DeclarationService(DeclarationRepository declarations, HistoriqueRepository historique,
-			PieceJointeRepository pieces, UtilisateurRepository utilisateurs, ControleDossier controle) {
+			PieceJointeRepository pieces, UtilisateurRepository utilisateurs, ControleDossier controle, ActeService actes) {
 		this.declarations = declarations;
 		this.historique = historique;
 		this.pieces = pieces;
 		this.utilisateurs = utilisateurs;
 		this.controle = controle;
+		this.actes = actes;
 	}
 
 	DeclarationVue creer(Contenu contenu, CompteConnecte compte) {
@@ -126,7 +133,29 @@ class DeclarationService {
 		d.passerA(action.arrivee);
 		declarations.saveAndFlush(d);
 		tracer(d, ancien, motif, compte);
+		if (action == Action.VALIDER) {
+			etablirActe(d, compte);
+		}
 		return vue(d, compte);
+	}
+
+	// Le secrétaire est l'agent qui a transmis le dossier : c'est lui qui l'a contresigné
+	private void etablirActe(Declaration d, CompteConnecte compte) {
+		var transmission = historique.deLaDeclaration(d.getId()).stream()
+			.filter(h -> h.getNouveauStatut() == Statut.TRANSMISE)
+			.reduce((premiere, derniere) -> derniere)
+			.orElseThrow();
+		actes.etablir(d.getId(), d.getReference(), d.contenu(),
+				signataire(transmission.getUtilisateur(), transmission.getCreeLe()),
+				signataire(utilisateurs.findById(compte.getId()).orElseThrow(), d.getModifieeLe()));
+	}
+
+	private static Signataire signataire(Utilisateur u, Instant signeLe) {
+		return new Signataire(u.getId(), nomComplet(u), signeLe);
+	}
+
+	private static String nomComplet(Utilisateur u) {
+		return u.getPrenoms() + " " + u.getNom();
 	}
 
 	Declaration reserverPourModifier(long id, CompteConnecte compte) {
@@ -173,11 +202,12 @@ class DeclarationService {
 		boolean parent = compte.getRole() == Role.PARENT;
 		var etapes = historique.deLaDeclaration(d.getId()).stream().map(h -> new EtapeVue(h.getAncienStatut(),
 				h.getNouveauStatut(), h.getCommentaire(), h.getCreeLe(),
-				parent ? null : h.getUtilisateur().getPrenoms() + " " + h.getUtilisateur().getNom())).toList();
+				parent ? null : nomComplet(h.getUtilisateur()))).toList();
 		return new DeclarationVue(d.getId(), d.getReference(), d.getStatut(), d.getCanal(), d.getVersion(),
 				d.getCreeLe(), d.getModifieeLe(), d.getSoumiseLe(), d.contenu(),
 				pieces.findByDeclarationIdOrderById(d.getId()).stream().map(PieceVue::de).toList(), etapes,
-				d.getStatut().modifiable() && Acces.peutModifier(compte, d), Acces.actionsPossibles(compte, d));
+				d.getStatut().modifiable() && Acces.peutModifier(compte, d), Acces.actionsPossibles(compte, d),
+				actes.deLaDeclaration(d.getId()).orElse(null));
 	}
 
 	private String nouvelleReference() {

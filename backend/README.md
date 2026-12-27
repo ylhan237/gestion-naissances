@@ -12,7 +12,7 @@ Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 
 | Adresse | Contenu |
 |---------|---------|
-| `localhost:8080` | API (connexion, comptes et déclarations) |
+| `localhost:8080` | API (connexion, comptes, déclarations et actes) |
 | `localhost:8081/actuator/health/liveness` | L'application est-elle vivante ? |
 | `localhost:8081/actuator/health/readiness` | Peut-elle recevoir du trafic, base comprise ? |
 | `localhost:8081/actuator/prometheus` | Métriques |
@@ -34,4 +34,4 @@ Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 | Détail des erreurs SQL masqué | PostgreSQL y recopie les données refusées, un e-mail par exemple |
 | Pièces jointes dans `donnees/pieces` | Dossier local, ignoré par Git, à changer avec `STOCKAGE_DOSSIER` |
 
-Le profil `prod` écrit les logs en JSON.
+Le profil `prod` écrit les logs en JSON et exige `URL_PUBLIQUE`, l’adresse du site inscrite dans les QR codes.

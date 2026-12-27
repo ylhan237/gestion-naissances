@@ -106,7 +106,7 @@ class SchemaTests {
 		jdbc.update("""
 				INSERT INTO acte_naissance (declaration_id, annee, numero_ordre, secretaire_id, secretaire_signe_le,
 				officier_id, officier_signe_le, etabli_le, contenu, jeton_verification, pdf_cle_stockage, pdf_sha256)
-				VALUES (?, 2026, ?, ?, now(), ?, now(), current_date, '{}', ?, 'cle', 'hash')""", declarationId, numero,
+				VALUES (?, 1900, ?, ?, now(), ?, now(), current_date, '{}', ?, 'cle', 'hash')""", declarationId, numero,
 				secretaire, officier, "jeton-" + declarationId);
 	}
 

@@ -40,9 +40,11 @@ class SecuriteConfiguration {
 			.authorizeHttpRequests(acces -> acces
 				.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/auth/inscription").permitAll()
+				.requestMatchers(HttpMethod.GET, "/api/verification/*").permitAll()
 				.requestMatchers("/api/auth/**").authenticated()
 				.requestMatchers("/api/admin/**").hasRole("ADMIN")
 				.requestMatchers("/api/declarations/**").hasAnyRole("PARENT", "AGENT", "OFFICIER")
+				.requestMatchers("/api/actes/**").hasAnyRole("AGENT", "OFFICIER")
 				// Tout ce qui n'est pas prévu est refusé
 				.anyRequest().denyAll())
 			.formLogin(connexion -> connexion.loginProcessingUrl("/api/auth/connexion")

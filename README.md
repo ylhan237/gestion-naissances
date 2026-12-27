@@ -6,7 +6,7 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : cadrage, maquette, squelette du back-end, connexion et déclarations terminés. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : cadrage, maquette, squelette du back-end, connexion, déclarations et actes PDF terminés. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 
@@ -28,4 +28,5 @@ En cours : cadrage, maquette, squelette du back-end, connexion et déclarations 
 - [Stratégie de déploiement](docs/05-deploiement.md)
 - [Connexion et rôles](docs/06-connexion.md)
 - [Déclarations de naissance](docs/07-declarations.md)
+- [Acte de naissance](docs/08-actes.md), avec un [exemple en PDF](docs/exemple-acte.pdf)
 - [Journal post-mortem](docs/POSTMORTEM.md)

@@ -53,6 +53,13 @@ app:
     delai-jours: ${DELAI_DECLARATION_JOURS:90}
   stockage:
     dossier: ${STOCKAGE_DOSSIER:donnees/pieces}
+  # Adresse du site, inscrite dans le QR code des actes
+  url-publique: ${URL_PUBLIQUE:http://localhost:5173}
+  mairie:
+    commune: Ndoumba (commune fictive)
+    region: exemple
+    departement: exemple
+    arrondissement: Ndoumba
 
 management:
   server:
