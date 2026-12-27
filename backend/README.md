@@ -12,7 +12,7 @@ Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 
 | Adresse | Contenu |
 |---------|---------|
-| `localhost:8080` | API (routes de connexion et de gestion des comptes) |
+| `localhost:8080` | API (connexion, comptes et déclarations) |
 | `localhost:8081/actuator/health/liveness` | L'application est-elle vivante ? |
 | `localhost:8081/actuator/health/readiness` | Peut-elle recevoir du trafic, base comprise ? |
 | `localhost:8081/actuator/prometheus` | Métriques |
@@ -32,5 +32,6 @@ Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 | La base compte dans `readiness`, pas dans `liveness` | Si la base tombe, le pod ne reçoit plus de trafic, mais n'est pas redémarré pour rien |
 | Aucun mot de passe par défaut | L'application refuse de démarrer sans configuration, plutôt que de tourner avec un secret connu |
 | Détail des erreurs SQL masqué | PostgreSQL y recopie les données refusées, un e-mail par exemple |
+| Pièces jointes dans `donnees/pieces` | Dossier local, ignoré par Git, à changer avec `STOCKAGE_DOSSIER` |
 
 Le profil `prod` écrit les logs en JSON.

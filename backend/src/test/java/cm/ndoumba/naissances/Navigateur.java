@@ -1,5 +1,6 @@
 package cm.ndoumba.naissances;
 
+import java.io.ByteArrayOutputStream;
 import java.net.CookieManager;
 import java.net.HttpCookie;
 import java.net.URI;
@@ -36,6 +37,20 @@ class Navigateur {
 
 	HttpResponse<String> put(String chemin, String json) {
 		return envoyer(avecJeton(chemin).header("Content-Type", "application/json").PUT(BodyPublishers.ofString(json)));
+	}
+
+	HttpResponse<String> supprimer(String chemin) {
+		return envoyer(avecJeton(chemin).DELETE());
+	}
+
+	HttpResponse<String> envoyerFichier(String chemin, String nom, byte[] contenu) {
+		var corps = new ByteArrayOutputStream();
+		corps.writeBytes(("--limite\r\nContent-Disposition: form-data; name=\"fichier\"; filename=\"" + nom
+				+ "\"\r\nContent-Type: application/pdf\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+		corps.writeBytes(contenu);
+		corps.writeBytes("\r\n--limite--\r\n".getBytes(StandardCharsets.UTF_8));
+		return envoyer(avecJeton(chemin).header("Content-Type", "multipart/form-data; boundary=limite")
+			.POST(BodyPublishers.ofByteArray(corps.toByteArray())));
 	}
 
 	HttpResponse<String> postSansJeton(String chemin) {

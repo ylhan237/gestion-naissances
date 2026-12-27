@@ -20,6 +20,9 @@ class GestionErreurs extends ResponseEntityExceptionHandler {
 	ProblemDetail regle(RegleException e) {
 		var probleme = ProblemDetail.forStatusAndDetail(e.getStatut(), e.getMessage());
 		probleme.setProperty("code", e.getCode());
+		if (!e.getChamps().isEmpty()) {
+			probleme.setProperty("champs", e.getChamps());
+		}
 		return probleme;
 	}
 
