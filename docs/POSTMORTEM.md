@@ -5,6 +5,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 ## Modèle d'entrée
 
 ```
+## [2026-12-27] QR code invisible et en-tête illisible sur téléphone
+
+- **Étape :** développement (site React)
+- **Symptôme :** sur l'accueil, le QR code de l'acte d'exemple n'apparaît pas. Sur téléphone, « Se connecter » passe sous le choix de langue
+- **Impact :** aucun en réel, repéré sur des captures d'écran avant publication
+- **Diagnostic :** les 12 parcours automatiques passaient. Ils contrôlaient les textes et les clics, pas l'apparence
+- **Cause racine :** la classe CSS `q` servait à la fois à la question du formulaire et au QR code, qui recevait donc ses marges. Dans l'en-tête, le menu pouvait rétrécir plus que son contenu
+- **Solution :** classe `qr` séparée, et menu qui garde toujours sa largeur
+- **Prévention :** test automatique de l'en-tête sur ordinateur et téléphone, noms de classes explicites, captures regardées à chaque nouvel écran
+- **Leçon :** un test vérifie seulement ce qu'on lui demande. Pour une interface, il faut aussi regarder le résultat
+
 ## [AAAA-MM-JJ] Titre court du problème
 
 - **Étape :** développement / Docker / Kubernetes / EKS / CI/CD
