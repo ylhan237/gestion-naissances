@@ -13,7 +13,7 @@ En cours : cadrage et modèle de données terminés, développement à venir. Av
 | Couche | Technologies |
 |--------|--------------|
 | Back-end | Java 21, Spring Boot, PostgreSQL, Flyway |
-| Front-end | React |
+| Front-end | React, TypeScript, Tailwind CSS |
 | CI/CD | GitHub Actions, Trivy |
 | Déploiement | Docker, Kubernetes, puis AWS EKS avec Terraform |
 
@@ -22,4 +22,6 @@ En cours : cadrage et modèle de données terminés, développement à venir. Av
 - [Cadrage](docs/01-cadrage.md)
 - [Modèle de données](docs/02-modele-donnees.md)
 - [Plan de travail](docs/03-plan.md)
+- [Direction artistique](docs/04-design.md)
+- [Stratégie de déploiement](docs/05-deploiement.md)
 - [Journal post-mortem](docs/POSTMORTEM.md)
