@@ -1,0 +1,5 @@
+# Logs en JSON, exploitables par un collecteur
+logging:
+  structured:
+    format:
+      console: ecs

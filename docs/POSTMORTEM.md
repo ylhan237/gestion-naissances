@@ -19,6 +19,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-27] Métriques Prometheus introuvables pendant les tests
+
+- **Étape :** développement (back-end)
+- **Symptôme :** `/actuator/prometheus` répond 404 dans le test, alors que les sondes répondent 200
+- **Impact :** construction en échec, 1 test sur 17
+- **Diagnostic :** le port et les sondes fonctionnaient, seule l'adresse des métriques manquait
+- **Cause racine :** `@SpringBootTest` désactive l'export des métriques par défaut
+- **Solution :** `management.prometheus.metrics.export.enabled=true` dans la configuration de test
+- **Prévention :** test automatique conservé, et vérification sur l'application réellement lancée
+- **Leçon :** l'environnement de test n'est pas identique à l'exécution réelle, il faut contrôler les deux
+
 ## [2026-12-27] Défilement saccadé sur l'accueil de la maquette
 
 - **Étape :** développement (maquette)
