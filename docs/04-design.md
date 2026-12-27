@@ -48,7 +48,15 @@ Seuil visé : 4,5 pour le texte courant (WCAG AA). Un statut est toujours indiqu
 
 React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Motion, TanStack Query, react-i18next.
 
+## Signature : un motif par prénom
+
+Chaque lettre du prénom choisit un dessin géométrique. L'étoffe obtenue suit l'enfant de l'accueil au dossier de la mairie. C'est un repère visuel, pas un identifiant : deux enfants de même prénom ont le même motif.
+
+Typographies : Familjen Grotesk pour les titres, Atkinson Hyperlegible Next, conçue pour la lisibilité, pour le texte.
+
 ## Maquette à valider
+
+Fichier : `maquette/index.html`. La maquette charge ses polices depuis Google Fonts, le vrai site les hébergera.
 
 1. Accueil
 2. Formulaire de déclaration, sur mobile
