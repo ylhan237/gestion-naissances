@@ -14,6 +14,10 @@ import org.springframework.context.annotation.Import;
 @Import(TestcontainersConfiguration.class)
 // Spring Boot coupe l'export des métriques pendant les tests, on le rétablit pour pouvoir le vérifier
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-		properties = { "management.server.port=0", "management.prometheus.metrics.export.enabled=true" })
+		properties = { "management.server.port=0", "management.prometheus.metrics.export.enabled=true",
+				"app.admin.email=admin@exemple.test", "app.admin.mot-de-passe=" + IntegrationTest.MOT_DE_PASSE_ADMIN })
 @interface IntegrationTest {
+
+	String MOT_DE_PASSE_ADMIN = "provisoire-de-test";
+
 }

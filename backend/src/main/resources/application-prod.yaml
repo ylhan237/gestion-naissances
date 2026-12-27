@@ -3,3 +3,12 @@ logging:
   structured:
     format:
       console: ecs
+
+server:
+  # Derrière la Gateway, qui termine le HTTPS : fait confiance à ses en-têtes X-Forwarded-*
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        # Cookie de session envoyé uniquement en HTTPS
+        secure: true

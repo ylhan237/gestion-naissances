@@ -6,13 +6,13 @@ API Spring Boot 4.2 en Java 21, avec PostgreSQL 18 et Flyway.
 
 Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 
-1. Copier `.env.example` en `.env` et choisir un mot de passe
+1. Copier `.env.example` en `.env` et choisir les mots de passe (base et premier administrateur)
 2. `docker compose up -d --wait` démarre PostgreSQL
 3. `./mvnw spring-boot:run` démarre l'API (sous PowerShell : `.\mvnw spring-boot:run`)
 
 | Adresse | Contenu |
 |---------|---------|
-| `localhost:8080` | API (aucune route pour l'instant) |
+| `localhost:8080` | API (routes de connexion et de gestion des comptes) |
 | `localhost:8081/actuator/health/liveness` | L'application est-elle vivante ? |
 | `localhost:8081/actuator/health/readiness` | Peut-elle recevoir du trafic, base comprise ? |
 | `localhost:8081/actuator/prometheus` | Métriques |
@@ -31,5 +31,6 @@ Prérequis : JDK 21 et Docker démarré. Depuis le dossier `backend/` :
 | Port 8081 séparé pour les sondes et métriques | Kubernetes y accède sans les exposer avec l'API |
 | La base compte dans `readiness`, pas dans `liveness` | Si la base tombe, le pod ne reçoit plus de trafic, mais n'est pas redémarré pour rien |
 | Aucun mot de passe par défaut | L'application refuse de démarrer sans configuration, plutôt que de tourner avec un secret connu |
+| Détail des erreurs SQL masqué | PostgreSQL y recopie les données refusées, un e-mail par exemple |
 
 Le profil `prod` écrit les logs en JSON.

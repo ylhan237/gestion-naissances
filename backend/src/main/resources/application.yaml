@@ -8,6 +8,10 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:naissances}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        # Sans cela, un e-mail en double apparaîtrait en clair dans les logs
+        logServerErrorDetail: false
   jpa:
     open-in-view: false
     hibernate:
@@ -17,10 +21,28 @@ spring:
       hibernate.jdbc.time_zone: UTC
   lifecycle:
     timeout-per-shutdown-phase: 20s
+  session:
+    # Une session inactive expire après 30 minutes
+    timeout: 30m
+    jdbc:
+      # Les tables viennent de Flyway
+      initialize-schema: never
 
 server:
   # Termine les requêtes en cours avant de s'arrêter
   shutdown: graceful
+  servlet:
+    session:
+      cookie:
+        # Illisible en JavaScript, et jamais envoyé depuis un autre site
+        http-only: true
+        same-site: strict
+
+app:
+  admin:
+    # Sert une seule fois, pour créer le premier administrateur
+    email: ${ADMIN_EMAIL:}
+    mot-de-passe: ${ADMIN_PASSWORD:}
 
 management:
   server:

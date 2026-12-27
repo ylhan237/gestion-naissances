@@ -1,3 +1,4 @@
+| Sessions en base, pas de JWT | Voir `06-connexion.md` |
 # Modèle de données
 
 ## Vue d'ensemble
@@ -18,6 +19,12 @@ erDiagram
 ### utilisateur
 
 `id`, `nom`, `prenoms`, `email` (unique), `telephone`, `mot_de_passe_hash`, `role` (PARENT, AGENT, OFFICIER, ADMIN), `langue` (FR, EN), `actif`, `cree_le`
+
+Connexion : `mot_de_passe_provisoire`, `echecs_connexion`, `bloque_jusqu_a`
+
+### spring_session, spring_session_attributes
+
+Tables techniques de Spring Session : les connexions en cours, communes à toutes les instances de l'API.
 
 ### declaration
 
