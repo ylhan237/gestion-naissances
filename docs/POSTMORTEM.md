@@ -19,4 +19,13 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
-Aucun problème enregistré pour l'instant.
+## [2026-12-27] Défilement saccadé sur l'accueil de la maquette
+
+- **Étape :** développement (maquette)
+- **Symptôme :** la page d'accueil ne paraît pas fluide au défilement
+- **Impact :** maquette non validée, une correction nécessaire avant de passer au back-end
+- **Diagnostic :** mesure du temps de chaque image avec un processeur ralenti 4 fois. Médiane de 6 ms : le code n'était pas lent. Les changements de la page pendant le défilement ont ensuite été suivis
+- **Cause racine :** des effets concurrents du défilement. L'acte se redressait selon la position de la page, les signatures déjà visibles s'effaçaient puis se redessinaient, et le panneau des étapes était détruit et recréé à chaque étape
+- **Solution :** animation de l'acte jouée une seule fois au chargement, signatures masquées jusqu'à leur tracé unique, quatre panneaux chargés d'avance avec un simple fondu, suppression des effets liés à la souris
+- **Prévention :** test automatique à la molette. Il vérifie que l'acte ne se décale pas, qu'aucun élément n'est recréé et que les signatures ne disparaissent jamais
+- **Leçon :** une page peut avoir de bons temps de calcul et sembler saccadée. Il faut mesurer ce que l'utilisateur voit, pas seulement la vitesse du code

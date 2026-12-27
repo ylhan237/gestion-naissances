@@ -28,12 +28,15 @@ Typographie : Host Grotesk pour tout le site.
 
 | Moment | Animation |
 |--------|-----------|
-| Accueil | L'acte s'écrit, puis se redresse au défilement. Les deux signatures se tracent |
-| Étapes | Le panneau change de contenu et de couleur au défilement |
+| Accueil | L'acte se redresse et s'écrit au chargement. Les deux signatures se tracent une seule fois, à leur arrivée à l'écran |
+| Étapes | Fondu entre quatre panneaux déjà chargés |
 | Déclaration | Questions qui glissent, vue qui suit la saisie sur l'acte |
 | Mairie | Presque rien, sauf la signature de l'officier |
 
-Règle : pendant une saisie, seule la ligne concernée de l'acte change.
+Règles :
+
+- Pendant une saisie, seule la ligne concernée de l'acte change.
+- Le défilement reste celui du navigateur : aucun élément n'est déplacé, déformé ou recréé en fonction de la position de la page.
 
 ## Contraintes
 
