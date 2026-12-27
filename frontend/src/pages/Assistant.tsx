@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router';
 import { appeler, type Declaration, ErreurApi, type Piece, type TypePiece } from '../api';
 import { Acte, type Zone } from '../composants/Acte';
 import { Alerte, Charge, Entete, Page } from '../composants/Cadre';
@@ -16,22 +16,33 @@ import { requeteDeclaration } from '../session';
 const ZONES: Partial<Record<Etape, Zone>> = { enfant: 'enfant', sexe: 'enfant', quand: 'enfant', ou: 'enfant', mere: 'mere', mere2: 'mere', pere: 'pere', pere1: 'pere', pere2: 'pere', decl: 'fin' };
 const estEtape = (e?: string): e is Etape => ETAPES.includes(e as Etape);
 
+/** Le même assistant sert au parent en ligne et à l'agent au guichet, seules les adresses changent. */
+function useChemins() {
+  const guichet = useLocation().pathname.startsWith('/mairie');
+  return {
+    nouveau: guichet ? '/mairie/guichet' : '/declarer',
+    dossier: (id: number) => (guichet ? `/mairie/dossiers/${id}` : `/declarations/${id}`),
+    modifier: (id: number, etape: Etape) => (guichet ? `/mairie/guichet/${id}/${etape}` : `/declarations/${id}/modifier/${etape}`),
+  };
+}
+
 export const NouvelleDeclaration = () => <Assistant etape="enfant" />;
 
 export function ModifierDeclaration() {
   const { t } = useTranslation();
   const params = useParams();
+  const chemins = useChemins();
   const id = Number(params.id);
   // Pas de rechargement automatique : il écraserait une saisie en cours
   const { data: d, error } = useQuery({ ...requeteDeclaration(id), staleTime: Infinity, refetchOnWindowFocus: false });
   if (error && !d) return <Page titre={t('commun.declarer')}><Alerte erreur={error} /></Page>;
   if (!d) return <Charge />;
-  if (!d.modifiable) return <Navigate to={`/declarations/${id}`} replace />;
+  if (!d.modifiable) return <Navigate to={chemins.dossier(id)} replace />;
   const f = depuisContenu(d.contenu);
   if (!estEtape(params.etape) || !etapes(f).includes(params.etape)) {
     const manque = premiereEtapeIncomplete(f, { pieces: d.pieces, premierEnvoi: d.soumiseLe ? dateCameroun(new Date(d.soumiseLe)) : undefined });
     // En correction, les réponses ne sont pas encore enregistrées : l'assistant connaît mieux les étapes
-    if (!estEtape(params.etape) || d.statut === 'BROUILLON') return <Navigate to={`/declarations/${id}/modifier/${manque}`} replace />;
+    if (!estEtape(params.etape) || d.statut === 'BROUILLON') return <Navigate to={chemins.modifier(id, manque)} replace />;
   }
   return <Assistant key={id} declaration={d} etape={params.etape} />;
 }
@@ -40,6 +51,7 @@ function Assistant({ declaration, etape }: { declaration?: Declaration; etape: E
   const { t, i18n } = useTranslation();
   const client = useQueryClient();
   const naviguer = useNavigate();
+  const chemins = useChemins();
   const [f, setF] = useState<Formulaire>(() => (declaration ? depuisContenu(declaration.contenu) : VIDE));
   const [erreurs, setErreurs] = useState<{ etape: Etape; champs: Erreurs }>({ etape, champs: {} });
   const [refus, setRefus] = useState<unknown>();
@@ -66,7 +78,7 @@ function Assistant({ declaration, etape }: { declaration?: Declaration; etape: E
     if (Object.keys(champs).length) formulaire.current?.querySelector<HTMLElement>('[aria-invalid=true], .pick:has(.err) input')?.focus();
   }, [erreurs]);
 
-  const aller = (e: Etape, id = declaration?.id) => naviguer(id ? `/declarations/${id}/modifier/${e}` : '/declarer');
+  const aller = (e: Etape, id = declaration?.id) => naviguer(id ? chemins.modifier(id, e) : chemins.nouveau);
   const signaler = (e: Etape, x: Erreurs) => {
     setErreurs({ etape: e, champs: x });
     if (e !== etape) void aller(e);
@@ -93,7 +105,7 @@ function Assistant({ declaration, etape }: { declaration?: Declaration; etape: E
     await appeler('POST', `/declarations/${d.id}/actions`, { action: 'SOUMETTRE', version: connu.current.version });
     await client.fetchQuery({ ...requeteDeclaration(d.id), staleTime: 0 });
     void client.invalidateQueries({ queryKey: ['declarations'] });
-    await naviguer(`/declarations/${d.id}`, { replace: true });
+    await naviguer(chemins.dossier(d.id), { replace: true });
   }
 
   async function continuer(e: FormEvent) {

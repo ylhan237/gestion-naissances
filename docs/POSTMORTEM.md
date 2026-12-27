@@ -5,6 +5,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 ## Modèle d'entrée
 
 ```
+## [2026-12-27] Un dossier se referme juste après son ouverture
+
+- **Étape :** développement (espace mairie)
+- **Symptôme :** l'agent tape un nom, clique tout de suite sur le dossier, et se retrouve sur la liste
+- **Impact :** aucun en réel, trouvé par les parcours automatiques avant publication
+- **Diagnostic :** l'échec ne se produisait pas à chaque essai. Une première correction l'a rendu plus rare sans le supprimer
+- **Cause racine :** la recherche attend 300 ms après la frappe avant de partir. Elle modifiait alors l'adresse mémorisée avant le clic, donc celle de la liste
+- **Solution :** la recherche part de l'adresse réelle du navigateur au moment où elle se déclenche
+- **Prévention :** test automatique qui tape et clique dans le même instant
+- **Leçon :** un test qui échoue une fois sur trois n'est pas forcément un mauvais test. Il révèle souvent deux actions en concurrence, et relancer jusqu'à ce que ça passe aurait caché un vrai bug
+
 ## [2026-12-27] QR code invisible et en-tête illisible sur téléphone
 
 - **Étape :** développement (site React)
