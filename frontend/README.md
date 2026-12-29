@@ -9,7 +9,7 @@ Prérequis : Node.js LTS et l'API démarrée ([README du back-end](../backend/RE
 1. `npm ci` installe exactement les versions du fichier `package-lock.json`
 2. `npm run dev` ouvre le site sur `http://localhost:5173`
 
-Vite transmet les appels `/api` au port 8080, ou à l'adresse donnée par `API_URL`. Le navigateur ne voit donc qu'une seule adresse : pas de CORS, et le cookie de session reste sur le même site. En production, l'Ingress Kubernetes joue ce rôle.
+Vite transmet les appels `/api` au port 8080, ou à l'adresse donnée par `API_URL`. Le navigateur ne voit donc qu'une seule adresse : pas de CORS, et le cookie de session reste sur le même site. Avec Docker Compose, nginx joue ce rôle, et la Gateway le fera dans Kubernetes.
 
 ## Qui voit quoi
 
@@ -31,6 +31,8 @@ Le site masque ce qui n'est pas permis, mais c'est l'API qui refuse : cacher un 
 | `npm run build` | Vérifie les types, puis produit des fichiers statiques dans `dist/` |
 | `npm test` | Règles du formulaire (Vitest), sans navigateur ni API |
 | `npm run e2e` | Parcours complets dans un vrai navigateur (Playwright), sur ordinateur et téléphone |
+
+Pour tester les conteneurs, donner leur adresse dans `E2E_URL` et `API_URL`.
 
 Les tests Playwright demandent l'API lancée sur une **base jetable**, car ils créent des comptes et des actes. Variables : `ADMIN_EMAIL` et `ADMIN_PASSWORD` (celles de l'API), `E2E_NAVIGATEUR=msedge` pour utiliser Edge au lieu du Chromium de Playwright.
 

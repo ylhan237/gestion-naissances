@@ -1,0 +1,75 @@
+# Toute l'application, comme en production : docker compose up -d --build --wait
+# Pour développer, seule la base suffit : voir backend/compose.yaml
+name: naissances
+
+# Réglages de sécurité communs : aucun droit système, disque en lecture seule
+x-durci: &durci
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  site:
+    <<: *durci
+    build: ./frontend
+    image: naissances-site
+    ports:
+      # Seule porte d'entrée, et depuis ce PC uniquement
+      - "127.0.0.1:${SITE_PORT:-8088}:8080"
+    volumes:
+      - ./deploy/compose/api.conf:/etc/nginx/api.d/api.conf:ro
+    tmpfs: ["/tmp"]
+    networks: [public, interne]
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 64m
+
+  api:
+    <<: *durci
+    build: ./backend
+    image: naissances-api
+    environment:
+      DB_HOST: postgres
+      DB_USERNAME: naissances
+      DB_PASSWORD: ${DB_PASSWORD:?créer le fichier .env à partir de .env.example}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?créer le fichier .env à partir de .env.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?créer le fichier .env à partir de .env.example}
+      URL_PUBLIQUE: http://localhost:${SITE_PORT:-8088}
+    volumes:
+      - pieces:/donnees/pieces
+    tmpfs: ["/tmp"]
+    networks: [interne]
+    depends_on:
+      postgres: { condition: service_healthy }
+    # Un peu plus que les 20 s laissées à l'application pour finir ses requêtes
+    stop_grace_period: 30s
+    mem_limit: 640m
+
+  postgres:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: naissances
+      POSTGRES_USER: naissances
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?créer le fichier .env à partir de .env.example}
+    volumes:
+      # Depuis PostgreSQL 18, le volume se monte sur le dossier parent de data
+      - postgres:/var/lib/postgresql
+    networks: [interne]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+
+networks:
+  public:
+  # Sans accès à Internet : la base et l'API ne sont joignables que par le site
+  interne:
+    internal: true
+
+volumes:
+  postgres:
+  pieces:

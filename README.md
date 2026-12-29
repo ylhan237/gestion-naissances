@@ -6,7 +6,7 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : l'application est complète, du parent à l'officier. Prochaine étape : la conteneurisation avec Docker. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : l'application est complète, du parent à l'officier. Elle se lance en une commande avec Docker Compose. Prochaine étape : la CI/CD avec GitHub Actions. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 
@@ -19,6 +19,7 @@ En cours : l'application est complète, du parent à l'officier. Prochaine étap
 
 ## Documentation
 
+- [Tout lancer avec Docker](docs/09-docker.md)
 - [Lancer le back-end](backend/README.md)
 - [Lancer le site](frontend/README.md)
 - [Cadrage](docs/01-cadrage.md)
