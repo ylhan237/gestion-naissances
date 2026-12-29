@@ -37,16 +37,24 @@ class Client {
 
 const ouvrir = async () => new Client(await request.newContext({ baseURL: API }));
 
-async function admin() {
+/**
+ * Lancé une seule fois avant tous les tests (playwright.config.ts). Changer un mot de passe ferme les autres
+ * sessions du compte : si chaque test s'en chargeait, ils se déconnecteraient entre eux.
+ */
+export default async function preparerAdmin() {
   const email = process.env.ADMIN_EMAIL!;
   const provisoire = process.env.ADMIN_PASSWORD!;
   const a = await ouvrir();
-  if (await a.connecter(email, MOT_DE_PASSE)) return a;
-  // Un autre test a pu changer le mot de passe au même instant
-  if (await a.connecter(email, provisoire)) await a.appeler('post', '/auth/mot-de-passe', { data: { actuel: provisoire, nouveau: MOT_DE_PASSE } });
-  const b = await ouvrir();
-  expect(await b.connecter(email, MOT_DE_PASSE)).toBe(true);
-  return b;
+  if (await a.connecter(email, MOT_DE_PASSE)) return;
+  expect(await a.connecter(email, provisoire), 'ADMIN_EMAIL et ADMIN_PASSWORD doivent être ceux de l’API').toBe(true);
+  const reponse = await a.appeler('post', '/auth/mot-de-passe', { data: { actuel: provisoire, nouveau: MOT_DE_PASSE } });
+  expect(reponse.ok(), await reponse.text()).toBe(true);
+}
+
+async function admin() {
+  const a = await ouvrir();
+  expect(await a.connecter(process.env.ADMIN_EMAIL!, MOT_DE_PASSE)).toBe(true);
+  return a;
 }
 
 export async function membre(role: 'AGENT' | 'OFFICIER') {

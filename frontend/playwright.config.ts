@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // L'API doit tourner sur le port 8080, avec une base jetable (voir README.md)
 export default defineConfig({
   testDir: 'e2e',
+  globalSetup: './e2e/aides.ts',
   fullyParallel: true,
   workers: 3,
   reporter: 'list',

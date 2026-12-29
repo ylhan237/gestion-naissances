@@ -41,6 +41,17 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-29] Un parcours échoue en CI, pas sur le PC
+
+- **Étape :** CI/CD
+- **Symptôme :** 1 parcours sur 26 échoue avec `Unexpected end of JSON input`, à la création d'un agent par l'administrateur
+- **Impact :** pull request bloquée une seconde fois
+- **Diagnostic :** la réponse de l'API était vide, comme pour une session fermée. Tous les tests passaient sur le PC, au même code
+- **Cause racine :** changer un mot de passe ferme toutes les sessions du compte, ce qui est voulu. Sur une base neuve, plusieurs tests en parallèle changeaient en même temps le mot de passe provisoire de l'administrateur, et l'un déconnectait l'autre
+- **Solution :** le compte administrateur est préparé une seule fois, avant tous les tests
+- **Prévention :** aucun test ne modifie plus un compte partagé
+- **Leçon :** relancer la CI jusqu'au vert aurait marché, sans rien régler. Des tests en parallèle ne doivent pas modifier la même donnée
+
 ## [2026-12-29] Première CI en échec : images vulnérables et scan bloqué
 
 - **Étape :** CI/CD

@@ -114,7 +114,6 @@ test('un agent saisit une déclaration au guichet', async ({ page }) => {
 
 test('l’administrateur crée un compte, puis le désactive', async ({ page }) => {
   test.setTimeout(60_000);
-  await membre('AGENT'); // garantit que l'administrateur a déjà changé son mot de passe
   const email = nouvelEmail('agent');
   await seConnecter(page, process.env.ADMIN_EMAIL!);
   await page.getByRole('button', { name: 'Créer un compte' }).click();
