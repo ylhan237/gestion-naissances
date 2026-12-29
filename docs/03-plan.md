@@ -13,12 +13,16 @@
 - [x] 7. Front-end React : accueil, vérification et espace parent (`../frontend/README.md`)
 - [x] 8. Front-end React : espaces agent, officier et admin
 - [x] 9. Dockerfiles et Docker Compose (`09-docker.md`)
-- [ ] 10. CI/CD avec GitHub Actions : tests, build, scan Trivy
+- [ ] 10. CI/CD avec GitHub Actions : tests, images, Trivy, SBOM, signature, publication sur GHCR (`10-ci.md`)
 - [ ] 11. Déploiement sur le cluster Kubernetes (2 machines virtuelles)
-- [ ] 12. Exploitation : GitOps, supervision, sauvegarde et restauration, pannes provoquées
-- [ ] 13. Migration vers AWS EKS avec Terraform
+- [ ] 12. Observabilité : métriques, logs, alertes, objectifs de service, puis traces
+- [ ] 13. Exploitation : GitOps, sauvegarde et restauration, test de charge, mise à jour sans coupure, pannes provoquées
+- [ ] 14. Migration vers AWS EKS avec Terraform, coûts suivis (FinOps)
+- [ ] 15. Assistant d'incident avec IA
 
-Les étapes 9 à 13 sont détaillées dans `05-deploiement.md`.
+À placer plus tard : un outil en Python qui restaure chaque nuit la sauvegarde dans une base jetable et vérifie les données.
+
+Les étapes 9 à 15 sont détaillées dans `05-deploiement.md`.
 
 Les tests s'écrivent à chaque étape, pas à la fin. Chaque problème notable va dans `POSTMORTEM.md`.
 

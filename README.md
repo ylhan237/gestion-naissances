@@ -14,7 +14,8 @@ En cours : l'application est complète, du parent à l'officier. Elle se lance e
 |--------|--------------|
 | Back-end | Java 21, Spring Boot, PostgreSQL, Flyway |
 | Front-end | React, TypeScript, Vite, TanStack Query, Playwright |
-| CI/CD | GitHub Actions, Trivy |
+| CI/CD | GitHub Actions, Trivy, GHCR |
+| Observabilité | Prometheus, Grafana, Loki |
 | Déploiement | Docker, Kubernetes, puis AWS EKS avec Terraform |
 
 ## Documentation
@@ -28,6 +29,7 @@ En cours : l'application est complète, du parent à l'officier. Elle se lance e
 - [Direction artistique](docs/04-design.md)
 - [Maquette cliquable](docs/maquette/index.html), à ouvrir dans un navigateur après téléchargement
 - [Stratégie de déploiement](docs/05-deploiement.md)
+- [Intégration continue](docs/10-ci.md)
 - [Connexion et rôles](docs/06-connexion.md)
 - [Déclarations de naissance](docs/07-declarations.md)
 - [Acte de naissance](docs/08-actes.md), avec un [exemple en PDF](docs/exemple-acte.pdf)

@@ -1,0 +1,21 @@
+# Une fois par semaine, une pull request groupée par famille. La CI la vérifie comme les autres.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: { interval: weekly }
+    groups: { java: { patterns: ["*"], update-types: [minor, patch] } }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups: { site: { patterns: ["*"], update-types: [minor, patch] } }
+  - package-ecosystem: docker
+    directories: [/backend, /frontend]
+    schedule: { interval: weekly }
+    ignore:
+      # Changer de version majeure de Java ou de Node.js est une décision, pas une mise à jour
+      - { dependency-name: "*", update-types: ["version-update:semver-major"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }

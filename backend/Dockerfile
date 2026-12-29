@@ -29,6 +29,6 @@ ENV SPRING_PROFILES_ACTIVE=prod \
 USER 10001:10001
 EXPOSE 8080 8081
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=6 \
-    CMD wget -q -O /dev/null http://127.0.0.1:8081/actuator/health/readiness
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/actuator/health/readiness"]
 # Forme tableau : Java reçoit directement l'ordre d'arrêt et termine les requêtes en cours
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
