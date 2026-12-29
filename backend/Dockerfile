@@ -14,6 +14,10 @@ RUN java -Djarmode=tools -jar target/*.jar extract --layers --launcher --destina
 
 # 2. L'image finale : Java pour exécuter, sans compilateur ni code source
 FROM eclipse-temurin:21-jre-alpine
+# Corrige les failles connues des paquets Alpine. La CI donne la date du jour,
+# sinon le cache garderait d'anciens paquets
+ARG DATE_MAJ=
+RUN echo "Mise à jour ${DATE_MAJ}" && apk upgrade --no-cache
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app \
     && mkdir -p /donnees/pieces && chown -R app:app /donnees
 WORKDIR /app

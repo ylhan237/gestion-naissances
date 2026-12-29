@@ -31,6 +31,8 @@ Seul le site a un port ouvert, et uniquement sur ce PC. L'API et la base sont su
 | Choix | Raison |
 |-------|--------|
 | Construction en deux temps | Le compilateur, le code source et Node.js ne sont pas dans l'image finale |
+| Paquets Alpine mis à jour à la construction | L'image officielle contient parfois des failles déjà corrigées |
+| Site construit sur Alpine avec nginx seul | Moins de composants, donc moins de failles à suivre |
 | Couches Spring Boot séparées | Un changement de code ne renvoie que notre code, pas toutes les bibliothèques |
 | Utilisateur non root, donné par son numéro | Kubernetes peut vérifier que le conteneur n'est pas root |
 | Disque en lecture seule, aucun droit système | Un attaquant ne peut pas modifier l'application |
@@ -47,8 +49,8 @@ Seul le site a un port ouvert, et uniquement sur ce PC. L'API et la base sont su
 
 | Image | Taille | Mémoire utilisée après les contrôles de base |
 |-------|--------|---------------------|
-| API | 427 Mo | 347 Mo |
-| Site | 91 Mo | 17 Mo |
+| API | 443 Mo | 346 Mo |
+| Site | 28 Mo | 15 Mo |
 
 ## Limites
 

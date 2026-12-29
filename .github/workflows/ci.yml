@@ -54,7 +54,7 @@ jobs:
       - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
         with: { version: v0.77.0 }
       - name: Secrets oubliés et mauvaises configurations
-        run: trivy fs --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
+        run: trivy fs --offline-scan --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
 
   conteneurs:
     name: Images et parcours complets
@@ -63,6 +63,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - id: jour
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Construire l'image de l'API
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -70,6 +72,7 @@ jobs:
           context: backend
           load: true
           tags: naissances-api
+          build-args: DATE_MAJ=${{ steps.jour.outputs.date }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
@@ -81,6 +84,7 @@ jobs:
           context: frontend
           load: true
           tags: naissances-site
+          build-args: DATE_MAJ=${{ steps.jour.outputs.date }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
@@ -96,7 +100,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 naissances-site
 
-      - name: Démarrer l'application avec des mots de passe jetables
+      - id: demarrage
+        name: Démarrer l'application avec des mots de passe jetables
         run: |
           {
             echo "DB_PASSWORD=$(openssl rand -hex 16)"
@@ -117,7 +122,7 @@ jobs:
           set -a; . ../.env; set +a
           npx playwright test
       - name: Logs en cas d'échec
-        if: failure()
+        if: ${{ failure() && steps.demarrage.outcome != 'skipped' }}
         run: docker compose logs --tail 200
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
