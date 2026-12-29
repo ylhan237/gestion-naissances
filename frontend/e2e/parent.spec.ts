@@ -105,7 +105,7 @@ test('un visiteur vérifie un code et change de langue', async ({ page }) => {
 test('un lien piégé ne fait pas sortir du site après la connexion', async ({ page }) => {
   await inscrire(page);
   await page.goto('/connexion?retour=//exemple.test');
-  await expect(page).toHaveURL('http://localhost:4173/declarations');
+  await expect(page).toHaveURL('/declarations');
 });
 
 test('aucune page ne déborde en largeur', async ({ page }) => {

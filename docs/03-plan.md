@@ -12,7 +12,7 @@
 - [x] 6. Back-end : validation par l’officier, acte PDF, numérotation, QR code (`08-actes.md`)
 - [x] 7. Front-end React : accueil, vérification et espace parent (`../frontend/README.md`)
 - [x] 8. Front-end React : espaces agent, officier et admin
-- [ ] 9. Dockerfiles et Docker Compose
+- [x] 9. Dockerfiles et Docker Compose (`09-docker.md`)
 - [ ] 10. CI/CD avec GitHub Actions : tests, build, scan Trivy
 - [ ] 11. Déploiement sur le cluster Kubernetes (2 machines virtuelles)
 - [ ] 12. Exploitation : GitOps, supervision, sauvegarde et restauration, pannes provoquées
