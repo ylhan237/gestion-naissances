@@ -10,7 +10,7 @@ RUN npx vite build
 
 # 2. L'image finale : seulement nginx et des fichiers statiques. Partir d'Alpine évite des composants inutiles,
 # donc des failles à corriger
-FROM alpine:3.24
+FROM alpine:3.25
 # Corrige les failles connues des paquets Alpine. La CI donne la date du jour,
 # sinon le cache garderait d'anciens paquets
 ARG DATE_MAJ=
