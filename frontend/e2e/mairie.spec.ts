@@ -143,6 +143,7 @@ test('l’administrateur crée un compte, puis le désactive', async ({ page }) 
   await bouton(page, 'Enregistrer').click();
   await expect(page.getByRole('listitem').filter({ hasText: email }).getByText('Désactivé')).toBeVisible();
   await bouton(page, 'Se déconnecter').click();
+  await expect(page).toHaveURL(/connexion/);
   await seConnecter(page, email);
   await expect(page.getByText('E-mail ou mot de passe incorrect')).toBeVisible();
 });
