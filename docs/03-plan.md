@@ -15,7 +15,7 @@
 - [x] 9. Dockerfiles et Docker Compose (`09-docker.md`)
 - [x] 10. CI/CD avec GitHub Actions : tests, images, Trivy, SBOM, signature, publication sur GHCR (`10-ci.md`)
 - [x] 11. Déploiement sur un cluster Kubernetes local avec `kind` et Helm (`11-kubernetes.md`)
-- [ ] 12. Observabilité : métriques, logs, alertes, objectifs de service, puis traces
+- [x] 12. Observabilité : métriques, logs, alertes, objectifs de service (traces reportées, faute de mémoire sur le PC)
 - [ ] 13. Exploitation : GitOps, sauvegarde et restauration, test de charge, mise à jour sans coupure, pannes provoquées
 - [ ] 14. Migration vers AWS EKS avec Terraform, coûts suivis (FinOps)
 - [ ] 15. Assistant d'incident avec IA

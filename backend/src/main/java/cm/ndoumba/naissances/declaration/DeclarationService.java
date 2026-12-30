@@ -47,16 +47,20 @@ class DeclarationService {
 
 	private final ActeService actes;
 
+	private final Metriques metriques;
+
 	private final SecureRandom hasard = new SecureRandom();
 
 	DeclarationService(DeclarationRepository declarations, HistoriqueRepository historique,
-			PieceJointeRepository pieces, UtilisateurRepository utilisateurs, ControleDossier controle, ActeService actes) {
+			PieceJointeRepository pieces, UtilisateurRepository utilisateurs, ControleDossier controle, ActeService actes,
+			Metriques metriques) {
 		this.declarations = declarations;
 		this.historique = historique;
 		this.pieces = pieces;
 		this.utilisateurs = utilisateurs;
 		this.controle = controle;
 		this.actes = actes;
+		this.metriques = metriques;
 	}
 
 	DeclarationVue creer(Contenu contenu, CompteConnecte compte) {
@@ -139,6 +143,7 @@ class DeclarationService {
 		if (action == Action.VALIDER) {
 			etablirActe(d, compte);
 		}
+		metriques.compter(action);
 		return vue(d, compte);
 	}
 

@@ -6,7 +6,7 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : l'application est complète, du parent à l'officier. Elle se lance en une commande avec Docker Compose. Elle se déploie sur Kubernetes avec Helm, et la CI publie des images signées. Prochaine étape : l'observabilité. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : l'application est complète, du parent à l'officier. Elle se lance en une commande avec Docker Compose. Elle se déploie sur Kubernetes avec Helm, et la CI publie des images signées. Prometheus, Grafana et Loki la surveillent, avec des alertes par e-mail. Prochaine étape : l'exploitation. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 

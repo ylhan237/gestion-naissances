@@ -1,0 +1,46 @@
+# Lit les logs de l'application et les envoie à Loki
+controller: { type: deployment, replicas: 1 }
+configReloader: { enabled: false }
+crds: { create: false }
+alloy:
+  enableReporting: false
+  extraEnv: [{ name: GOMEMLIMIT, value: 160MiB }]
+  resources:
+    requests: { cpu: 20m, memory: 96Mi }
+    limits: { memory: 220Mi }
+  configMap:
+    content: |
+      discovery.kubernetes "pods" {
+        role = "pod"
+        namespaces { names = ["naissances"] }
+      }
+      discovery.relabel "pods" {
+        targets = discovery.kubernetes.pods.targets
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label  = "namespace"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label  = "pod"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          target_label  = "container"
+        }
+      }
+      loki.source.kubernetes "pods" {
+        targets    = discovery.relabel.pods.output
+        forward_to = [loki.process.masquer.receiver]
+      }
+      // Le code imprimé sur un acte permet de le consulter : il ne doit pas rester dans les logs
+      loki.process "masquer" {
+        forward_to = [loki.write.loki.receiver]
+        stage.replace {
+          expression = "/verification/([^\\s\"?/]+)"
+          replace    = "***"
+        }
+      }
+      loki.write "loki" {
+        endpoint { url = "http://loki:3100/loki/api/v1/push" }
+      }

@@ -1,0 +1,29 @@
+# Boîte de réception de test : reçoit les alertes, n'envoie rien vers l'extérieur
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: courrier, namespace: supervision }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/name: courrier } }
+  template:
+    metadata: { labels: { app.kubernetes.io/name: courrier } }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: mailpit
+          image: axllent/mailpit:v1.35.1
+          env: [{ name: MP_MAX_MESSAGES, value: "200" }, { name: MP_DISABLE_VERSION_CHECK, value: "true" }]
+          ports: [{ name: smtp, containerPort: 1025 }, { name: web, containerPort: 8025 }]
+          readinessProbe: { httpGet: { path: /readyz, port: web } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+          resources: { requests: { cpu: 10m, memory: 24Mi }, limits: { memory: 64Mi } }
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: courrier, namespace: supervision }
+spec:
+  selector: { app.kubernetes.io/name: courrier }
+  ports: [{ name: smtp, port: 1025 }, { name: web, port: 8025 }]

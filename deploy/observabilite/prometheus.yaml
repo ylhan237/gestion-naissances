@@ -1,0 +1,78 @@
+# Réglages de kube-prometheus-stack, réduits pour tenir sur un PC
+fullnameOverride: supervision
+crds: { enabled: true }
+
+# Invisibles depuis l'extérieur dans kind : ces cibles seraient toujours en alerte
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeProxy: { enabled: false }
+kubeEtcd: { enabled: false }
+
+# Peu d'alertes, mais les nôtres : voir deploy/helm/naissances/templates/observabilite.yaml
+defaultRules: { create: false }
+
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    scrapeInterval: 30s
+    # Lit aussi les cibles et les règles créées par le chart de l'application
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 50m, memory: 300Mi }
+      limits: { memory: 700Mi }
+
+alertmanager:
+  config:
+    global: { smtp_smarthost: "courrier:1025", smtp_from: alertes@naissances.test, smtp_require_tls: false }
+    route:
+      receiver: equipe
+      # Un seul message pour une même panne, rappelé toutes les 4 heures
+      group_by: [namespace]
+      group_wait: 30s
+      group_interval: 1m
+      repeat_interval: 4h
+      routes: []
+    # Base arrêtée : inutile de signaler aussi ses conséquences
+    inhibit_rules:
+      - source_matchers: [alertname = BaseIndisponible]
+        target_matchers: ['alertname =~ "ApiIndisponible|ServiceInjoignable|TropDErreurs|ApiLente"']
+    receivers:
+      - name: equipe
+        email_configs:
+          - to: equipe@naissances.test
+            send_resolved: true
+            headers: { Subject: '[{{ if eq .Status "firing" }}PANNE{{ else }}RÉSOLU{{ end }}] Naissances : {{ range $i, $a := .Alerts }}{{ if $i }}, {{ end }}{{ .Labels.alertname }}{{ end }}' }
+            html: |
+              {{ range .Alerts }}
+              <h3>{{ if eq .Status "firing" }}En panne{{ else }}Résolu{{ end }} : {{ .Annotations.summary }}</h3>
+              <p>Gravité : {{ .Labels.severity }}. Depuis {{ .StartsAt.Format "02/01/2006 15:04" }} UTC.</p>
+              <p><a href="{{ .Annotations.runbook_url }}">Que faire ?</a></p>
+              {{ end }}
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 96Mi }
+
+grafana:
+  additionalDataSources:
+    - { name: Loki, type: loki, uid: loki, url: "http://loki:3100" }
+  admin: { existingSecret: grafana-admin, userKey: utilisateur, passwordKey: mot-de-passe }
+  defaultDashboardsEnabled: false
+  # Pas de téléchargement d'extensions ni de mises à jour au démarrage
+  grafana.ini:
+    plugins: { preinstall_disabled: true }
+    analytics: { check_for_updates: false, check_for_plugin_updates: false, reporting_enabled: false }
+  sidecar:
+    dashboards: { searchNamespace: ALL }
+  resources:
+    requests: { cpu: 20m, memory: 320Mi }
+    # En dessous de 512 Mo, Grafana relit sans cesse son programme sur le disque et se bloque
+    limits: { cpu: "1", memory: 512Mi }
+
+prometheusOperator:
+  resources:
+    requests: { cpu: 10m, memory: 48Mi }
+    limits: { memory: 160Mi }

@@ -1,0 +1,14 @@
+# Visite le site toutes les 30 secondes, comme le ferait un habitant
+fullnameOverride: sonde
+config:
+  modules:
+    page:
+      prober: http
+      timeout: 5s
+      http:
+        preferred_ip_protocol: ip4
+        # Le certificat de kind vient d'une autorité locale, inconnue de la sonde
+        tls_config: { insecure_skip_verify: true }
+resources:
+  requests: { cpu: 10m, memory: 24Mi }
+  limits: { memory: 64Mi }
