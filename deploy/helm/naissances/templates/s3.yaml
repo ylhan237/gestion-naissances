@@ -1,0 +1,74 @@
+{{- if .Values.pieces.serveurLocal }}
+# Stockage compatible S3 pour le cluster local. Une seule copie : à remplacer par S3 sur AWS
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: s3
+  labels: {{- include "etiquettes" "s3" | nindent 4 }}
+spec:
+  serviceName: s3
+  selector: { matchLabels: { app.kubernetes.io/name: s3 } }
+  template:
+    metadata:
+      labels: {{- include "etiquettes" "s3" | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      # Sinon Kubernetes ajoute des variables comme S3_PORT, que les programmes prennent pour leurs réglages
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: s3
+          image: {{ .Values.pieces.image }}
+          command: [sh, -c]
+          args:
+            - |
+              # Crée le bucket dès que le serveur répond, s'il n'existe pas encore
+              (until echo 's3.bucket.list' | weed shell -master=localhost:9333 2>/dev/null | grep -qw "$BUCKET"; do
+                sleep 3
+                echo "s3.bucket.create -name $BUCKET" | weed shell -master=localhost:9333 >/dev/null 2>&1
+              done; touch /tmp/pret) &
+              exec weed server -s3 -dir=/data -ip=localhost -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=64
+          env:
+            - { name: BUCKET, value: {{ .Values.pieces.bucket | quote }} }
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.s3 }}, key: cle } }
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.s3 }}, key: secret } }
+          ports:
+            - { name: s3, containerPort: 8333 }
+          readinessProbe:
+            exec: { command: [test, -f, /tmp/pret] }
+            periodSeconds: 3
+          livenessProbe:
+            tcpSocket: { port: s3 }
+            initialDelaySeconds: 30
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          securityContext: {{- include "conteneur-durci" . | nindent 12 }}
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: { sizeLimit: 100Mi } }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: {{ .Values.pieces.taille }} } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3
+  labels: {{- include "etiquettes" "s3" | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: s3 }
+  ports:
+    - { name: s3, port: 8333, targetPort: s3 }
+{{- end }}

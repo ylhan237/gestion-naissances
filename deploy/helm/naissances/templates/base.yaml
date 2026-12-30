@@ -1,0 +1,17 @@
+# PostgreSQL géré par l'opérateur CloudNativePG : il crée la copie, le mot de passe et bascule en cas de panne
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: base
+  annotations:
+    # Désinstaller le chart ne doit jamais effacer l'état civil
+    helm.sh/resource-policy: keep
+spec:
+  instances: {{ .Values.base.instances }}
+  imageName: {{ .Values.base.image }}
+  bootstrap:
+    initdb: { database: naissances, owner: naissances }
+  storage: { size: {{ .Values.base.taille }} }
+  resources:
+    requests: { cpu: 50m, memory: 192Mi }
+    limits: { memory: 320Mi }

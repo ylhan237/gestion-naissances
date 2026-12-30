@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: {{- include "etiquettes" "api" | nindent 4 }}
+spec:
+  replicas: {{ .Values.copies }}
+  strategy:
+    # Une nouvelle copie doit être prête avant d'en arrêter une ancienne
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app.kubernetes.io/name: api } }
+  template:
+    metadata:
+      labels: {{- include "etiquettes" "api" | nindent 8 }}
+    spec:
+      # L'API ne parle pas à Kubernetes : pas de jeton d'accès dans le pod
+      automountServiceAccountToken: false
+      # Sinon Kubernetes ajoute des variables comme S3_PORT, que les programmes prennent pour leurs réglages
+      enableServiceLinks: false
+      # 5 s d'attente, 20 s pour finir les requêtes, et une marge
+      terminationGracePeriodSeconds: 40
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints: {{- include "repartition" "api" | nindent 8 }}
+      containers:
+        - name: api
+          image: "{{ .Values.images.api }}:{{ required "images.version est obligatoire" .Values.images.version }}"
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: gestion, containerPort: 8081 }
+          env:
+            - { name: DB_HOST, value: base-rw }
+            - name: DB_USERNAME
+              valueFrom: { secretKeyRef: { name: base-app, key: username } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: base-app, key: password } }
+            - name: ADMIN_EMAIL
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.admin }}, key: email } }
+            - name: ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.admin }}, key: mot-de-passe } }
+            - { name: URL_PUBLIQUE, value: {{ .Values.adresse | quote }} }
+            - { name: STOCKAGE_TYPE, value: s3 }
+            - { name: S3_BUCKET, value: {{ .Values.pieces.bucket | quote }} }
+            - { name: S3_REGION, value: {{ .Values.pieces.region | quote }} }
+            {{- if .Values.pieces.serveurLocal }}
+            - { name: S3_ADRESSE, value: "http://s3:8333" }
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.s3 }}, key: cle } }
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.secrets.s3 }}, key: secret } }
+            {{- end }}
+          # Laisse 3 minutes au démarrage, le temps que la base soit prête
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: gestion }
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: gestion }
+            timeoutSeconds: 3
+          # Base injoignable : le pod ne reçoit plus de trafic, mais n'est pas redémarré pour rien
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: gestion }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          lifecycle:
+            # Le temps que la Gateway cesse d'envoyer des requêtes à ce pod
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: 100m, memory: 448Mi }
+            # Pas de limite de processeur : elle ralentirait le démarrage de Java sans protéger grand-chose
+            limits: { memory: 640Mi }
+          securityContext: {{- include "conteneur-durci" . | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: { sizeLimit: 100Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels: {{- include "etiquettes" "api" | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: api }
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+---
+# Pendant l'entretien d'un nœud, il reste toujours une copie
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app.kubernetes.io/name: api } }

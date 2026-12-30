@@ -7,9 +7,12 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+/** Pour le développement et Docker Compose : une seule copie de l'API peut y accéder. */
 @Component
+@ConditionalOnProperty(name = "app.stockage.type", havingValue = "disque")
 class StockageDisque implements Stockage {
 
 	private final Path racine;

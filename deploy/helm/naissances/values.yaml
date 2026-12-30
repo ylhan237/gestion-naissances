@@ -1,0 +1,30 @@
+# Adresse du site. Elle est inscrite dans le QR code des actes, qui ne se modifient plus
+adresse: https://localhost:8443
+domaine: localhost
+
+images:
+  api: ghcr.io/ylhan237/naissances-api
+  site: ghcr.io/ylhan237/naissances-site
+  # Empreinte du commit publié par la CI. Jamais « latest » : on doit savoir quel code tourne
+  version: ""
+
+copies: 2
+
+base:
+  # 2 : une base principale et une copie prête à prendre le relais
+  instances: 2
+  image: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+  taille: 1Gi
+
+pieces:
+  bucket: pieces
+  region: eu-west-3
+  # Serveur S3 dans le cluster. À désactiver sur AWS, où l'on utilise le vrai S3
+  serveurLocal: true
+  image: chrislusf/seaweedfs:4.59
+  taille: 2Gi
+
+# Secrets créés hors du chart, donc jamais dans Git (voir deploy/kind/installer.sh)
+secrets:
+  admin: naissances-admin
+  s3: naissances-s3

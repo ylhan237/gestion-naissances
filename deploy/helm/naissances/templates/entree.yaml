@@ -1,0 +1,58 @@
+# Entrée HTTPS. Le certificat vient d'une autorité locale : le navigateur affichera un avertissement
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: { name: auto-signe }
+spec: { selfSigned: {} }
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: autorite-locale }
+spec:
+  isCA: true
+  commonName: Autorité locale Ndoumba
+  secretName: autorite-locale
+  privateKey: { algorithm: ECDSA, size: 256 }
+  issuerRef: { name: auto-signe, kind: Issuer }
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata: { name: autorite-locale }
+spec: { ca: { secretName: autorite-locale } }
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: site }
+spec:
+  secretName: site-tls
+  dnsNames: [{{ .Values.domaine | quote }}]
+  privateKey: { algorithm: ECDSA, size: 256, rotationPolicy: Always }
+  issuerRef: { name: autorite-locale, kind: Issuer }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: { name: entree }
+spec:
+  gatewayClassName: nginx
+  listeners:
+    - name: https
+      port: 443
+      protocol: HTTPS
+      tls: { certificateRefs: [{ name: site-tls }] }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: naissances }
+spec:
+  parentRefs: [{ name: entree }]
+  rules:
+    - matches: [{ path: { type: PathPrefix, value: /api } }]
+      backendRefs: [{ name: api, port: 8080 }]
+    - backendRefs: [{ name: site, port: 8080 }]
+---
+# Par défaut nginx refuse plus de 1 Mo. L'API accepte 5 Mo et répond elle-même au-delà
+apiVersion: gateway.nginx.org/v1alpha1
+kind: ClientSettingsPolicy
+metadata: { name: taille-des-envois }
+spec:
+  targetRef: { group: gateway.networking.k8s.io, kind: HTTPRoute, name: naissances }
+  body: { maxSize: 7m }

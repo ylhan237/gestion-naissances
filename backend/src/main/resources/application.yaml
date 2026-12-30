@@ -12,6 +12,10 @@ spring:
       data-source-properties:
         # Sans cela, un e-mail en double apparaîtrait en clair dans les logs
         logServerErrorDetail: false
+  flyway:
+    # Au premier déploiement, la base peut démarrer après l'API : on l'attend jusqu'à 2 minutes
+    connect-retries: 24
+    connect-retries-interval: 5s
   servlet:
     multipart:
       max-file-size: 5MB
@@ -52,7 +56,14 @@ app:
     # Délai légal après la naissance, en jours
     delai-jours: ${DELAI_DECLARATION_JOURS:90}
   stockage:
+    # « disque », ou « s3 » pour lancer plusieurs copies de l'API
+    type: ${STOCKAGE_TYPE:disque}
     dossier: ${STOCKAGE_DOSSIER:donnees/pieces}
+    s3:
+      bucket: ${S3_BUCKET:}
+      region: ${S3_REGION:eu-west-3}
+      # Vide : le vrai S3 d'AWS
+      adresse: ${S3_ADRESSE:}
   # Adresse du site, inscrite dans le QR code des actes
   url-publique: ${URL_PUBLIQUE:http://localhost:5173}
   mairie:

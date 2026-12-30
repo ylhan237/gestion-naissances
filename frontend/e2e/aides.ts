@@ -2,6 +2,8 @@ import { type APIRequestContext, expect, type Page, request } from '@playwright/
 import { VIDE, versContenu } from '../src/formulaire';
 
 const API = process.env.API_URL ?? 'http://localhost:8080';
+// Le cluster local a son propre certificat, inconnu du navigateur
+export const CERTIFICAT_LOCAL = API.startsWith('https://localhost');
 export const MOT_DE_PASSE = 'une phrase de passe fictive';
 export const PDF = { name: 'certificat.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 fictif') };
 
@@ -35,7 +37,7 @@ class Client {
   }
 }
 
-const ouvrir = async () => new Client(await request.newContext({ baseURL: API }));
+const ouvrir = async () => new Client(await request.newContext({ baseURL: API, ignoreHTTPSErrors: CERTIFICAT_LOCAL }));
 
 /**
  * Lancé une seule fois avant tous les tests (playwright.config.ts). Changer un mot de passe ferme les autres

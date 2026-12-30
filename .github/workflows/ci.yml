@@ -54,7 +54,8 @@ jobs:
       - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: v0.77.0 }
       - name: Secrets oubliés et mauvaises configurations
-        run: trivy fs --offline-scan --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
+        # Sans version, Trivy ne peut pas lire le chart Helm et l'ignore sans échouer
+        run: trivy fs --offline-scan --helm-set images.version=ci --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
 
   conteneurs:
     name: Images et parcours complets

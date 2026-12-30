@@ -11,6 +11,8 @@ export default defineConfig({
     // E2E_URL : tester un site déjà lancé, par exemple celui de Docker Compose
     baseURL: process.env.E2E_URL ?? 'http://localhost:4173',
     locale: 'fr-FR',
+    // Certificat du cluster local, inconnu du navigateur
+    ignoreHTTPSErrors: (process.env.E2E_URL ?? '').startsWith('https://localhost'),
     // Navigateur déjà installé : « msedge » sous Windows. Vide : le Chromium de Playwright
     channel: process.env.E2E_NAVIGATEUR || undefined,
     screenshot: 'only-on-failure',
