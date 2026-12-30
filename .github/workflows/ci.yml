@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: v0.77.0 }
       - name: Secrets oubliés et mauvaises configurations
         run: trivy fs --offline-scan --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 .
@@ -91,7 +91,7 @@ jobs:
           cache-from: type=gha,scope=site
           cache-to: type=gha,scope=site,mode=max
 
-      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
         with: { version: v0.77.0 }
       # Seules les failles graves qui ont déjà un correctif bloquent : pour les autres, il n'y a rien à faire
       - name: Failles de l'image de l'API
