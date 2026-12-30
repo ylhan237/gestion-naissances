@@ -41,6 +41,36 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-30] Le stockage S3 redémarre en boucle
+
+- **Étape :** Kubernetes
+- **Symptôme :** `invalid value "tcp://10.96.190.151:8333" for environment variable s3.port`
+- **Impact :** aucune pièce jointe possible pendant le premier déploiement
+- **Diagnostic :** la même commande marchait dans Docker. La différence venait donc de Kubernetes
+- **Cause racine :** Kubernetes ajoute à chaque pod des variables au nom des services. Le service `s3` crée `S3_PORT`, que SeaweedFS lit comme son propre réglage
+- **Solution :** `enableServiceLinks: false` sur tous les pods. Le pod en échec a dû être supprimé à la main : un StatefulSet ne remplace pas seul un pod qui n'a jamais été prêt
+- **Prévention :** réglage inscrit dans le chart
+- **Leçon :** quand un programme marche dans Docker mais pas dans Kubernetes, comparer d'abord ses variables d'environnement
+
+## [2026-12-30] Toutes les copies sur le même nœud
+
+- **Étape :** Kubernetes
+- **Symptôme :** après une mise à jour, les 2 copies de l'API et les 2 du site sont sur le même nœud
+- **Impact :** la perte de ce nœud aurait coupé l'application, alors qu'elle semblait répartie
+- **Cause racine :** la règle de répartition comptait aussi les anciens pods, sur le point de disparaître
+- **Solution :** `matchLabelKeys: [pod-template-hash]`, pour ne compter que la nouvelle version
+- **Leçon :** avoir deux copies ne suffit pas, il faut regarder où elles tournent
+
+## [2026-12-30] Machines virtuelles inutilisables
+
+- **Étape :** Kubernetes
+- **Symptôme :** composants du cluster kubeadm en redémarrage permanent, charge de 37 pour 2 processeurs
+- **Impact :** étape bloquée, choix de l'environnement à revoir
+- **Diagnostic :** passer de 2 à 4 processeurs a aggravé la situation, et revenir à 2 n'a rien réglé. Le noyau signalait des processeurs figés jusqu'à 103 secondes
+- **Cause racine :** Windows utilise déjà la virtualisation pour Docker et sa sécurité. VirtualBox passe alors par un mode de secours, très lent
+- **Solution :** cluster `kind` dans Docker, sans modifier Windows
+- **Leçon :** des redémarrages en boucle ne viennent pas toujours de Kubernetes. Il faut aussi vérifier la machine en dessous
+
 ## [2026-12-29] Un parcours échoue en CI, pas sur le PC
 
 - **Étape :** CI/CD

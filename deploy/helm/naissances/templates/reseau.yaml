@@ -1,0 +1,90 @@
+# Tout est interdit par défaut, puis chaque échange nécessaire est ouvert
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: tout-interdire }
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: dns }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } } }]
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+---
+# La Gateway reçoit les visiteurs et parle au site, à l'API et à son contrôleur
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: entree }
+spec:
+  podSelector: { matchLabels: { gateway.networking.k8s.io/gateway-name: entree } }
+  policyTypes: [Ingress, Egress]
+  ingress: [{ ports: [{ port: 443 }] }]
+  egress:
+    - to: [{ podSelector: { matchExpressions: [{ key: app.kubernetes.io/name, operator: In, values: [api, site] }] } }]
+      ports: [{ port: 8080 }]
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: nginx-gateway } } }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: site }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: site } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { gateway.networking.k8s.io/gateway-name: entree } } }]
+      ports: [{ port: 8080 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: api }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: api } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { gateway.networking.k8s.io/gateway-name: entree } } }]
+      ports: [{ port: 8080 }]
+  egress:
+    - to: [{ podSelector: { matchLabels: { cnpg.io/cluster: base } } }]
+      ports: [{ port: 5432 }]
+    {{- if .Values.pieces.serveurLocal }}
+    - to: [{ podSelector: { matchLabels: { app.kubernetes.io/name: s3 } } }]
+      ports: [{ port: 8333 }]
+    {{- else }}
+    - ports: [{ port: 443 }]
+    {{- end }}
+---
+# La base : l'API, ses copies entre elles, et l'opérateur. Elle doit aussi joindre l'API de Kubernetes
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: base }
+spec:
+  podSelector: { matchLabels: { cnpg.io/cluster: base } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/name: api } } }]
+      ports: [{ port: 5432 }]
+    - from: [{ podSelector: { matchLabels: { cnpg.io/cluster: base } } }]
+      ports: [{ port: 5432 }, { port: 8000 }]
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cnpg-system } } }]
+      ports: [{ port: 5432 }, { port: 8000 }]
+  egress:
+    - to: [{ podSelector: { matchLabels: { cnpg.io/cluster: base } } }]
+      ports: [{ port: 5432 }, { port: 8000 }]
+    - ports: [{ port: 443 }, { port: 6443 }]
+{{- if .Values.pieces.serveurLocal }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: s3 }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: s3 } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/name: api } } }]
+      ports: [{ port: 8333 }]
+{{- end }}

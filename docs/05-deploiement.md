@@ -8,7 +8,7 @@ Le déploiement est un axe majeur du projet, au même titre que le développemen
 |--------|---------------|---------------------------------|
 | 1 | Docker Compose | Images multi-stage légères, utilisateur non root, healthchecks |
 | 2 | CI/CD GitHub Actions | Tests, build, scan Trivy, SBOM, publication sur GHCR |
-| 3 | Kubernetes sur 2 VM | Déploiement complet, réseau, stockage, secrets |
+| 3 | Kubernetes local | Déploiement complet, réseau, stockage, secrets |
 | 4 | Observabilité et exploitation | Métriques, logs, alertes, GitOps, sauvegarde, pannes provoquées |
 | 5 | AWS EKS | Terraform, OIDC, RDS, S3, coûts mesurés (FinOps) |
 | 6 | Assistant d'incident | Une IA utile, limitée à la lecture, sans donnée personnelle |
@@ -24,7 +24,9 @@ Le déploiement est un axe majeur du projet, au même titre que le développemen
 - Avant plusieurs copies de l’API : passer du disque au stockage S3, sinon chaque pod garde ses propres fichiers
 - Migrations Flyway compatibles avec une mise à jour progressive
 
-## Palier 3 : Kubernetes sur les VM
+## Palier 3 : Kubernetes local
+
+Réalisé avec `kind`, voir `11-kubernetes.md`. Le tableau ci-dessous est le choix de départ, prévu pour les machines virtuelles.
 
 | Sujet | Choix proposé |
 |-------|---------------|
@@ -55,6 +57,8 @@ L'observabilité vient en premier : une panne provoquée ne sert à rien si on n
 - **Pannes provoquées :** pod supprimé, nœud arrêté, mauvaise version déployée puis annulée, base indisponible. Chaque exercice est documenté dans un journal à part, le post-mortem restant réservé aux problèmes non provoqués
 
 ## État des machines virtuelles
+
+Abandonnées le 2026-12-30 : instables à côté de la virtualisation de Windows. L'explication est dans `POSTMORTEM.md`.
 
 Relevé dans VirtualBox le 2026-12-27, machines éteintes :
 

@@ -13,8 +13,8 @@
 - [x] 7. Front-end React : accueil, vérification et espace parent (`../frontend/README.md`)
 - [x] 8. Front-end React : espaces agent, officier et admin
 - [x] 9. Dockerfiles et Docker Compose (`09-docker.md`)
-- [ ] 10. CI/CD avec GitHub Actions : tests, images, Trivy, SBOM, signature, publication sur GHCR (`10-ci.md`)
-- [ ] 11. Déploiement sur le cluster Kubernetes (2 machines virtuelles)
+- [x] 10. CI/CD avec GitHub Actions : tests, images, Trivy, SBOM, signature, publication sur GHCR (`10-ci.md`)
+- [x] 11. Déploiement sur un cluster Kubernetes local avec `kind` et Helm (`11-kubernetes.md`)
 - [ ] 12. Observabilité : métriques, logs, alertes, objectifs de service, puis traces
 - [ ] 13. Exploitation : GitOps, sauvegarde et restauration, test de charge, mise à jour sans coupure, pannes provoquées
 - [ ] 14. Migration vers AWS EKS avec Terraform, coûts suivis (FinOps)

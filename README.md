@@ -6,7 +6,7 @@ Plateforme de déclaration et de gestion des naissances pour une mairie au Camer
 
 ## État
 
-En cours : l'application est complète, du parent à l'officier. Elle se lance en une commande avec Docker Compose. Prochaine étape : la CI/CD avec GitHub Actions. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
+En cours : l'application est complète, du parent à l'officier. Elle se lance en une commande avec Docker Compose. Elle se déploie sur Kubernetes avec Helm, et la CI publie des images signées. Prochaine étape : l'observabilité. Avancement détaillé dans le [plan de travail](docs/03-plan.md).
 
 ## Stack prévue
 
@@ -30,6 +30,7 @@ En cours : l'application est complète, du parent à l'officier. Elle se lance e
 - [Maquette cliquable](docs/maquette/index.html), à ouvrir dans un navigateur après téléchargement
 - [Stratégie de déploiement](docs/05-deploiement.md)
 - [Intégration continue](docs/10-ci.md)
+- [Déploiement sur Kubernetes](docs/11-kubernetes.md)
 - [Connexion et rôles](docs/06-connexion.md)
 - [Déclarations de naissance](docs/07-declarations.md)
 - [Acte de naissance](docs/08-actes.md), avec un [exemple en PDF](docs/exemple-acte.pdf)

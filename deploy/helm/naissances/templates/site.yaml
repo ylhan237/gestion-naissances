@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+  labels: {{- include "etiquettes" "site" | nindent 4 }}
+spec:
+  replicas: {{ .Values.copies }}
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector: { matchLabels: { app.kubernetes.io/name: site } }
+  template:
+    metadata:
+      labels: {{- include "etiquettes" "site" | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      # Sinon Kubernetes ajoute des variables comme S3_PORT, que les programmes prennent pour leurs réglages
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints: {{- include "repartition" "site" | nindent 8 }}
+      containers:
+        - name: site
+          image: "{{ .Values.images.site }}:{{ required "images.version est obligatoire" .Values.images.version }}"
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /sante, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /sante, port: http }
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext: {{- include "conteneur-durci" . | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: { sizeLimit: 50Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  labels: {{- include "etiquettes" "site" | nindent 4 }}
+spec:
+  selector: { app.kubernetes.io/name: site }
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: site
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app.kubernetes.io/name: site } }
