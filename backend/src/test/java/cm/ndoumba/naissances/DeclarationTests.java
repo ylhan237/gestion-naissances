@@ -11,14 +11,33 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 import com.jayway.jsonpath.JsonPath;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 /** Parcours d'une déclaration, du brouillon du parent à la décision de l'officier. */
 @IntegrationTest
 class DeclarationTests extends ParcoursTest {
+
+	@Autowired
+	MeterRegistry metriques;
+
+	/** Une action refusée ne doit pas gonfler les chiffres de la mairie. */
+	@Test
+	void seulesLesActionsReussiesSontComptees() {
+		long id = creer(parent, complet(aujourdhui()));
+		var compteur = metriques.get("naissances.actions").tag("action", "SOUMETTRE").counter();
+		double avant = compteur.count();
+		assertThat(agir(parent, id, "SOUMETTRE", null).statusCode()).isNotEqualTo(200);
+		assertThat(compteur.count()).isEqualTo(avant);
+		joindrePieces(parent, id);
+		assertThat(agir(parent, id, "SOUMETTRE", null).statusCode()).isEqualTo(200);
+		assertThat(compteur.count()).isEqualTo(avant + 1);
+	}
 
 	@Test
 	void parcoursCompletAvecUneCorrection() {

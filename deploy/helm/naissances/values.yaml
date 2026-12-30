@@ -28,3 +28,9 @@ pieces:
 secrets:
   admin: naissances-admin
   s3: naissances-s3
+
+# Demande Prometheus dans le cluster (voir deploy/observabilite)
+observabilite:
+  activer: false
+  espace: supervision
+  procedures: https://github.com/ylhan237/gestion-naissances/blob/main/docs/12-observabilite.md

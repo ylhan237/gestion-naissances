@@ -76,6 +76,11 @@ management:
   server:
     # Port séparé : les sondes et les métriques ne sont pas exposées avec l'API
     port: 8081
+  metrics:
+    distribution:
+      slo:
+        # Compte les réponses plus rapides que ces durées, pour mesurer la lenteur de toutes les copies ensemble
+        "[http.server.requests]": 50ms, 100ms, 300ms, 1s, 3s
   endpoints:
     web:
       exposure:
