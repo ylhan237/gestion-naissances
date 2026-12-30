@@ -41,6 +41,28 @@ Tous les problèmes rencontrés pendant le projet et la façon dont ils ont ét�
 
 ---
 
+## [2026-12-29] Un parcours échoue en CI, pas sur le PC
+
+- **Étape :** CI/CD
+- **Symptôme :** 1 parcours sur 26 échoue avec `Unexpected end of JSON input`, à la création d'un agent par l'administrateur
+- **Impact :** pull request bloquée une seconde fois
+- **Diagnostic :** la réponse de l'API était vide, comme pour une session fermée. Tous les tests passaient sur le PC, au même code
+- **Cause racine :** changer un mot de passe ferme toutes les sessions du compte, ce qui est voulu. Sur une base neuve, plusieurs tests en parallèle changeaient en même temps le mot de passe provisoire de l'administrateur, et l'un déconnectait l'autre
+- **Solution :** le compte administrateur est préparé une seule fois, avant tous les tests
+- **Prévention :** aucun test ne modifie plus un compte partagé
+- **Leçon :** relancer la CI jusqu'au vert aurait marché, sans rien régler. Des tests en parallèle ne doivent pas modifier la même donnée
+
+## [2026-12-29] Première CI en échec : images vulnérables et scan bloqué
+
+- **Étape :** CI/CD
+- **Symptôme :** Trivy trouve des failles graves dans les deux images, dont 5 critiques dans celle du site. Le scan du dépôt s'arrête sur `429 Too Many Requests`
+- **Impact :** pull request bloquée, aucune image publiée
+- **Diagnostic :** aucune faille dans les bibliothèques Java. Toutes viennent des paquets Alpine et de nginx, avec un correctif déjà disponible. Le 429 vient de Maven Central, que Trivy interroge pour lire `pom.xml`
+- **Cause racine :** une image officielle n'est pas reconstruite à chaque correctif d'Alpine. Et un scan de secrets n'a pas besoin de contacter Maven, mais il le faisait
+- **Solution :** paquets mis à jour pendant la construction, image du site refaite sur Alpine avec nginx seul, scan du dépôt avec `--offline-scan`
+- **Prévention :** la date du jour fait partie de la construction en CI. Sans elle, le cache aurait gardé les anciens paquets, et la correction n'aurait plus eu d'effet après quelques semaines
+- **Leçon :** une image officielle récente peut contenir des failles déjà corrigées. Moins il y a de composants dans une image, moins il y a de failles à suivre
+
 ## [2026-12-27] Libellés superposés sur l'acte PDF
 
 - **Étape :** développement (acte PDF)

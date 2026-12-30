@@ -14,6 +14,10 @@ RUN java -Djarmode=tools -jar target/*.jar extract --layers --launcher --destina
 
 # 2. L'image finale : Java pour exécuter, sans compilateur ni code source
 FROM eclipse-temurin:21-jre-alpine
+# Corrige les failles connues des paquets Alpine. La CI donne la date du jour,
+# sinon le cache garderait d'anciens paquets
+ARG DATE_MAJ=
+RUN echo "Mise à jour ${DATE_MAJ}" && apk upgrade --no-cache
 RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app \
     && mkdir -p /donnees/pieces && chown -R app:app /donnees
 WORKDIR /app
@@ -29,6 +33,6 @@ ENV SPRING_PROFILES_ACTIVE=prod \
 USER 10001:10001
 EXPOSE 8080 8081
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=6 \
-    CMD wget -q -O /dev/null http://127.0.0.1:8081/actuator/health/readiness
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/actuator/health/readiness"]
 # Forme tableau : Java reçoit directement l'ordre d'arrêt et termine les requêtes en cours
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]

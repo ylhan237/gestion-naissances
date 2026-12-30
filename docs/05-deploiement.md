@@ -9,8 +9,9 @@ Le déploiement est un axe majeur du projet, au même titre que le développemen
 | 1 | Docker Compose | Images multi-stage légères, utilisateur non root, healthchecks |
 | 2 | CI/CD GitHub Actions | Tests, build, scan Trivy, SBOM, publication sur GHCR |
 | 3 | Kubernetes sur 2 VM | Déploiement complet, réseau, stockage, secrets |
-| 4 | Exploitation | GitOps, supervision, sauvegarde, pannes provoquées |
-| 5 | AWS EKS | Terraform, OIDC, RDS, S3, maîtrise des coûts |
+| 4 | Observabilité et exploitation | Métriques, logs, alertes, GitOps, sauvegarde, pannes provoquées |
+| 5 | AWS EKS | Terraform, OIDC, RDS, S3, coûts mesurés (FinOps) |
+| 6 | Assistant d'incident | Une IA utile, limitée à la lecture, sans donnée personnelle |
 
 ## Prévu dès le développement
 
@@ -34,13 +35,22 @@ Le déploiement est un axe majeur du projet, au même titre que le développemen
 | PostgreSQL | Opérateur CloudNativePG |
 | TLS | cert-manager |
 | Sécurité | Pod Security Standards, RBAC, conteneurs non root |
+| Secrets | Chiffrés dans Git ou lus depuis un coffre, à choisir |
+| Pièces jointes | Stockage compatible S3, avant plusieurs copies de l'API |
 
 Ces choix seront confirmés au début du palier, selon l'état du cluster et les versions du moment.
 
-## Palier 4 : exploitation
+## Palier 4 : observabilité et exploitation
+
+L'observabilité vient en premier : une panne provoquée ne sert à rien si on ne la voit pas.
 
 - **GitOps :** Argo CD, Git est la source de vérité
-- **Supervision :** Prometheus, Grafana et alertes ; Loki si la mémoire le permet
+- **Métriques :** Prometheus et Grafana. Trafic, erreurs, latence, ressources, et chiffres métier comme les actes signés
+- **Logs :** Loki, à partir des logs JSON déjà écrits par l'API
+- **Alertes :** peu d'alertes, chacune reliée à une procédure à suivre
+- **Objectifs de service :** par exemple 99,5 % de requêtes réussies, mesurés dans Grafana
+- **Traces :** OpenTelemetry et Tempo, seulement si la mémoire mesurée le permet
+- **Charge :** test de charge, mise à jour sans coupure et retour arrière
 - **Sauvegarde :** une restauration réellement testée, pas seulement une sauvegarde
 - **Pannes provoquées :** pod supprimé, nœud arrêté, mauvaise version déployée puis annulée, base indisponible. Chaque exercice est documenté dans un journal à part, le post-mortem restant réservé aux problèmes non provoqués
 
@@ -63,3 +73,11 @@ Relevé dans VirtualBox le 2026-12-27, machines éteintes :
 - GitHub Actions vers AWS par OIDC, sans clé permanente
 - Droits AWS par pod, sans clé dans le cluster
 - **Coût :** EKS est facturé à l'heure même sans trafic. Alerte de budget avant toute création, cluster créé pour la session puis détruit avec `terraform destroy`
+- **FinOps :** coût estimé dans chaque pull request Terraform, ressources ajustées aux mesures, coût réel de la démonstration noté
+
+## Palier 6 : assistant d'incident
+
+- Quand une alerte part, il lit les logs et les métriques, puis propose une cause probable
+- Il n'a que des droits de lecture : une personne décide et agit
+- Les données personnelles sont masquées avant tout envoi au modèle
+- Il est évalué sur les pannes provoquées au palier 4, dont la vraie cause est connue
